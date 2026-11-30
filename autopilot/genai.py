@@ -177,8 +177,8 @@ def video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolution=
 
 def omni_video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolution="720p", what="Video"):
     """Gemini Omni Flash über die Interactions-API (synchron). Länge wird über den Prompt gesteuert;
-    berechnet werden vorsorglich 10 Sekunden. Der Ton des Modells wird später ohnehin ersetzt."""
-    charge(video_price(model, max(seconds, 10)), what)
+    berechnet wird vorsorglich 1 Sekunde mehr. Der Ton des Modells wird später ohnehin ersetzt."""
+    charge(video_price(model, seconds + 1), what)
     inp = []
     if first_frame:
         mt, b = first_frame
@@ -200,3 +200,50 @@ def omni_video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolu
                     v.raise_for_status()
                     return v.content
     raise RuntimeError(f"Kein Video in der Antwort: {str(j)[:500]}")
+
+
+# ---------------------------------------------------------------- Batch (halber Preis, Ergebnis später)
+
+def batch_images(items, model, aspect="9:16", size="1K"):
+    """items: [(key, prompt)]. Startet einen Batch-Auftrag und gibt dessen Namen zurück."""
+    charge(IMAGE_USD.get(size, 0.15) * 0.5 * len(items), f"Bild-Batch ({len(items)} Bilder)")
+    reqs = [{"request": {"contents": [{"role": "user", "parts": [{"text": p}]}],
+                         "generationConfig": {"responseModalities": ["IMAGE"],
+                                              "imageConfig": {"aspectRatio": aspect, "imageSize": size}}},
+             "metadata": {"key": k}} for k, p in items]
+    body = {"batch": {"display_name": f"obt-{int(time.time())}", "input_config": {"requests": {"requests": reqs}}}}
+    r = requests.post(f"{BASE}/models/{model}:batchGenerateContent", headers=_hdr(), json=body, timeout=120)
+    if r.status_code != 200:
+        raise RuntimeError(f"Batch-Fehler {r.status_code}: {r.text[:400]}")
+    return r.json()["name"]
+
+
+def _find_images(obj, out, key=None):
+    if isinstance(obj, dict):
+        k = (obj.get("metadata") or {}).get("key") if isinstance(obj.get("metadata"), dict) else None
+        key = k or key
+        d = obj.get("inlineData") or obj.get("inline_data")
+        if isinstance(d, dict) and d.get("data") and key:
+            out.setdefault(key, base64.b64decode(d["data"]))
+        for v in obj.values():
+            _find_images(v, out, key)
+    elif isinstance(obj, list):
+        for v in obj:
+            _find_images(v, out, key)
+
+
+def batch_poll(name):
+    """None = läuft noch, "failed" = gescheitert, sonst {key: bildbytes}."""
+    r = requests.get(f"{BASE}/{name}", headers=_hdr(), timeout=120)
+    if r.status_code != 200:
+        print("Batch-Status nicht lesbar:", r.status_code, r.text[:200])
+        return None
+    j = r.json()
+    state = str((j.get("metadata") or {}).get("state") or j.get("state") or "")
+    if not j.get("done") and "SUCCEEDED" not in state:
+        return "failed" if any(x in state for x in ("FAILED", "CANCELLED", "EXPIRED")) else None
+    if "error" in j:
+        return "failed"
+    out = {}
+    _find_images(j.get("response") or j, out)
+    return out
