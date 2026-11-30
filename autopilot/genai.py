@@ -20,11 +20,11 @@ LIMIT_EUR = 4.5                # harte Grenze pro Monat (Guthaben: 5 €)
 
 # Schätzpreise in USD (Google-Preisliste, Stand Herbst 2026). Unbekannte Modelle werden vorsichtig hoch angesetzt.
 IMAGE_USD = {"512": 0.045, "1K": 0.067, "2K": 0.101, "4K": 0.151}
-VIDEO_USD_PER_S = [("lite", 0.05), ("fast", 0.15), ("omni", 0.15)]
+VIDEO_USD_PER_S = [("omni-1.2", 0.07), ("omni", 0.10), ("lite", 0.05), ("fast", 0.15)]   # 720p
 VIDEO_USD_UNKNOWN = 0.40
 
 IMAGE_MODELS = ["gemini-nano-banana-2.1", "gemini-3.1-flash-image", "gemini-3.1-flash-image-preview"]
-VIDEO_MODELS = ["veo-3.1-lite-generate-001", "veo-3.1-lite", "gemini-omni-1.1-flash", "veo-3.1-fast-generate-001"]
+VIDEO_MODELS = ["gemini-omni-1.2-flash", "gemini-omni-1.1-flash", "veo-3.1-lite-generate-001"]
 
 
 class GenAILimit(RuntimeError):
@@ -144,6 +144,8 @@ def video_price(model, seconds):
 
 def video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolution="720p", what="Video"):
     """Erzeugt ein Video (optional aus einem Startbild), gibt MP4-Bytes zurück."""
+    if "omni" in model:
+        return omni_video(prompt, model, first_frame, seconds, aspect, resolution, what)
     charge(video_price(model, seconds), what)
     inst = {"prompt": prompt}
     if first_frame:
@@ -171,3 +173,30 @@ def video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolution=
             v.raise_for_status()
             return v.content
     raise RuntimeError("Video nach 15 Minuten nicht fertig")
+
+
+def omni_video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolution="720p", what="Video"):
+    """Gemini Omni Flash über die Interactions-API (synchron). Länge wird über den Prompt gesteuert;
+    berechnet werden vorsorglich 10 Sekunden. Der Ton des Modells wird später ohnehin ersetzt."""
+    charge(video_price(model, max(seconds, 10)), what)
+    inp = []
+    if first_frame:
+        mt, b = first_frame
+        inp.append({"type": "image", "data": base64.b64encode(b).decode(), "mime_type": mt})
+    inp.append({"type": "text", "text": f"{prompt} Duration: about {seconds} seconds. No dialogue."})
+    body = {"model": model, "input": inp, "store": False, "background": False, "stream": False,
+            "response_format": {"type": "video", "aspect_ratio": aspect, "resolution": resolution}}
+    r = requests.post(f"{BASE}/interactions", headers=_hdr(), json=body, timeout=900)
+    if r.status_code != 200:
+        raise RuntimeError(f"Video-Fehler {r.status_code}: {r.text[:500]}")
+    j = r.json()
+    for step in j.get("steps", []):
+        for c in step.get("content", []) or []:
+            if c.get("type") == "video":
+                if c.get("data"):
+                    return base64.b64decode(c["data"])
+                if c.get("uri"):
+                    v = requests.get(c["uri"], headers={"x-goog-api-key": _key()}, timeout=300)
+                    v.raise_for_status()
+                    return v.content
+    raise RuntimeError(f"Kein Video in der Antwort: {str(j)[:500]}")
