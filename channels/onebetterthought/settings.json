@@ -8,10 +8,15 @@
   "days": [
     "mo",
     "di",
+    "mi",
     "do",
-    "fr"
+    "fr",
+    "sa",
+    "so"
   ],
   "time": "19:00",
   "autoplan_days": 7,
-  "cta_hint": "Last line of the caption: 'Save this for later – and send it to someone who needs it.'"
+  "cta_hint": "Last line of the caption: 'Save this for later – and send it to someone who needs it.'",
+  "reel_mode": "obt",
+  "reel_every": 2
 }
