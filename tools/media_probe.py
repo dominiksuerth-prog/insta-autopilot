@@ -2,6 +2,7 @@
 
 python tools/media_probe.py models    -> listet verfügbare Bild-/Video-Modelle (kostenlos)
 python tools/media_probe.py anchors   -> 8 Kandidaten für Ankerbilder (ca. 0,50 €)
+python tools/media_probe.py video     -> 1 Test-Video aus dem Ankerbild "boxer" (ca. 0,65 €)
 Ergebnisse landen in data/obt/ (öffentliches Repo: nur Bilder, keine Zugangsdaten).
 """
 import io, json, sys
@@ -44,7 +45,7 @@ def main(job):
     models = genai.list_models()
     (OUT / "models.json").write_text(json.dumps(models, indent=1))
     img_model = genai.pick(models, genai.IMAGE_MODELS, ["image"])
-    vid_model = genai.pick(models, genai.VIDEO_MODELS, ["veo"]) or genai.pick(models, [], ["omni"])
+    vid_model = genai.pick(models, genai.VIDEO_MODELS, ["omni"]) or genai.pick(models, [], ["veo"])
     print("Bildmodell:", img_model, "| Videomodell:", vid_model)
     (OUT / "chosen.json").write_text(json.dumps({"image": img_model, "video": vid_model}, indent=1))
     if job == "models":
@@ -68,6 +69,26 @@ def main(job):
             from autopilot.core import tg_album, tg_text
             tg_text(f"🎨 {len(done)} Ankerbilder für @onebetterthought sind fertig – such dir 3–4 aus.")
             tg_album(done[:10])
+        except Exception as e:
+            print("Telegram:", e)
+
+
+    if job == "video":
+        d = OUT / "video"; d.mkdir(exist_ok=True)
+        frame = (OUT / "anchors" / "boxer.jpg").read_bytes()
+        prompt = ("Animate this black and white photograph with slow, realistic cinematic motion. The boxer breathes "
+                  "heavily, shoulders slowly rising and falling, head still lowered. Dust drifts slowly through the light "
+                  "beam, the hanging lamp flickers very subtly. Very slow camera push-in. Keep the exact look of the "
+                  "photo: black and white 35mm film, deep blacks, film grain. No text, no cuts, one continuous shot.")
+        b = genai.video(prompt, vid_model, first_frame=("image/jpeg", frame), seconds=8, what="Test-Video boxer")
+        (d / "boxer.mp4").write_bytes(b)
+        print(f"Video: {len(b)//1024} KB, KI-Kosten diesen Monat: {genai.spent_eur():.2f} €")
+        try:
+            from autopilot.core import _tg
+            import os
+            with open(d / "boxer.mp4", "rb") as f:
+                _tg("sendVideo", data={"chat_id": os.getenv("TELEGRAM_CHAT_ID"), "caption": "🎬 Test-Video aus dem Boxer-Bild"},
+                    files={"video": f})
         except Exception as e:
             print("Telegram:", e)
 
