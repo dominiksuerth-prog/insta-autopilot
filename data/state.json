@@ -1309,7 +1309,7 @@
     },
     "20261130-1231-971a48": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-11-30T12:33:13.833353+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-1231-971a48/cover.jpg"
@@ -1335,7 +1335,7 @@
       "format": "reel_obt",
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-02T19:00:00+01:00"
+      "scheduled": "2026-11-30T20:20:00+01:00"
     },
     "20261130-2017-c238bd": {
       "channel": "onebetterthought",
@@ -1400,10 +1400,48 @@
       "caption": "You don't repay that debt with a speech. You repay it with today.\nSend this to someone who needs it tonight.\n#discipline #mindset #quietstrength #selfrespect #dailyhabits",
       "check": [],
       "scheduled": "2026-12-07T19:00:00+01:00"
+    },
+    "20261130-2021-59f6c8": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-11-30T20:23:05.867926+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-2021-59f6c8/cover.jpg"
+      ],
+      "video": "onebetterthought_20261130-2021-59f6c8.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261130-2021-59f6c8.mp4",
+      "caption": "One great day impresses no one, least of all your future.\nThe quiet repetition is what actually builds a life.\nShow up small, but show up again.\nSend this to someone who needs it tonight.\n#consistency #discipline #mindset #selfgrowth #onebetterthought",
+      "topic": "Reel: Intensity is easy to love.",
+      "script": [
+        "Intensity is easy to love.",
+        "It feels like proof.",
+        "One brutal day, and you feel changed.",
+        "Then the feeling fades, and so do you.",
+        "Consistency has no applause.",
+        "It is the same small thing, done again.",
+        "Be the one who returns, not the one who explodes."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "consistency over intensity",
+        "mood": "struggle"
+      },
+      "format": "reel_obt",
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-02T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-11-30T20:23:05+01:00",
+      "msg": "@onebetterthought: 1 Entwürfe vorproduziert"
+    },
+    {
+      "t": "2026-11-30T20:21:50+01:00",
+      "msg": "Reel: The alarm isn't the enemy.: freigegeben"
+    },
     {
       "t": "2026-11-30T20:17:56+01:00",
       "msg": "Neu geschrieben: Bild: The person you promised yourself you'd become is still waiti"
@@ -1715,14 +1753,6 @@
     {
       "t": "2026-11-21T19:39:29+01:00",
       "msg": "Habit took 18 days for one person, 254 for another. Same study.: freigegeben"
-    },
-    {
-      "t": "2026-11-21T19:39:29+01:00",
-      "msg": "Homeoffice-Pauschale: So holst du sie dir: freigegeben"
-    },
-    {
-      "t": "2026-11-21T19:29:39+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Walk to think: why a short walk makes you more creative"
     }
   ],
   "last_autoplan": "2026-11-30",
