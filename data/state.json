@@ -890,7 +890,7 @@
     "20261123-0406-8871f6": {
       "channel": "stehtdirzu",
       "topic": "Verträge nach Mindestlaufzeit: monatlich kündbar",
-      "status": "approved",
+      "status": "published",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261123-0406-8871f6/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261123-0406-8871f6/2.jpg",
@@ -908,7 +908,9 @@
         "Verweis auf Verbraucherzentrale in der Caption: ist keine Zahl, aber redaktionell freigeben."
       ],
       "created": "2026-11-23T04:07:08.285147+01:00",
-      "scheduled": "2026-11-30T18:00:00+01:00"
+      "scheduled": "2026-11-30T18:00:00+01:00",
+      "media_id": "18013414160778816",
+      "published": "2026-11-30T18:00:50.562880+01:00"
     },
     "20261124-0118-040898": {
       "channel": "onebetterthought",
@@ -1313,6 +1315,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-11-30T18:00:50+01:00",
+      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Verträge nach Mindestlaufzeit: monatlich kündbar"
+    },
+    {
       "t": "2026-11-30T12:33:13+01:00",
       "msg": "@onebetterthought: 1 Entwürfe vorproduziert"
     },
@@ -1627,10 +1633,6 @@
     {
       "t": "2026-11-20T15:54:25+01:00",
       "msg": "Why hard habits take longer than easy ones: freigegeben"
-    },
-    {
-      "t": "2026-11-20T15:54:25+01:00",
-      "msg": "Pauschalen, die du ohne Belege ansetzen kannst: freigegeben"
     }
   ],
   "last_autoplan": "2026-11-30",
