@@ -288,6 +288,10 @@ def tick(cfg, first):
                 print(f"Statistik für {n} Posts aktualisiert")
         except Exception as e:
             print("Statistik-Abruf fehlgeschlagen:", e)
+        try:
+            core.obt_refill(cfg)
+        except Exception as e:
+            print("Bildarchiv-Nachschub fehlgeschlagen:", e)
     process_inbox(cfg)
     poll_telegram(cfg, wait=0 if first else 25)
     for m in publish_due(cfg, load_state()):
