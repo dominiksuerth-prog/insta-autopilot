@@ -915,7 +915,7 @@
     "20261124-0118-040898": {
       "channel": "onebetterthought",
       "topic": "Your phone steals focus even when you don't touch it",
-      "status": "approved",
+      "status": "published",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261124-0118-040898/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261124-0118-040898/2.jpg",
@@ -932,7 +932,9 @@
         "Caption length: confirm it falls between 500 and 1200 characters in the final tool."
       ],
       "created": "2026-11-24T01:18:42.622044+01:00",
-      "scheduled": "2026-11-30T19:00:00+01:00"
+      "scheduled": "2026-11-30T19:00:00+01:00",
+      "media_id": "18118773005467984",
+      "published": "2026-11-30T19:00:58.674513+01:00"
     },
     "20261124-0118-8b98c9": {
       "channel": "onebetterthought",
@@ -1317,6 +1319,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-11-30T19:00:58+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Your phone steals focus even when you don't touch it"
+    },
+    {
       "t": "2026-11-30T18:30:49+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Dezember-Rally – DAX"
     },
@@ -1631,10 +1637,6 @@
     {
       "t": "2026-11-20T23:15:26+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Why hard habits take longer than easy ones"
-    },
-    {
-      "t": "2026-11-20T23:15:26+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Pauschalen, die du ohne Belege ansetzen kannst"
     }
   ],
   "last_autoplan": "2026-11-30",
