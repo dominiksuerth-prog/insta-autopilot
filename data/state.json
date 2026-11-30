@@ -1309,7 +1309,7 @@
     },
     "20261130-1231-971a48": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-11-30T12:33:13.833353+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-1231-971a48/cover.jpg"
@@ -1335,7 +1335,9 @@
       "format": "reel_obt",
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-11-30T20:20:00+01:00"
+      "scheduled": "2026-11-30T20:20:00+01:00",
+      "media_id": "17898880335615396",
+      "published": "2026-11-30T20:23:52.692734+01:00"
     },
     "20261130-2017-c238bd": {
       "channel": "onebetterthought",
@@ -1434,6 +1436,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-11-30T20:23:52+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: The alarm isn't the enemy."
+    },
     {
       "t": "2026-11-30T20:23:05+01:00",
       "msg": "@onebetterthought: 1 Entwürfe vorproduziert"
@@ -1749,10 +1755,6 @@
     {
       "t": "2026-11-21T20:17:47+01:00",
       "msg": "@aktien_nachgerechnet: 2 Entwürfe vorproduziert"
-    },
-    {
-      "t": "2026-11-21T19:39:29+01:00",
-      "msg": "Habit took 18 days for one person, 254 for another. Same study.: freigegeben"
     }
   ],
   "last_autoplan": "2026-11-30",
