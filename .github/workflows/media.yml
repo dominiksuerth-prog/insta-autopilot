@@ -1,0 +1,43 @@
+name: Media
+
+# Probe-Erzeugung von KI-Bildern/-Videos (von Hand starten). Kosten werden in data/genai_spend.json gezählt.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "models | anchors"
+        required: true
+        default: "models"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: media
+  cancel-in-progress: false
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests pillow
+      - name: Erzeugen
+        run: python tools/media_probe.py "${{ github.event.inputs.job }}"
+      - name: Ergebnisse speichern
+        if: always()
+        run: |
+          git config user.name autopilot-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/obt data/genai_spend.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "media: ${{ github.event.inputs.job }}"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
