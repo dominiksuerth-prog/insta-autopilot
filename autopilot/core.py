@@ -2,10 +2,12 @@
 Themen -> Claude -> Slides (JPG) -> Freigabe im Cockpit/Telegram -> Instagram zum geplanten Termin.
 Zugangsschlüssel kommen ausschließlich aus Umgebungsvariablen (GitHub Secrets) – nie aus Dateien im Repo.
 """
+import base64
 import io
 import json
 import os
 import pathlib
+import random
 import re
 import time
 import uuid
@@ -232,6 +234,16 @@ def render_post(cfg, ch, data, post_id):
     outdir = ROOT / "docs" / "insta" / ch["id"] / post_id
     outdir.mkdir(parents=True, exist_ok=True)
     slides = data["slides"]
+    (outdir / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")  # für späteres Neu-Rendern
+    if is_obt(ch) and slides and slides[0].get("type") == "cover":
+        try:  # S/W-Titelbild aus der Bildbibliothek (ohne Kosten, zählt nicht als Nutzung)
+            from .obt import library
+            img = library.pick(random.choice(["alone", "calm", "rise"]), 1, mark=False)
+            if img:
+                b64 = base64.b64encode(img[0].read_bytes()).decode()
+                slides = [dict(slides[0], bg=f"data:image/jpeg;base64,{b64}")] + list(slides[1:])
+        except Exception as e:
+            print("Titelbild fehlt:", e)
     paths = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -300,6 +312,11 @@ def wait_public(urls, max_wait=420):
 def publish_carousel(cfg, ch, image_urls, caption):
     token = get_token(ch)
     ig = ch["ig_user_id"]
+    if len(image_urls) == 1:   # Einzelbild (Karussells brauchen mindestens 2 Bilder)
+        container = _ig_call("POST", _graph(cfg, f"/{ig}/media"), image_url=image_urls[0], caption=caption,
+                             access_token=token)["id"]
+        _wait_ready(cfg, container, token)
+        return _ig_call("POST", _graph(cfg, f"/{ig}/media_publish"), creation_id=container, access_token=token)["id"]
     children = []
     for u in image_urls:
         res = _ig_call("POST", _graph(cfg, f"/{ig}/media"), image_url=u,
@@ -405,6 +422,11 @@ def build_post(cfg, ch, topic, hint="", state=None, kind=None):
         script = obt_pipeline.plan(cfg, ch, state or load_state(), wish)
         fields = obt_pipeline.build(cfg, ch, post_id, script)
         return post_id, {"channel": ch["id"], "status": "draft", "created": now().isoformat(), **fields}
+    if kind == "quote" and is_obt(ch):
+        from .obt import quote
+        wish = " – ".join(x for x in (topic, hint) if x)
+        fields = quote.build(cfg, ch, post_id, quote.plan(cfg, ch, state or load_state(), wish))
+        return post_id, {"channel": ch["id"], "status": "draft", "created": now().isoformat(), **fields}
     if is_reel_channel(ch):
         from .aktien import pipeline
         from .aktien.indices import DataError
@@ -439,7 +461,9 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
             break
         if slot.isoformat()[:16] in taken:
             continue
-        kind = "reel" if obt_reel_slot(ch, slot) and os.getenv("GEMINI_API_KEY") else None
+        kind = None
+        if is_obt(ch):   # Reel-Tag: KI-Reel; sonst Foto mit Spruch aus der Bildbibliothek
+            kind = "reel" if obt_reel_slot(ch, slot) and os.getenv("GEMINI_API_KEY") else "quote"
         if is_reel_channel(ch) or kind:
             try:
                 topic = next_topic(state, ch) if is_reel_channel(ch) else ""   # optionale Wunschliste in topics.txt
@@ -452,9 +476,9 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
         except Exception as e:
             if not kind:
                 raise
-            print("KI-Reel nicht möglich, stattdessen Karussell:", e)
+            print(f"{kind} nicht möglich, stattdessen Karussell:", e)
             post_id, post = build_post(cfg, ch, next_topic(state, ch), state=state)
-            post.setdefault("check", []).insert(0, f"ℹ️ Geplant war ein KI-Reel: {str(e)[:150]}")
+            post.setdefault("check", []).insert(0, f"ℹ️ Geplant war {'ein KI-Reel' if kind == 'reel' else 'ein Foto mit Spruch'}: {str(e)[:150]}")
         post["scheduled"] = slot.isoformat()
         state["posts"][post_id] = post
         save_state(state)  # das Thema gilt erst jetzt als verbraucht
@@ -472,6 +496,8 @@ def regenerate_post(cfg, state, post_id, topic=None, hint=""):
         new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state)
     elif old.get("format") == "reel_obt":
         new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind="reel")
+    elif is_obt(ch):   # Foto mit Spruch (auch alte Karussells werden so ersetzt)
+        new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind="quote")
     else:
         new_id, post = build_post(cfg, ch, topic or old["topic"], hint)
     post["scheduled"] = old.get("scheduled")

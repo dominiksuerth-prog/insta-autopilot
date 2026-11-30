@@ -2,7 +2,7 @@
 <html lang="{{ t.lang }}">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fraunces:opsz,wght@9..144,600..800&family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fraunces:opsz,wght@9..144,600..800&family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -35,7 +35,7 @@ ul.items .num { font-family: var(--head), sans-serif; font-weight: 800; font-siz
 </style>
 </head>
 <body>
-<div class="slide">
+<div class="slide{% if s.bg %} has-bg{% endif %}"{% if s.bg %} style="--bgimg:url('{{ s.bg }}')"{% endif %}>
 {% if s.type == 'cover' %}
   {% if s.kicker %}<div class="kicker">{{ s.kicker }}</div>{% endif %}
   <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
