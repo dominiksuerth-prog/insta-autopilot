@@ -1145,7 +1145,7 @@
     },
     "20261128-0254-f11d4e": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-11-28T02:56:33.053100+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261128-0254-f11d4e/cover.jpg"
@@ -1164,7 +1164,9 @@
       "topic": "Mythos: Dezember-Rally – DAX",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-11-30T18:30:00+01:00"
+      "scheduled": "2026-11-30T18:30:00+01:00",
+      "media_id": "18138045647498454",
+      "published": "2026-11-30T18:30:49.237522+01:00"
     },
     "20261128-0256-024270": {
       "channel": "aktien_nachgerechnet",
@@ -1314,6 +1316,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-11-30T18:30:49+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Dezember-Rally – DAX"
+    },
     {
       "t": "2026-11-30T18:00:50+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Verträge nach Mindestlaufzeit: monatlich kündbar"
@@ -1629,10 +1635,6 @@
     {
       "t": "2026-11-20T23:15:26+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Pauschalen, die du ohne Belege ansetzen kannst"
-    },
-    {
-      "t": "2026-11-20T15:54:25+01:00",
-      "msg": "Why hard habits take longer than easy ones: freigegeben"
     }
   ],
   "last_autoplan": "2026-11-30",
