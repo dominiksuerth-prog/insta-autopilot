@@ -18,5 +18,6 @@
   "autoplan_days": 7,
   "cta_hint": "Last line of the caption: 'Save this for later – and send it to someone who needs it.'",
   "reel_mode": "obt",
-  "reel_every": 2
+  "reel_every": 2,
+  "competitors_weekly": true
 }

@@ -100,6 +100,11 @@ def handle_job(cfg, state, job):
         n = core.suggest_topics(cfg, ch, int(job.get("n", 20)))
         log(state, f"{ch['handle']}: {n} neue Themen vorgeschlagen (Cockpit → Kanäle → Themen)")
         return
+    if a == "competitors":
+        targets = [job["channel"]] if job.get("channel") else [c["id"] for c in cfg["channels"] if c.get("competitors_weekly")]
+        for cid in targets:
+            run_competitors(cfg, state, cfg["channels_by_id"][cid])
+        return
     if a == "create_channel":
         d = create_channel(cfg, job["id"], job["handle"], job.get("name") or job["handle"],
                            job.get("language", "de"), job.get("brief", ""), job.get("tone", ""),
@@ -109,6 +114,36 @@ def handle_job(cfg, state, job):
         notify(f"🆕 Kanal {job['handle']} angelegt ({d.name}). Bitte im Cockpit die Fakten prüfen.")
         return
     log(state, f"Unbekannter Auftrag: {a}")
+
+
+def run_competitors(cfg, state, ch):
+    from autopilot import competitors
+    path, short = competitors.run(cfg, ch, state)
+    state = load_state()
+    state.setdefault("competitors_last", {})[ch["id"]] = now().date().isoformat()
+    save_state(state)
+    rel = path.relative_to(ROOT).as_posix()
+    log(state, f"{ch['handle']}: Wettbewerbs-Analyse fertig ({rel})")
+    notify(f"🔎 Wettbewerbs-Analyse {ch['handle']}\n\n{short[:700]}\n\nBericht: "
+           f"https://github.com/{os.getenv('GITHUB_REPOSITORY', 'dominiksuerth-prog/insta-autopilot')}/blob/main/{rel}")
+    sync(f"autopilot: Wettbewerbs-Analyse {ch['id']}")
+
+
+def weekly_competitors(cfg):
+    """Montags einmal: Wettbewerbs-Analyse für Kanäle mit competitors_weekly: true."""
+    if now().weekday() != 0:
+        return
+    for ch in cfg["channels"]:
+        if not (ch.get("active") and ch.get("competitors_weekly")):
+            continue
+        state = load_state()
+        if state.get("competitors_last", {}).get(ch["id"]) == now().date().isoformat():
+            continue
+        try:
+            run_competitors(cfg, state, ch)
+        except Exception as e:
+            traceback.print_exc()
+            log(load_state(), f"{ch['handle']}: Wettbewerbs-Analyse fehlgeschlagen – {str(e)[:200]}")
 
 
 def process_inbox(cfg):
@@ -328,6 +363,7 @@ def main():
 
     tick(cfg, first=True)
     autoplan(cfg)
+    weekly_competitors(cfg)
     deadline = extend(deadline)
     if deadline > started + args.minutes * 60:
         print(f"Bleibe wach bis zum nächsten Termin ({(deadline - started) / 60:.0f} Min.)")

@@ -1,0 +1,5 @@
+# Wettbewerber für die Analyse – ein Instagram-Name pro Zeile (ohne @).
+# Nur Business-/Creator-Profile sind abrufbar. Einfach ergänzen oder löschen.
+dailystoic
+thegoodquote
+motivationmafia

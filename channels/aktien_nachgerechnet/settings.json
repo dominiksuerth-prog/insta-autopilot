@@ -15,5 +15,6 @@
   "time": "18:30",
   "autoplan_days": 7,
   "logos": true,
-  "cta_hint": ""
+  "cta_hint": "",
+  "competitors_weekly": true
 }
