@@ -1,0 +1,173 @@
+"""Google-KI für Bilder (Nano Banana) und Videos (Veo) – mit eigener Kostenbremse.
+
+Der Schlüssel kommt nur aus dem GitHub-Secret GEMINI_API_KEY. Jede Erzeugung wird vorher geschätzt und in
+data/genai_spend.json mitgezählt (pro Monat). Ab WARN_EUR gibt es eine Telegram-Warnung, ab LIMIT_EUR wird
+nichts Kostenpflichtiges mehr erzeugt (GenAILimit) – der Aufrufer nimmt dann den Look ohne KI-Bilder.
+"""
+import base64, json, os, time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+SPEND = ROOT / "data" / "genai_spend.json"
+BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+USD_TO_EUR = 0.93
+WARN_EUR = (3.0, 4.0)          # Warnungen per Telegram
+LIMIT_EUR = 4.5                # harte Grenze pro Monat (Guthaben: 5 €)
+
+# Schätzpreise in USD (Google-Preisliste, Stand Herbst 2026). Unbekannte Modelle werden vorsichtig hoch angesetzt.
+IMAGE_USD = {"512": 0.045, "1K": 0.067, "2K": 0.101, "4K": 0.151}
+VIDEO_USD_PER_S = [("lite", 0.05), ("fast", 0.15), ("omni", 0.15)]
+VIDEO_USD_UNKNOWN = 0.40
+
+IMAGE_MODELS = ["gemini-nano-banana-2.1", "gemini-3.1-flash-image", "gemini-3.1-flash-image-preview"]
+VIDEO_MODELS = ["veo-3.1-lite-generate-001", "veo-3.1-lite", "gemini-omni-1.1-flash", "veo-3.1-fast-generate-001"]
+
+
+class GenAILimit(RuntimeError):
+    pass
+
+
+def _key():
+    k = os.getenv("GEMINI_API_KEY", "")
+    if not k:
+        raise RuntimeError("GEMINI_API_KEY fehlt (GitHub-Secret)")
+    return k
+
+
+def _hdr():
+    return {"x-goog-api-key": _key(), "Content-Type": "application/json"}
+
+
+# ---------------------------------------------------------------- Kostenbremse
+
+def _month():
+    return datetime.now(timezone.utc).strftime("%Y-%m")
+
+
+def _load():
+    try:
+        return json.loads(SPEND.read_text())
+    except Exception:
+        return {}
+
+
+def spent_eur(month=None):
+    return round(_load().get(month or _month(), {}).get("usd", 0.0) * USD_TO_EUR, 3)
+
+
+def _notify(text):
+    try:
+        from .core import tg_text
+        tg_text(text)
+    except Exception as e:
+        print("Telegram-Warnung nicht gesendet:", e)
+
+
+def charge(usd, what):
+    """Vor jeder Erzeugung: prüfen, ob noch Budget da ist, dann mitzählen und ggf. warnen."""
+    data = _load()
+    m = data.setdefault(_month(), {"usd": 0.0, "warned": [], "items": 0})
+    before = m["usd"] * USD_TO_EUR
+    after = (m["usd"] + usd) * USD_TO_EUR
+    if after > LIMIT_EUR:
+        raise GenAILimit(f"KI-Budget erreicht: {before:.2f} € von {LIMIT_EUR:.2f} € diesen Monat – {what} übersprungen")
+    m["usd"] = round(m["usd"] + usd, 4)
+    m["items"] += 1
+    for w in WARN_EUR:
+        if after >= w and w not in m["warned"]:
+            m["warned"].append(w)
+            _notify(f"⚠️ KI-Kosten diesen Monat: ca. {after:.2f} € (Warnschwelle {w:.0f} €). "
+                    f"Bei {LIMIT_EUR:.2f} € stoppt der Autopilot die KI-Bilder automatisch.")
+    SPEND.parent.mkdir(parents=True, exist_ok=True)
+    SPEND.write_text(json.dumps(data, indent=1))
+    return after
+
+
+# ---------------------------------------------------------------- Modelle
+
+def list_models():
+    out, token = [], None
+    for _ in range(10):
+        r = requests.get(f"{BASE}/models", headers=_hdr(), params={"pageSize": 200, **({"pageToken": token} if token else {})}, timeout=60)
+        r.raise_for_status()
+        j = r.json()
+        out += [{"name": m["name"].split("/", 1)[-1], "methods": m.get("supportedGenerationMethods", []),
+                 "display": m.get("displayName", "")} for m in j.get("models", [])]
+        token = j.get("nextPageToken")
+        if not token:
+            break
+    return out
+
+
+def pick(models, prefs, must):
+    names = {m["name"] for m in models}
+    for p in prefs:
+        if p in names:
+            return p
+    cand = [m["name"] for m in models if all(s in m["name"] for s in must)]
+    return sorted(cand)[-1] if cand else None
+
+
+# ---------------------------------------------------------------- Bilder
+
+def image(prompt, model, refs=(), aspect="9:16", size="1K", what="Bild"):
+    """Erzeugt ein Bild, gibt Bytes zurück. refs = Liste von (mime, bytes) als Stil-Vorlagen."""
+    charge(IMAGE_USD.get(size, 0.15), what)
+    parts = [{"text": prompt}] + [{"inline_data": {"mime_type": mt, "data": base64.b64encode(b).decode()}} for mt, b in refs]
+    body = {"contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect, "imageSize": size}}}
+    for attempt in range(3):
+        r = requests.post(f"{BASE}/models/{model}:generateContent", headers=_hdr(), json=body, timeout=180)
+        if r.status_code == 429 or r.status_code >= 500:
+            time.sleep(10 * (attempt + 1)); continue
+        if r.status_code != 200:
+            raise RuntimeError(f"Bild-Fehler {r.status_code}: {r.text[:400]}")
+        for c in r.json().get("candidates", []):
+            for p in c.get("content", {}).get("parts", []):
+                d = p.get("inlineData") or p.get("inline_data")
+                if d and d.get("data"):
+                    return base64.b64decode(d["data"])
+        raise RuntimeError(f"Kein Bild in der Antwort: {r.text[:400]}")
+    raise RuntimeError("Bild-Erzeugung mehrfach fehlgeschlagen")
+
+
+# ---------------------------------------------------------------- Videos
+
+def video_price(model, seconds):
+    rate = next((p for k, p in VIDEO_USD_PER_S if k in model), VIDEO_USD_UNKNOWN)
+    return rate * seconds
+
+
+def video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolution="720p", what="Video"):
+    """Erzeugt ein Video (optional aus einem Startbild), gibt MP4-Bytes zurück."""
+    charge(video_price(model, seconds), what)
+    inst = {"prompt": prompt}
+    if first_frame:
+        mt, b = first_frame
+        inst["image"] = {"inlineData": {"mimeType": mt, "data": base64.b64encode(b).decode()}}
+    body = {"instances": [inst], "parameters": {"aspectRatio": aspect, "durationSeconds": str(seconds), "resolution": resolution}}
+    r = requests.post(f"{BASE}/models/{model}:predictLongRunning", headers=_hdr(), json=body, timeout=120)
+    if r.status_code != 200 and first_frame:
+        # manche Versionen erwarten das Vertex-Format für Bilder
+        inst["image"] = {"bytesBase64Encoded": base64.b64encode(first_frame[1]).decode(), "mimeType": first_frame[0]}
+        r = requests.post(f"{BASE}/models/{model}:predictLongRunning", headers=_hdr(), json=body, timeout=120)
+    if r.status_code != 200:
+        raise RuntimeError(f"Video-Fehler {r.status_code}: {r.text[:400]}")
+    op = r.json()["name"]
+    for _ in range(90):
+        time.sleep(10)
+        s = requests.get(f"{BASE}/{op}", headers=_hdr(), timeout=60).json()
+        if s.get("done"):
+            if "error" in s:
+                raise RuntimeError(f"Video-Fehler: {s['error']}")
+            resp = s.get("response", {})
+            samples = (resp.get("generateVideoResponse") or resp).get("generatedSamples") or resp.get("generatedVideos") or []
+            uri = samples[0]["video"]["uri"]
+            v = requests.get(uri, headers={"x-goog-api-key": _key()}, timeout=300, allow_redirects=True)
+            v.raise_for_status()
+            return v.content
+    raise RuntimeError("Video nach 15 Minuten nicht fertig")
