@@ -143,7 +143,10 @@ def weekly_competitors(cfg):
             run_competitors(cfg, state, ch)
         except Exception as e:
             traceback.print_exc()
-            log(load_state(), f"{ch['handle']}: Wettbewerbs-Analyse fehlgeschlagen – {str(e)[:200]}")
+            st = load_state()
+            st.setdefault("competitors_last", {})[ch["id"]] = now().date().isoformat()   # nur 1 Versuch pro Montag
+            save_state(st)
+            log(st, f"{ch['handle']}: Wettbewerbs-Analyse fehlgeschlagen – {str(e)[:200]}")
 
 
 def process_inbox(cfg):
