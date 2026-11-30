@@ -4,7 +4,7 @@
       "topic_index": 15
     },
     "onebetterthought": {
-      "topic_index": 15
+      "topic_index": 16
     },
     "aktien_nachgerechnet": {
       "topic_index": 0
@@ -1233,10 +1233,35 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-07T18:30:00+01:00"
+    },
+    "20261130-0510-f825d9": {
+      "channel": "onebetterthought",
+      "topic": "Being kind to yourself after failing makes you work harder, not lazier",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-0510-f825d9/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-0510-f825d9/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-0510-f825d9/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-0510-f825d9/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-0510-f825d9/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-0510-f825d9/6.jpg"
+      ],
+      "caption": "Being kind to yourself after failing doesn't make you lazy.\n\nMany of us assume the opposite. We think a harsh inner voice keeps us sharp, and that going easy on ourselves means letting ourselves off the hook.\n\nBreines & Chen (2012) tested this in four experiments with university students. In one of them, students failed a difficult test. Some then read a short, kind message: if you had difficulty, you're not alone, don't be too hard on yourself. On average, those students spent more time studying for a second test than students who got a self-esteem boost or no message. In other experiments, self-compassion also increased the motivation to make up for a mistake and to work on a personal weakness.\n\nHonest limits: these were students in a study setting, and the results are averages. They don't promise the same for everyone. But it's a good reason to question that harsh inner voice.\n\nNext time something goes wrong, try this: talk to yourself like you would to a friend, remember that others struggle too, then pick one small next step.\n\nSource: Breines & Chen (2012), Personality and Social Psychology Bulletin.\n\nSave this for later – and send it to someone who needs it.\n\n#selfcompassion #onebetterthought #psychologyfacts #mindset #personalgrowth #studentlife #motivation",
+      "check": [
+        "Check against the original paper that the study's outcome was time spent studying for the second test and that the comparison groups were self-esteem boost and no message.",
+        "The quoted self-compassion message is paraphrased from the fact base; verify the exact wording in the paper before using quotation marks.",
+        "The 'Try this' actions are practical suggestions, not taken from the study itself."
+      ],
+      "created": "2026-11-30T05:10:25.697077+01:00",
+      "scheduled": "2026-12-07T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-11-30T05:10:25+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-11-30T05:10:04+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -1552,10 +1577,6 @@
     {
       "t": "2026-11-20T15:35:03+01:00",
       "msg": "@onebetterthought: 5 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-20T15:33:10+01:00",
-      "msg": "@onebetterthought: 4 neue Themen vorgeschlagen (Cockpit → Kanäle → Themen)"
     }
   ],
   "last_autoplan": "2026-11-30",
