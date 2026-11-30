@@ -12,3 +12,5 @@ imageio-ffmpeg>=0.5
 pandas>=2.1
 numpy>=1.26
 scipy
+kokoro-onnx>=0.4
+soundfile>=0.12
