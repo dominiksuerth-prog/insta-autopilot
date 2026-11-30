@@ -1,0 +1,76 @@
+"""Probe-Erzeugung für den neuen @onebetterthought-Look (läuft im GitHub-Workflow 'Media', nicht im Autopilot).
+
+python tools/media_probe.py models    -> listet verfügbare Bild-/Video-Modelle (kostenlos)
+python tools/media_probe.py anchors   -> 8 Kandidaten für Ankerbilder (ca. 0,50 €)
+Ergebnisse landen in data/obt/ (öffentliches Repo: nur Bilder, keine Zugangsdaten).
+"""
+import io, json, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from autopilot import genai  # noqa: E402
+
+OUT = Path(__file__).resolve().parent.parent / "data" / "obt"
+
+STYLE = ("Cinematic black and white photograph, shot on 35mm film (Kodak Tri-X 400), deep inky blacks, soft natural "
+         "film grain, low-key lighting with a strong rim light, shallow depth of field, quiet and emotional mood, "
+         "minimal composition with generous dark negative space in the upper third, vertical 9:16 frame. "
+         "Photorealistic, award-winning cinematography. No text, no letters, no watermark, no logos. "
+         "Faces never in sharp focus or turned away from camera.")
+
+ANCHORS = [
+    ("regenfenster", "A man seen from behind, standing at a tall rain-streaked window at night, blurred city lights outside, his silhouette dark against the glass."),
+    ("boxer", "A boxer sitting alone on a wooden bench in an empty old gym, head lowered, hands wrapped, a single hard light from above, dust in the air."),
+    ("laeufer", "A lone runner on an empty coastal road at dawn, thick fog, the figure small in the frame, long road leading into the mist."),
+    ("haende", "Close-up of hands slowly wrapping boxing tape around knuckles, dramatic side light, sweat on the skin."),
+    ("grat", "A lone figure standing on a mountain ridge above a sea of clouds, backlit by the low sun, wind in the coat."),
+    ("statue", "A weathered marble statue of an ancient Roman philosopher, half the face in deep shadow, rain drops running down the stone."),
+    ("bettkante", "A person sitting on the edge of a bed at 4 a.m., elbows on knees, pale window light falling across the floor, the room otherwise dark."),
+    ("strasse", "An empty city street at night after rain, wet asphalt reflecting a single streetlamp, one person walking away in the distance."),
+]
+
+
+def to_jpg(b, width=1080, q=88):
+    from PIL import Image
+    im = Image.open(io.BytesIO(b)).convert("L").convert("RGB")
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=q)
+    return buf.getvalue()
+
+
+def main(job):
+    OUT.mkdir(parents=True, exist_ok=True)
+    models = genai.list_models()
+    (OUT / "models.json").write_text(json.dumps(models, indent=1))
+    img_model = genai.pick(models, genai.IMAGE_MODELS, ["image"])
+    vid_model = genai.pick(models, genai.VIDEO_MODELS, ["veo"]) or genai.pick(models, [], ["omni"])
+    print("Bildmodell:", img_model, "| Videomodell:", vid_model)
+    (OUT / "chosen.json").write_text(json.dumps({"image": img_model, "video": vid_model}, indent=1))
+    if job == "models":
+        return
+    if job == "anchors":
+        d = OUT / "anchors"; d.mkdir(exist_ok=True)
+        done = []
+        for name, subject in ANCHORS:
+            try:
+                b = genai.image(f"{subject}\n\n{STYLE}", img_model, size="1K", what=f"Anker {name}")
+            except genai.GenAILimit as e:
+                print(e); break
+            except Exception as e:
+                print(f"{name}: {e}"); continue
+            p = d / f"{name}.jpg"
+            p.write_bytes(to_jpg(b))
+            done.append(str(p))
+            print("ok", name)
+        print(f"{len(done)} Ankerbilder, KI-Kosten diesen Monat: {genai.spent_eur():.2f} €")
+        try:
+            from autopilot.core import tg_album, tg_text
+            tg_text(f"🎨 {len(done)} Ankerbilder für @onebetterthought sind fertig – such dir 3–4 aus.")
+            tg_album(done[:10])
+        except Exception as e:
+            print("Telegram:", e)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "models")
