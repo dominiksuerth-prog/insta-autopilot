@@ -1046,7 +1046,7 @@
     "20261126-0017-65462a": {
       "channel": "onebetterthought",
       "topic": "Why Monday, birthdays and the 1st of the month feel like a fresh start",
-      "status": "approved",
+      "status": "replaced",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261126-0017-65462a/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261126-0017-65462a/2.jpg",
@@ -1064,7 +1064,8 @@
         "Try-this tips ('put it in your calendar', 'wait for the next landmark') are practical suggestions, not findings of the study."
       ],
       "created": "2026-11-26T00:18:23.194045+01:00",
-      "scheduled": "2026-12-03T19:00:00+01:00"
+      "scheduled": "2026-12-03T19:00:00+01:00",
+      "replaced_by": "20261130-2017-944772"
     },
     "20261126-0018-1495d7": {
       "channel": "stehtdirzu",
@@ -1349,10 +1350,30 @@
       "caption": "Loneliness isn't proof you're lost. Sometimes it's just the shape of the work.\n\nSend this to someone who needs it tonight.\n#discipline #mindset #quietstrength #focus #selfgrowth",
       "check": [],
       "scheduled": "2026-12-01T19:00:00+01:00"
+    },
+    "20261130-2017-944772": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-11-30T20:17:47.031241+01:00",
+      "format": "quote_obt",
+      "topic": "Bild: Slow progress is still progress. Quit measuring it against s",
+      "line": "Slow progress is still progress. Quit measuring it against someone else's pace.",
+      "theme": "patience with slow progress",
+      "photo": "calm-2611301605-1.jpg",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261130-2017-944772/1.jpg"
+      ],
+      "caption": "The days you see no change are the days the foundation sets.\nSend this to someone who needs it tonight.\n#patience #discipline #mindset #quietstrength #slowprogress",
+      "check": [],
+      "scheduled": "2026-12-03T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-11-30T20:17:47+01:00",
+      "msg": "Neu geschrieben: Bild: Slow progress is still progress. Quit measuring it against s"
+    },
     {
       "t": "2026-11-30T20:17:43+01:00",
       "msg": "Neu geschrieben: Bild: Some roads only fit one person. Stop waiting for company."
@@ -1668,10 +1689,6 @@
     {
       "t": "2026-11-21T19:28:19+01:00",
       "msg": "Walk to think: why a short walk makes you more creative: freigegeben"
-    },
-    {
-      "t": "2026-11-21T19:28:19+01:00",
-      "msg": "Pauschalreise mit Mängeln: So forderst du Minderung: freigegeben"
     }
   ],
   "last_autoplan": "2026-11-30",
