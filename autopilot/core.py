@@ -378,9 +378,33 @@ def is_reel_channel(ch):
     return ch.get("format") == "reel_aktien"
 
 
-def build_post(cfg, ch, topic, hint="", state=None):
+def is_obt(ch):
+    """Kanal mit KI-Reels (Bilder, Clip, Stimme) im Wechsel mit Karussells, z. B. @onebetterthought."""
+    return ch.get("reel_mode") == "obt"
+
+
+def obt_reel_slot(ch, slot):
+    """Jeder n-te Tag ist ein Reel-Tag (reel_every, Standard 2 -> ca. 15 Reels im Monat)."""
+    return is_obt(ch) and slot.toordinal() % int(ch.get("reel_every", 2)) == 0
+
+
+def obt_refill(cfg, log=print):
+    """Bildarchiv für KI-Reels nachfüllen (Batch-Tarif). Kostet nur, wenn Bilder fehlen."""
+    if not os.getenv("GEMINI_API_KEY") or not any(is_obt(c) and c.get("active") for c in cfg["channels"]):
+        return
+    from .obt import library, pipeline as obt_pipeline
+    library.refill(obt_pipeline._models()["image"], log=log)
+
+
+def build_post(cfg, ch, topic, hint="", state=None, kind=None):
     """Text mit Claude schreiben und Slides rendern (bzw. Aktien-Reel). Gibt (post_id, Datensatz) zurück."""
     post_id = now().strftime("%Y%m%d-%H%M") + "-" + uuid.uuid4().hex[:6]
+    if kind == "reel" and is_obt(ch):
+        from .obt import pipeline as obt_pipeline
+        wish = " – ".join(x for x in (topic, hint) if x)
+        script = obt_pipeline.plan(cfg, ch, state or load_state(), wish)
+        fields = obt_pipeline.build(cfg, ch, post_id, script)
+        return post_id, {"channel": ch["id"], "status": "draft", "created": now().isoformat(), **fields}
     if is_reel_channel(ch):
         from .aktien import pipeline
         from .aktien.indices import DataError
@@ -415,14 +439,22 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
             break
         if slot.isoformat()[:16] in taken:
             continue
-        if is_reel_channel(ch):
+        kind = "reel" if obt_reel_slot(ch, slot) and os.getenv("GEMINI_API_KEY") else None
+        if is_reel_channel(ch) or kind:
             try:
-                topic = next_topic(state, ch)   # optionale Wunschliste in topics.txt
+                topic = next_topic(state, ch) if is_reel_channel(ch) else ""   # optionale Wunschliste in topics.txt
             except RuntimeError:
                 topic = ""
         else:
             topic = next_topic(state, ch)
-        post_id, post = build_post(cfg, ch, topic, state=state)
+        try:
+            post_id, post = build_post(cfg, ch, topic, state=state, kind=kind)
+        except Exception as e:
+            if not kind:
+                raise
+            print("KI-Reel nicht möglich, stattdessen Karussell:", e)
+            post_id, post = build_post(cfg, ch, next_topic(state, ch), state=state)
+            post.setdefault("check", []).insert(0, f"ℹ️ Geplant war ein KI-Reel: {str(e)[:150]}")
         post["scheduled"] = slot.isoformat()
         state["posts"][post_id] = post
         save_state(state)  # das Thema gilt erst jetzt als verbraucht
@@ -438,6 +470,8 @@ def regenerate_post(cfg, state, post_id, topic=None, hint=""):
     ch = cfg["channels_by_id"][old["channel"]]
     if is_reel_channel(ch):
         new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state)
+    elif old.get("format") == "reel_obt":
+        new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind="reel")
     else:
         new_id, post = build_post(cfg, ch, topic or old["topic"], hint)
     post["scheduled"] = old.get("scheduled")
