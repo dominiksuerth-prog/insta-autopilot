@@ -243,8 +243,9 @@ def publish_reel(cfg, ch, post, token, graph, ig_call, wait_ready):
                                      headers={"User-Agent": "insta-autopilot"})
         local.write_bytes(urllib.request.urlopen(req, timeout=120).read())
     data = local.read_bytes()
+    extra = {"is_ai_generated": "true"} if post.get("ai_generated") else {}      # KI-Stimme/-Bilder: Label "KI-Info"
     res = ig_call("POST", graph(cfg, f"/{ig}/media"), media_type="REELS", upload_type="resumable",
-                  caption=post["caption"], share_to_feed="true", cover_url=post["urls"][0], access_token=token)
+                  caption=post["caption"], share_to_feed="true", cover_url=post["urls"][0], access_token=token, **extra)
     cid = res["id"]
     ver = cfg.get("graph_version") or "v25.0"
     import requests
