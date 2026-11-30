@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 15
+      "topic_index": 16
     },
     "onebetterthought": {
       "topic_index": 16
@@ -1254,10 +1254,38 @@
       ],
       "created": "2026-11-30T05:10:25.697077+01:00",
       "scheduled": "2026-12-07T19:00:00+01:00"
+    },
+    "20261130-0510-b52e36": {
+      "channel": "stehtdirzu",
+      "topic": "Drittanbietersperre: Schutz vor versteckten Handykosten",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/7.jpg"
+      ],
+      "caption": "Dein Handy kann mehr abbuchen, als du denkst.\n\nDrittanbieter können Beträge direkt über deine Mobilfunkrechnung abrechnen: Spiele, Abos, Inhalte. Manchmal reicht ein Tipp auf einen Banner, und schon läuft etwas, das du nie wolltest. Dagegen hilft die Drittanbietersperre. Du beantragst sie bei deinem Mobilfunkanbieter. Sie kostet nichts, und danach sollen solche Abbuchungen nicht mehr über deine Rechnung laufen.\n\nSo gehst du vor: Kundenportal oder Hotline öffnen, Sperre verlangen, Bestätigung speichern. Dann die letzten Rechnungen durchgehen. Unbekannte Posten? Beanstande sie schriftlich bei deinem Anbieter, und zwar möglichst schnell. Die genauen Fristen findest du in deinen Vertragsunterlagen.\n\nDas ist eine allgemeine Information und keine Rechtsberatung im Einzelfall.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#drittanbietersperre #handyrechnung #abofalle #verbraucherschutz #mobilfunk #stehtdirzu #verbraucherrechte",
+      "check": [
+        "Die Faktenbasis enthält nichts zur Drittanbietersperre. Alle Aussagen dazu stammen nicht aus der Faktenbasis und müssen vor dem Posten geprüft werden.",
+        "Aussage 'Sperre ist kostenlos, kein Grund nötig': Gesetzliche Grundlage (Telekommunikationsrecht) und aktuellen Stand prüfen.",
+        "Aussage 'Ein Tipp auf einen Banner kann ein Abo auslösen': Technik und Formulierung prüfen (WAP-Billing, Handy-Zahlung über Mobilfunkrechnung).",
+        "Beanstandungsfrist bewusst nicht genannt, weil keine Zahl in der Faktenbasis steht. Konkrete Frist (Anbieter-AGB, Rechnung) recherchieren und die Faktenbasis ergänzen. Dann den Slide mit einem 'bis wann' schärfen.",
+        "Der Slide zur Beanstandung ist allgemein gehalten. Prüfen, ob die Formulierung 'Du hast den Posten nicht beauftragt' ohne Einzelfallberatung vertretbar ist."
+      ],
+      "created": "2026-11-30T05:10:58.755157+01:00",
+      "scheduled": "2026-12-07T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-11-30T05:10:58+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-11-30T05:10:25+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -1573,10 +1601,6 @@
     {
       "t": "2026-11-20T15:37:38+01:00",
       "msg": "@stehtdir.zu: 5 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-20T15:35:03+01:00",
-      "msg": "@onebetterthought: 5 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-11-30",
