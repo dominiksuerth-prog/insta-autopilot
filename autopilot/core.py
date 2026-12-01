@@ -687,7 +687,10 @@ def refresh_stats(cfg, state, max_posts=30, every_hours=6, max_age_days=60):
               "at": t_now.isoformat(timespec="seconds")}
         if info.get("permalink"):
             p["permalink"] = info["permalink"]
-        if not state.get("insights_off"):
+        off = state.get("insights_off")
+        if not isinstance(off, dict):
+            off = state["insights_off"] = {}
+        if p["channel"] not in off:
             try:
                 ins = _ig_call("GET", _graph(cfg, f"/{p['media_id']}/insights"), metric=STAT_METRICS,
                                access_token=token)
@@ -698,7 +701,7 @@ def refresh_stats(cfg, state, max_posts=30, every_hours=6, max_age_days=60):
                 # z. B. fehlende Berechtigung instagram_manage_insights – dann nur Likes/Kommentare
                 print("Insights nicht verfügbar:", e)
                 if "permission" in str(e).lower() or "(#10)" in str(e) or "(#200)" in str(e):
-                    state["insights_off"] = str(e)[:200]
+                    off[p["channel"]] = str(e)[:200]   # nur dieser Kanal (z. B. keine verknüpfte FB-Seite)
         p["stats"] = st
         done += 1
     if done:

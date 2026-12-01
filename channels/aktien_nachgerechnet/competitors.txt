@@ -4,3 +4,8 @@ finanzfluss
 professorfinanzen
 deraktionaer
 # visualcapitalist  (nicht abrufbar)
+aktienmitkopf
+kapitalmarktfreunde
+getquin
+finanzrocker
+finance.charts   # winzig, aber exakt unser Format (animierte Kursvergleiche)
