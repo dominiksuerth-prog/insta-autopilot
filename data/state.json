@@ -1578,6 +1578,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T20:24:55+01:00",
+      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
+    },
+    {
       "t": "2026-12-01T20:21:41+01:00",
       "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-01.md)"
     },
@@ -1892,10 +1896,6 @@
     {
       "t": "2026-11-23T20:36:57+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Habit took 18 days for one person, 254 for another. Same study."
-    },
-    {
-      "t": "2026-11-23T20:36:57+01:00",
-      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Jahre: Nvidia – letzte 5 Jahre"
     }
   ],
   "last_autoplan": "2026-12-01",
