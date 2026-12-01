@@ -24,7 +24,7 @@
    "top": [
     {
      "format": "Reel",
-     "likes": 3473,
+     "likes": 3474,
      "comments": 29,
      "er": 0.48,
      "date": "2026-11-28",
@@ -35,8 +35,8 @@
     },
     {
      "format": "Reel",
-     "likes": 1696,
-     "comments": 1552,
+     "likes": 1699,
+     "comments": 1558,
      "er": 0.45,
      "date": "2026-12-01",
      "permalink": "https://www.instagram.com/reel/DgZnpIrSue3/",
@@ -46,7 +46,7 @@
     },
     {
      "format": "Bild",
-     "likes": 2869,
+     "likes": 2871,
      "comments": 166,
      "er": 0.42,
      "date": "2026-11-30",
@@ -161,7 +161,7 @@
    "username": "deraktionaer",
    "name": "DER AKTIONÄR | Aktien | Börse | News",
    "bio": "🇩🇪 Deutschlands führendes Börsenmagazin seit 1996\n🚀 Experten für Aktien, Börse & Trends\n💡 Starke Empfehlungen & Investmentideen ⤵️",
-   "followers": 333756,
+   "followers": 333757,
    "media_count": 8294,
    "posts_per_week": 31.1,
    "format_mix": {
@@ -236,7 +236,5 @@
    ]
   }
  ],
- "missing": [
-  "@visualcapitalist: Instagram-API-Fehler 400: Invalid user id"
- ]
+ "missing": []
 }
