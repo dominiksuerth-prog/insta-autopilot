@@ -532,9 +532,7 @@
  },
  {
   "name": "genie-4",
-  "methods": [
-   "bidiGenerateContent"
-  ],
+  "methods": [],
   "display": "Genie 4"
  },
  {
