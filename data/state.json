@@ -1633,6 +1633,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T21:16:54+01:00",
+      "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-01.md)"
+    },
+    {
       "t": "2026-12-01T21:15:01+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
     },
@@ -1947,10 +1951,6 @@
     {
       "t": "2026-11-24T20:45:37+01:00",
       "msg": "Jahre: Apple – letzte 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-11-24T20:45:37+01:00",
-      "msg": "Duell: Coca-Cola vs. PepsiCo – 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-01",
