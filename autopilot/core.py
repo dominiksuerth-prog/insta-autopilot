@@ -416,10 +416,11 @@ def obt_refill(cfg, log=print):
 def build_post(cfg, ch, topic, hint="", state=None, kind=None):
     """Text mit Claude schreiben und Slides rendern (bzw. Aktien-Reel). Gibt (post_id, Datensatz) zurück."""
     post_id = now().strftime("%Y%m%d-%H%M") + "-" + uuid.uuid4().hex[:6]
-    if kind == "reel" and is_obt(ch):
+    if kind in ("reel", "short") and is_obt(ch):
         from .obt import pipeline as obt_pipeline
         wish = " – ".join(x for x in (topic, hint) if x)
-        script = obt_pipeline.plan(cfg, ch, state or load_state(), wish)
+        fmt = "sermon" if kind == "reel" and os.getenv("GEMINI_API_KEY") else "short"
+        script = obt_pipeline.plan(cfg, ch, state or load_state(), wish, fmt=fmt)
         fields = obt_pipeline.build(cfg, ch, post_id, script)
         return post_id, {"channel": ch["id"], "status": "draft", "created": now().isoformat(), **fields}
     if kind == "quote" and is_obt(ch):
@@ -463,7 +464,7 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
             continue
         kind = None
         if is_obt(ch):   # Reel-Tag: KI-Reel; sonst Foto mit Spruch aus der Bildbibliothek
-            kind = "reel" if obt_reel_slot(ch, slot) and os.getenv("GEMINI_API_KEY") else "quote"
+            kind = "reel" if obt_reel_slot(ch, slot) else "short"   # jeden Tag ein Reel; Clip nur am Reel-Tag
         if is_reel_channel(ch) or kind:
             try:
                 topic = next_topic(state, ch) if is_reel_channel(ch) else ""   # optionale Wunschliste in topics.txt
@@ -478,7 +479,7 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
                 raise
             print(f"{kind} nicht möglich, stattdessen Karussell:", e)
             post_id, post = build_post(cfg, ch, next_topic(state, ch), state=state)
-            post.setdefault("check", []).insert(0, f"ℹ️ Geplant war {'ein KI-Reel' if kind == 'reel' else 'ein Foto mit Spruch'}: {str(e)[:150]}")
+            post.setdefault("check", []).insert(0, f"ℹ️ Geplant war {'ein KI-Reel' if kind == 'reel' else 'ein Kurz-Reel'}: {str(e)[:150]}")
         post["scheduled"] = slot.isoformat()
         state["posts"][post_id] = post
         save_state(state)  # das Thema gilt erst jetzt als verbraucht
@@ -494,10 +495,9 @@ def regenerate_post(cfg, state, post_id, topic=None, hint=""):
     ch = cfg["channels_by_id"][old["channel"]]
     if is_reel_channel(ch):
         new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state)
-    elif old.get("format") == "reel_obt":
-        new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind="reel")
-    elif is_obt(ch):   # Foto mit Spruch (auch alte Karussells werden so ersetzt)
-        new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind="quote")
+    elif is_obt(ch):   # Sermon bleibt Sermon; Kurz-Reels, alte Fotos und Karussells werden zu Kurz-Reels
+        k = "reel" if old.get("format") == "reel_obt" and (old.get("idea") or {}).get("format") == "sermon" else "short"
+        new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind=k)
     else:
         new_id, post = build_post(cfg, ch, topic or old["topic"], hint)
     post["scheduled"] = old.get("scheduled")

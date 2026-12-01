@@ -169,12 +169,29 @@ def send_line(fmt, d):
     return f"📩 Schick das jemandem, der {reel.short_name(d['name'])} im Depot hat."
 
 
+def guess_line(fmt, d):
+    """Schätzfrage als erste Zeile: wer vorher tippt, schaut bis zur Auflösung (Wettbewerbs-Analyse 12/2026)."""
+    if fmt == "jahre":
+        return f"Tipp ab, bevor du schaust: In welchem Jahr lief {reel.short_name(d['name'])} am besten? 🤔"
+    if fmt == "duell":
+        return f"Tipp vorher: Wer liegt nach {round(d['years'])} Jahren vorn? 🤔"
+    if fmt == "mythos":
+        return "Stimmt die Börsenregel – oder nicht? Tipp ab, bevor du schaust. 🤔"
+    return ""
+
+
+HASHTAGS = "#aktien #börse #nachgerechnet"
+
+
 def _caption(fmt, d, key=""):
     lines = reel.FORMATS[fmt].caption(d)
+    g = guess_line(fmt, d)
+    if g:
+        lines = [g, ""] + lines
     lines += ["", comment_question(fmt, d, key), send_line(fmt, d)]
     disc = reel.disclosure(d.get("shown", []))
     lines += ["", disc] if disc else [""]
-    lines += ["Keine Anlageberatung.", "", reel.HASHTAGS]
+    lines += ["Keine Anlageberatung.", "", HASHTAGS]
     text = "\n".join(lines).replace("\n\n\n", "\n\n").strip()
     for k, v in VERDICT_TEXT.items():
         text = text.replace(f"Urteil: {k.capitalize()}.", f"Urteil: {v}.")

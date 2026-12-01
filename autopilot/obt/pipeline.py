@@ -7,24 +7,32 @@ from . import library, render
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 
-THEMES = ["discipline when motivation is gone", "starting again after failing", "the quiet work nobody sees",
-          "comparison and running your own race", "consistency over intensity", "being alone with your goals",
-          "fear before doing the hard thing", "small promises kept to yourself", "the version of you that you owe",
-          "rest is not quitting", "patience with slow progress", "owning your mornings"]
+THEMES = ["self-respect", "keeping promises to yourself", "boundaries", "walking alone for a while",
+          "consistency over intensity", "restraint and staying quiet", "discipline when motivation is gone",
+          "starting again after failing", "the quiet work nobody sees", "running your own race",
+          "patience with slow progress", "owning your mornings"]
 
 PROMPT = """You write short, cinematic voice-over scripts for the faceless Instagram account {handle}
 (black-and-white, quiet mentor voice, deep male narrator). Tone: calm, honest, a little hard – never shouting,
-never cheesy, no clichés like "grind", "hustle", "beast mode", no emojis in the script.
+never cheesy. No clichés like "grind", "hustle", "beast mode", no soft therapy words ("healing", "you deserve",
+"soul"), no emojis in the script.
 
 Theme for this reel: {theme}
 Format: {fmt}
 - "sermon": 5 to 7 short spoken lines (max 12 words each, most shorter), building to one hard, quotable last line.
-- "oneline": exactly 1 line (max 14 words) that people want to screenshot.
+- "short": exactly 2 or 3 short spoken lines (max 10 words each) – a quick, screenshot-worthy thought.
+
+Hook and loop rules (important):
+- Line 1 is the hook: 3 to 5 words, it appears on screen in the first second. Make it stop the scroll
+  (a hard truth or a contrast, not a question like "Did you know").
+- Strong patterns (vary them): "X is not Y. It is Z." / "A and B are two different things." / one hard consequence.
+- The LAST line repeats one key word from line 1, so the reel loops naturally back to the start.
+- Speak to "you". English.
 
 Rules:
-- Original words only. No quotes from real people, no statistics, no medical or psychological claims.
+- Original words only. No quotes from real people, no names, no statistics, no medical or psychological claims.
 - Never mention self-harm, suicide, death wishes or giving up on life. Struggle = discipline, setbacks, doubt.
-- Speak to "you". English.
+- No religion, no politics.
 - Do not repeat ideas from these recent scripts:
 {recent}
 
@@ -33,8 +41,9 @@ Also choose:
 - "clip_mood": mood for the final moving shot (sermon only).
 - "clip_motion": one sentence describing subtle, slow, realistic motion for animating a still photo of that mood
   (breathing, rain, dust in light, slow push-in). No fast moves, no cuts.
-- "caption": 2-3 short lines in English that add one thought (not a copy of the script), then exactly this line:
-  "Send this to someone who needs it tonight." then 5 relevant lowercase hashtags on one line.
+- "caption": line 1 adds ONE new thought (max 12 words, not a copy of the script).{question}
+  Then exactly this line: "Send this to someone who needs it tonight."
+  Then exactly 3 relevant lowercase hashtags on one line.
 
 Answer with JSON only: {{"lines": [...], "mood": "...", "clip_mood": "...", "clip_motion": "...", "caption": "..."}}"""
 
@@ -53,18 +62,20 @@ def recent_scripts(state, ch_id, n=12):
     return [" / ".join(p.get("script", [])) for p in posts[:n]]
 
 
-def plan(cfg, ch, state, wish=""):
+def plan(cfg, ch, state, wish="", fmt=None):
     import anthropic
     from ..core import _extract_json
     n = sum(1 for p in state["posts"].values() if p["channel"] == ch["id"] and p.get("format") == "reel_obt")
-    fmt = "oneline" if n % 5 in (2, 4) else "sermon"          # ca. 60 % Sermon (mit Clip), 40 % One Line
+    fmt = fmt or "sermon"   # Reel-Tag: Sermon mit KI-Clip; sonst "short" (ohne Clip, fast kostenlos)
+    question = ("\n  Line 2 of the caption: one calm, short question to the reader (no yes/no question)."
+                if n % 3 == 2 else "")
     theme = wish or random.choice(THEMES)
     rec = "\n".join("- " + r for r in recent_scripts(state, ch["id"])) or "- (none yet)"
     msg = anthropic.Anthropic().messages.create(
         model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=900,
-        messages=[{"role": "user", "content": PROMPT.format(handle=ch["handle"], theme=theme, fmt=fmt, recent=rec)}])
+        messages=[{"role": "user", "content": PROMPT.format(handle=ch["handle"], theme=theme, fmt=fmt, recent=rec, question=question)}])
     data = _extract_json("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
-    lines = [str(x).strip() for x in data.get("lines", []) if str(x).strip()][: (1 if fmt == "oneline" else 7)]
+    lines = [str(x).strip() for x in data.get("lines", []) if str(x).strip()][: (3 if fmt == "short" else 7)]
     if not lines:
         raise RuntimeError("Claude hat kein Skript geliefert")
     mood = data.get("mood") if data.get("mood") in library.MOODS else "struggle"
@@ -100,8 +111,8 @@ def build(cfg, ch, post_id, script):
             except Exception as e:
                 notes.append(f"ℹ️ Video-Clip fehlgeschlagen, nur Bilder: {str(e)[:150]}")
                 stills += hero
-    else:
-        stills = library.pick(script["mood"], 1, rng)
+    else:   # "short": 2 Bilder, Schnitt pro Zeile, endet wieder auf Bild 1 (Loop)
+        stills = library.pick(script["mood"], 2, rng)[:2]
     if not stills:
         raise RuntimeError("Bildarchiv ist leer – erst Nachschub abwarten")
     out_dir = ROOT / "docs" / "insta" / ch["id"] / post_id

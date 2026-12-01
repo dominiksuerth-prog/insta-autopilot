@@ -196,7 +196,7 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
             scenes.append((edges[i], edges[i + 1], ("img", i % n_img)))
         scenes.append((cut, total, ("vid",)))
     else:
-        b = [tl[i]["t0"] - 0.15 for i in range(1, len(tl))][: n_img - 1]
+        b = [tl[i]["t0"] - 0.15 for i in range(1, len(tl))]   # Schnitt pro Zeile; Bilder wechseln reihum (Loop zu Bild 1)
         edges = [0.0] + b + [total]
         scenes = [(edges[i], edges[i + 1], ("img", i % n_img)) for i in range(len(edges) - 1)]
     rate = 1.0
@@ -237,10 +237,12 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
         layer = Image.new("L", (W, H), 0)
         for it in tl:
             last = it is tl[-1]
+            first = it is tl[0] and len(tl) > 1   # Hook steht ab dem ersten Bild komplett da
             end = it["t0"] + it["dur"] + it.get("gap", 0.7)
-            if it["t0"] - 0.05 <= tt and (tt < end or last):
+            if (first or it["t0"] - 0.05 <= tt) and (tt < end or last):
                 fade = 1.0 if last else min(1.0, max(0.0, (end - tt) / 0.25))
-                phrase(layer, it["text"], it["t0"], it["dur"], tt, font("serif", it.get("size", 90)),
+                phrase(layer, it["text"], -1.0 if first else it["t0"], 0.01 if first else it["dur"], tt,
+                       font("serif", it.get("size", 90)),
                        color=int(245 * fade), y_center=0.28 if last else 0.30)
         ImageDraw.Draw(layer).text((W / 2, H * 0.94), handle, font=f_hand, fill=120, anchor="mm")
         small = layer.resize((W // 4, H // 4), Image.BILINEAR)
