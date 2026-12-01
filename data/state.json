@@ -1633,6 +1633,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T21:15:01+01:00",
+      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
+    },
+    {
       "t": "2026-12-01T21:11:03+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'messages.0.content.25.image.source.base64.data: At least one of the image dimensions exceed max allowed size for many-image requests: 3000 pixels', 'details': {'error_code': 'image_dimensions_too_large', 'paths': ['messages.0.content.25'], 'max_side_length_pixels': 3000}}, 'request_id': 'req_011ChbcaLRjrhVPXCiT2UQPT'}"
     },
@@ -1947,10 +1951,6 @@
     {
       "t": "2026-11-24T20:45:37+01:00",
       "msg": "Duell: Coca-Cola vs. PepsiCo – 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-11-24T20:45:37+01:00",
-      "msg": "Jahre: Tesla – letzte 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-01",
