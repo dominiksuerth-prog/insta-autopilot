@@ -50,6 +50,22 @@ def main(job):
     (OUT / "chosen.json").write_text(json.dumps({"image": img_model, "video": vid_model}, indent=1))
     if job == "models":
         return
+    if job == "voices":
+        import wave
+        d = OUT / "voices"
+        d.mkdir(parents=True, exist_ok=True)
+        style = ("Read this like a calm, deep-voiced mentor in a black-and-white film: slow, low, controlled, "
+                 "a little hard, with short pauses between the sentences. Never cheerful.")
+        line = ("Nobody is coming to save you. Get up anyway. That is where self-respect begins.")
+        for v in ["Charon", "Orus", "Algenib", "Gacrux", "Enceladus", "Alnilam", "Iapetus", "Fenrir"]:
+            try:
+                pcm, sr = genai.speech(line, v, style, what=f"Stimmprobe {v}")
+                with wave.open(str(d / f"gemini_{v}.wav"), "wb") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
+                print("Stimme ok:", v)
+            except Exception as e:
+                print("Stimme fehlgeschlagen:", v, e)
+        return
     if job == "anchors":
         d = OUT / "anchors"; d.mkdir(exist_ok=True)
         done = []

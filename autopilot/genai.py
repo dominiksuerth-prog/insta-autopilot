@@ -247,3 +247,31 @@ def batch_poll(name):
     out = {}
     _find_images(j.get("response") or j, out)
     return out
+
+
+TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+
+
+def speech(text, voice="Charon", style="", model=None, what="Stimme"):
+    """Gemini-Sprachausgabe -> (pcm16-Bytes, Samplerate). Sehr günstig (Bruchteil eines Cents pro Satz)."""
+    import base64, re
+    charge(0.003, what)
+    prompt = f"{style.strip()}\n\n{text}" if style else text
+    last = None
+    for m in ([model] if model else TTS_MODELS):
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"],
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+        r = requests.post(f"{BASE}/models/{m}:generateContent", headers=_hdr(), json=body, timeout=180)
+        if r.status_code != 200:
+            last = f"{m}: {r.status_code} {r.text[:200]}"
+            continue
+        for c in r.json().get("candidates", []):
+            for part in c.get("content", {}).get("parts", []):
+                d = part.get("inlineData") or part.get("inline_data")
+                if d and d.get("data"):
+                    mt = d.get("mimeType") or d.get("mime_type") or ""
+                    sr = int((re.search(r"rate=(\d+)", mt) or [None, 24000])[1])
+                    return base64.b64decode(d["data"]), sr
+        last = f"{m}: keine Audiodaten"
+    raise RuntimeError(f"Sprachausgabe fehlgeschlagen ({last})")
