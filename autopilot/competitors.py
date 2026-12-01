@@ -234,13 +234,20 @@ def analyze(cfg, ch, summaries, ours=""):
                 content.append({"type": "text", "text": f"Bild bei {tt:.1f} s:"})
                 content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}})
                 frames_used += 1
-    msg = anthropic.Anthropic().messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=12000,
-                                                messages=[{"role": "user", "content": content}])
-    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
-    print("Analyse:", ch["id"], "stop_reason", getattr(msg, "stop_reason", "?"), "len", len(text))
-    if getattr(msg, "stop_reason", "") == "max_tokens":
-        text += "\n\n_(Bericht wurde gekürzt)_"
-    return text
+    client = anthropic.Anthropic()
+    model = cfg.get("claude_model", "claude-sonnet-5-5")
+    text = ""
+    for _ in range(4):   # lange Berichte in Teilen fortsetzen lassen
+        msgs = [{"role": "user", "content": content}]
+        if text:
+            msgs.append({"role": "assistant", "content": text.rstrip()})
+        msg = client.messages.create(model=model, max_tokens=8000, messages=msgs)
+        part = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        text = (text.rstrip() + part) if text else part
+        print("Analyse:", ch["id"], "stop_reason", getattr(msg, "stop_reason", "?"), "len", len(text))
+        if getattr(msg, "stop_reason", "") != "max_tokens":
+            break
+    return text.strip()
 
 
 def _ours(state, ch):
