@@ -1633,6 +1633,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T21:31:13+01:00",
+      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
+    },
+    {
       "t": "2026-12-01T21:20:39+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChbdGvC7VrSeqkbBN4pVR'}"
     },
@@ -1947,10 +1951,6 @@
     {
       "t": "2026-11-24T20:46:46+01:00",
       "msg": "Preiserhöhung bekommen? Dein Sonderkündigungsrecht: freigegeben"
-    },
-    {
-      "t": "2026-11-24T20:46:46+01:00",
-      "msg": "Treadmill or park? Walking helped creativity either way: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-01",
