@@ -996,7 +996,13 @@
       "created": "2026-11-24T01:19:36.886107+01:00",
       "scheduled": "2026-12-01T18:00:00+01:00",
       "media_id": "18071472845784267",
-      "published": "2026-12-01T19:54:00.094710+01:00"
+      "published": "2026-12-01T19:54:00.094710+01:00",
+      "permalink": "https://www.instagram.com/p/Dgaq1VrkbFb/",
+      "stats": {
+        "likes": 0,
+        "comments": 0,
+        "at": "2026-12-01T19:59:41+01:00"
+      }
     },
     "20261124-2034-11d33a": {
       "channel": "aktien_nachgerechnet",
@@ -1364,7 +1370,13 @@
       "scheduled": "2026-12-01T19:00:00+01:00",
       "reminded": true,
       "media_id": "18350066884145273",
-      "published": "2026-12-01T19:54:44.175590+01:00"
+      "published": "2026-12-01T19:54:44.175590+01:00",
+      "permalink": "https://www.instagram.com/p/Dgaq6PHDvHm/",
+      "stats": {
+        "likes": 0,
+        "comments": 0,
+        "at": "2026-12-01T19:59:41+01:00"
+      }
     },
     "20261130-2017-944772": {
       "channel": "onebetterthought",
