@@ -239,11 +239,13 @@ def analyze(cfg, ch, summaries, ours=""):
     text = ""
     for _ in range(4):   # lange Berichte in Teilen fortsetzen lassen
         msgs = [{"role": "user", "content": content}]
-        if text:
-            msgs.append({"role": "assistant", "content": text.rstrip()})
-        msg = client.messages.create(model=model, max_tokens=8000, messages=msgs)
+        if text:   # Fortsetzung (Vorbefüllen der Antwort unterstützt das Modell nicht)
+            msgs += [{"role": "assistant", "content": text.rstrip()},
+                     {"role": "user", "content": "Setze den Bericht exakt an der Stelle fort, an der er abbricht. "
+                                                 "Wiederhole nichts, keine Einleitung."}]
+        msg = client.messages.create(model=model, max_tokens=16000, messages=msgs)
         part = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-        text = (text.rstrip() + part) if text else part
+        text = (text.rstrip() + ("" if part[:1] in ",.;:)" else " ") + part.lstrip()) if text else part
         print("Analyse:", ch["id"], "stop_reason", getattr(msg, "stop_reason", "?"), "len", len(text))
         if getattr(msg, "stop_reason", "") != "max_tokens":
             break
