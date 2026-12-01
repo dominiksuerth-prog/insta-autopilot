@@ -44,10 +44,19 @@ def plan(cfg, ch, state, wish=""):
     from .pipeline import THEMES
     theme = wish or random.choice(THEMES)
     rec = "\n".join("- " + r for r in recent_lines(state, ch["id"]) if r) or "- (none yet)"
-    msg = anthropic.Anthropic().messages.create(
-        model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=500,
-        messages=[{"role": "user", "content": PROMPT.format(handle=ch["handle"], theme=theme, recent=rec)}])
-    data = _extract_json("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
+    data, err = None, None
+    for _ in range(3):   # gelegentlich kommt kein sauberes JSON – dann neu fragen
+        try:
+            msg = anthropic.Anthropic().messages.create(
+                model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=800,
+                messages=[{"role": "user", "content": PROMPT.format(handle=ch["handle"], theme=theme, recent=rec)}])
+            data = _extract_json("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
+            if isinstance(data, dict) and data.get("line"):
+                break
+        except Exception as e:
+            err = e
+    if not isinstance(data, dict):
+        raise RuntimeError(f"Claude hat kein JSON geliefert ({err})")
     line = str(data.get("line", "")).strip().strip('"“”')
     if not line:
         raise RuntimeError("Claude hat keinen Spruch geliefert")
