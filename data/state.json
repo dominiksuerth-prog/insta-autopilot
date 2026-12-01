@@ -1615,7 +1615,7 @@
     },
     "20261201-1953-5a23af": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-01T19:53:13.153478+01:00",
       "format": "quote_obt",
       "topic": "Bild: Nothing built to last ever felt fast while you were building",
@@ -1632,6 +1632,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-01T21:43:45+01:00",
+      "msg": "Bild: Nothing built to last ever felt fast while you were building: freigegeben"
+    },
     {
       "t": "2026-12-01T21:33:51+01:00",
       "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-01.md)"
@@ -1947,10 +1951,6 @@
     {
       "t": "2026-11-24T20:46:46+01:00",
       "msg": "Verträge nach Mindestlaufzeit: monatlich kündbar: freigegeben"
-    },
-    {
-      "t": "2026-11-24T20:46:46+01:00",
-      "msg": "What happens in your brain when you say \"angry\" out loud?: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-01",
