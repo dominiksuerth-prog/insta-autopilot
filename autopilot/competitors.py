@@ -111,7 +111,19 @@ Nummeriert, jeweils: Maßnahme · warum (Beleg) · wie umsetzen im Autopilot (ko
 ## Nicht übernehmen
 - was nicht zu unserem Kanal passt oder rechtlich/inhaltlich heikel ist (z. B. fremde Zitate, Anlageberatung)
 
-Regeln: Keine Texte oder Bilder der anderen kopieren – nur Muster ableiten. Keine erfundenen Zahlen."""
+Regeln: Keine Texte oder Bilder der anderen kopieren – nur Muster ableiten. Keine erfundenen Zahlen.
+Wichtig: ER misst nur Likes+Kommentare pro Follower. Reels erreichen vor allem Nicht-Follower (Aufrufe, Shares),
+das bildet ER nicht ab – Format-Vergleiche Reel vs. Bild daher vorsichtig formulieren.
+Unsere eigenen Zahlen sind bei kleinem Kanal nicht aussagekräftig – nicht darauf herumreiten.
+{current}"""
+
+
+CURRENT = {
+    "onebetterthought": "Aktuelles Konzept: englisch, Schwarz-Weiß, gesichtslos. Täglich 19 Uhr im Wechsel: KI-Reel (S/W-Bilder + "
+                        "kurzer KI-Clip, tiefe KI-Stimme, Wort-für-Wort-Untertitel, ~20 s) und Einzelbild (S/W-Foto + eigener Spruch).",
+    "aktien_nachgerechnet": "Aktuelles Konzept: deutsch, gesichtslos, Reels mit berechneten Kursvergleichen (Mythos-Check, "
+                            "Aktien-Duell, 5-Jahres-Rückblick), Diagramm-Animation, keine Anlageberatung.",
+}
 
 
 def analyze(cfg, ch, summaries, ours=""):
@@ -123,7 +135,8 @@ def analyze(cfg, ch, summaries, ours=""):
         rows.append(f"@{s['username']} | {s['followers']} | {s['posts_per_week']} | {s['format_mix']} | "
                     f"{s['er_median']} | {s['er_by_format']} | {s['avg_caption_len']} | {s['avg_hashtags']}")
     content = [{"type": "text", "text": PROMPT.format(handle=ch["handle"], style=style, ours=ours or "-",
-                                                      table="\n".join(rows))}]
+                                                      table="\n".join(rows),
+                                                      current=CURRENT.get(ch["id"], ""))}]
     images = 0
     for s in summaries:
         for i, p in enumerate(s["top"][:3]):
@@ -134,7 +147,7 @@ def analyze(cfg, ch, summaries, ours=""):
                 if b:
                     content.append(b)
                     images += 1
-    msg = anthropic.Anthropic().messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=3500,
+    msg = anthropic.Anthropic().messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=9000,
                                                 messages=[{"role": "user", "content": content}])
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
 

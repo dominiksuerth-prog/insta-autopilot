@@ -3,4 +3,4 @@
 finanzfluss
 professorfinanzen
 deraktionaer
-visualcapitalist
+# visualcapitalist  (nicht abrufbar)
