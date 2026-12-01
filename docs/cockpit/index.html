@@ -34,6 +34,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .tabs{display:flex;gap:4px}
 .tab{border:0;background:transparent;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:650;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tab .ic{font-size:15px}
+.cmp-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.cmp-k{padding:12px 14px;margin:0}.cmp-k b{font-size:15px}
+.cmp-md{line-height:1.55}.cmp-md p{margin:6px 0}.cmp-md ul,.cmp-md ol{margin:4px 0 8px;padding-left:20px}.cmp-md li{margin:3px 0}
+.cmp-h{margin:16px 0 6px}h2.cmp-h{font-size:19px}h3.cmp-h{font-size:16px}
+.cmp-tw{overflow-x:auto}.cmp-t{border-collapse:collapse;font-size:13px;margin:8px 0}.cmp-t td,.cmp-t th{border-bottom:1px solid #e5e5e5;padding:5px 8px;text-align:left;white-space:nowrap}
 .tab.on{background:var(--ink);color:#fff}
 .tab .cnt{background:var(--draft);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:17px;font-weight:700}
 .chanbar{max-width:1120px;margin:0 auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -244,6 +249,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:13px}
       <button class="tab on" data-v="today"><span class="ic">☀︎</span><span>Heute</span></button>
       <button class="tab" data-v="week"><span class="ic">▦</span><span>Woche</span></button>
       <button class="tab" data-v="posts"><span class="ic">◫</span><span>Beiträge</span></button>
+      <button class="tab" data-v="comp"><span class="ic">⌕</span><span>Analyse</span></button>
       <button class="tab" data-v="channels"><span class="ic">⚙︎</span><span>Kanäle</span></button>
       <button class="tab" data-v="log"><span class="ic">≡</span><span>Protokoll</span></button>
     </nav>
@@ -466,7 +472,7 @@ function render(){
   $("#chanbar").style.display = showBar ? "" : "none";
   $("#chanbar").innerHTML = showBar ? `<button class="chip ${S.filter==="all"?"on":""}" data-filter="all">Alle Kanäle</button>` +
     S.channels.map(c=>`<button class="chip ${S.filter===c.id?"on":""}" data-filter="${c.id}"><span class="cdot" style="background:${c._color}"></span>${esc(c.handle)}${c.active?"":" <span style='opacity:.6'>(pausiert)</span>"}</button>`).join("") : "";
-  app.innerHTML = {today:todayView, week:weekView, posts:postsView, channels:channelsView, log:logView}[S.view]();
+  app.innerHTML = {today:todayView, week:weekView, posts:postsView, comp:compView, channels:channelsView, log:logView}[S.view]();
   setStatus();
 }
 
@@ -702,6 +708,78 @@ function channelsView(){
   return html;
 }
 
+/* ------------------------------------------------------------ Wettbewerbs-Analyse */
+function mdHtml(md){                       // kleiner Markdown-Renderer für die Analyse-Berichte
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,"$1<i>$2</i>")
+    .replace(/(https?:\/\/[^\s<)|]+)/g,'<a href="$1" target="_blank" rel="noopener">Link ↗</a>');
+  const out=[]; let list=[], table=null;
+  const flushList=()=>{ if(!list.length) return; let h="", stack=[];
+    for (const it of list){
+      while(stack.length-1<it.d){ const tg=it.n?"ol":"ul"; h+=`<${tg}>`; stack.push(tg); }
+      while(stack.length-1>it.d){ h+=`</li></${stack.pop()}>`; }
+      if (h.endsWith("</li>")||/<\/[ou]l>$/.test(h)&&!h.endsWith("<ul>")&&!h.endsWith("<ol>")) {}
+      h+= (h.endsWith("<ul>")||h.endsWith("<ol>")) ? `<li>${inl(it.t)}` : `</li><li>${inl(it.t)}`;
+    }
+    while(stack.length){ h+=`</li></${stack.pop()}>`; }
+    out.push(h.replace(/<\/li><\/li>/g,"</li>")); list=[]; };
+  const flushTable=()=>{ if(!table) return; const [hd,...rows]=table.filter(r=>!/^\|?\s*-+/.test(r[0]||"") && !r.every(c=>/^-+$/.test(c.trim())));
+    out.push(`<div class="cmp-tw"><table class="cmp-t"><tr>${hd.map(c=>`<th>${inl(c)}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</table></div>`); table=null; };
+  for (const raw of md.split("\n")){
+    const line = raw.replace(/\s+$/,"");
+    if (/^\s*\|/.test(line)){ flushList(); (table=table||[]).push(line.trim().replace(/^\||\|$/g,"").split("|").map(s=>s.trim())); continue; }
+    flushTable();
+    let m;
+    if ((m=line.match(/^(#{1,4})\s+(.*)/))){ flushList(); const lv=Math.min(4,m[1].length+1); out.push(`<h${lv} class="cmp-h">${inl(m[2])}</h${lv}>`); continue; }
+    if ((m=line.match(/^(\s*)([-*]|\d+\.)\s+(.*)/))){ list.push({d:Math.floor(m[1].length/2), n:/\d/.test(m[2]), t:m[3]}); continue; }
+    if (!line.trim()){ flushList(); continue; }
+    flushList(); out.push(`<p>${inl(line)}</p>`);
+  }
+  flushList(); flushTable();
+  return out.join("");
+}
+async function loadComp(id){
+  S.comp = S.comp || {};
+  S.comp[id] = {loading:true};
+  try{
+    const j = await readFile(`data/competitors/${id}/latest.json`);
+    if (!j){ S.comp[id] = {none:true}; }
+    else {
+      const data = JSON.parse(j.text);
+      const md = await readFile(`data/competitors/${id}/${data.date}.md`);
+      S.comp[id] = {data, md: md?.text || ""};
+    }
+  }catch(err){ S.comp[id] = {error: err.message}; }
+  if (S.view==="comp") render();
+}
+function compView(){
+  const chans = S.channels.filter(c=>c.competitors_weekly);
+  if (!chans.length) return `<p class="muted" style="margin-top:24px">Für keinen Kanal ist die Wettbewerbs-Analyse eingeschaltet.</p>`;
+  if (!S.compCh || !chans.some(c=>c.id===S.compCh)) S.compCh = chans[0].id;
+  const c = chan(S.compCh), st = (S.comp||{})[c.id];
+  if (!st) { loadComp(c.id); }
+  const chips = chans.map(x=>`<button class="chip ${x.id===c.id?"on":""}" data-comp-ch="${x.id}"><span class="cdot" style="background:${x._color}"></span>${esc(x.handle)}</button>`).join("");
+  let body;
+  if (!st || st.loading) body = `<p class="muted"><span class="spin"></span> Lade Analyse …</p>`;
+  else if (st.error) body = `<div class="warnbox">${esc(st.error)}</div>`;
+  else if (st.none) body = `<p class="muted">Noch keine Analyse vorhanden.</p>`;
+  else {
+    const prof = (st.data.profiles||[]).slice().sort((a,b)=>b.er_median-a.er_median);
+    body = `<div class="small muted">Stand ${esc(new Date(st.data.date+"T12:00:00").toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}))} · läuft automatisch jeden Montag</div>
+      <div class="cmp-kpis">${prof.map(p=>`<div class="card cmp-k"><b>@${esc(p.username)}</b>
+        <div class="small muted">${num(p.followers)} Follower · ${p.posts_per_week} Posts/Woche</div>
+        <div class="small">ER Median <b>${String(p.er_median).replace(".",",")} %</b></div>
+        <div class="small muted">${Object.entries(p.er_by_format||{}).map(([k,v])=>`${esc(k)} ${String(v).replace(".",",")} %`).join(" · ")}</div></div>`).join("")}</div>
+      ${(st.data.missing||[]).length?`<div class="warnbox small">Nicht abrufbar: ${st.data.missing.map(m=>esc(m.split(":")[0])).join(", ")} (privat, kein Business-/Creator-Profil oder Name falsch)</div>`:""}
+      <div class="card cmp-md">${mdHtml(st.md.replace(/^# .*\n/,""))}</div>`;
+  }
+  return `<div class="row" style="margin-top:18px;flex-wrap:wrap;gap:8px">${chips}</div>
+    <div class="actions" style="margin:12px 0">
+      <button class="btn pri sm" data-comp-run="${c.id}">Jetzt neu analysieren</button>
+      <button class="btn sm" data-edit="competitors" data-id="${c.id}">Wettbewerber bearbeiten</button>
+      <button class="btn sm" data-comp-reload="${c.id}">Aktualisieren</button></div>
+    ${body}`;
+}
+
 function logView(){
   const entries = S.state.log || [];
   const runs = S.runs.map(r=>`<div><time>${rel(r.updated_at)}</time><span>${r.status!=="completed"?"läuft":r.conclusion==="success"?"✓ erfolgreich":"✕ "+esc(r.conclusion)} · ${r.event==="schedule"?"automatisch":"vom Cockpit"} · <a href="${esc(r.html_url)}" target="_blank" rel="noopener">Details</a></span></div>`).join("");
@@ -925,7 +1003,7 @@ function openAddPost(){
 
 async function openEditor(kind, cid){
   const c = chan(cid);
-  const path = `channels/${cid}/${kind==="topics"?"topics.txt":kind==="facts"?"facts.md":"style.md"}`;
+  const path = `channels/${cid}/${kind==="topics"?"topics.txt":kind==="facts"?"facts.md":kind==="competitors"?"competitors.txt":"style.md"}`;
   const f = await readFile(path);
   let text = f?.text || "", used = [];
   let hint = "";
@@ -937,8 +1015,10 @@ async function openEditor(kind, cid){
     hint = `Eine Zeile = ein Post, von oben nach unten. ${idx} Themen sind bereits verbraucht (nicht angezeigt).`;
   } else if (kind==="facts"){
     hint = "Nur was hier steht, darf als Zahl, Betrag, Frist oder Studie in Posts vorkommen. Zeilen mit [PRÜFEN] an der Quelle prüfen und die Markierung dann löschen – erst danach lässt sich der Kanal aktivieren.";
+  } else if (kind==="competitors"){
+    hint = "Ein Instagram-Name pro Zeile (ohne @). Nur Business- und Creator-Profile sind abrufbar. Zeilen mit # werden ignoriert.";
   } else hint = "Ton, Zielgruppe und Regeln für Claude.";
-  const title = {topics:isReel(c)?"Wunschliste":"Themen",facts:"Faktenbasis",style:"Stil"}[kind] + " – " + esc(c.handle);
+  const title = {topics:isReel(c)?"Wunschliste":"Themen",facts:"Faktenbasis",style:"Stil",competitors:"Wettbewerber"}[kind] + " – " + esc(c.handle);
   sheet(title, `
     <p class="small muted" style="margin-top:0">${hint}</p>
     <textarea class="code" id="edTxt">${esc(text)}</textarea>
@@ -1030,6 +1110,12 @@ document.addEventListener("click", async e=>{
     try{ await sendJob({action:"plan", channel:pn.dataset.planNow, days:3}); toast("Claude schreibt Entwürfe für die freien Termine – ca. 1–2 Min. pro Post"); }
     catch(err){ toast(err.message); } return; }
   const o = t.closest("[data-open]"); if (o){ openPost(o.dataset.open); return; }
+  const cc = t.closest("[data-comp-ch]"); if (cc){ S.compCh = cc.dataset.compCh; render(); return; }
+  const cr = t.closest("[data-comp-reload]"); if (cr){ loadComp(cr.dataset.compReload); render(); return; }
+  const cn = t.closest("[data-comp-run]");
+  if (cn){ cn.disabled=true;
+    try{ await sendJob({action:"competitors", channel:cn.dataset.compRun}); toast("Analyse läuft – Ergebnis in ca. 3–5 Min. hier und per Telegram"); }
+    catch(err){ toast(err.message); cn.disabled=false; } return; }
   const a = t.closest("[data-act]");
   if (a){
     const act=a.dataset.act;
