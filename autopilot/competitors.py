@@ -31,9 +31,11 @@ def handles(ch):
 
 
 def fetch(cfg, ch, username):
+    """Abfrage läuft über ein mit einer Facebook-Seite verknüpftes Konto (Pflicht bei Business Discovery)."""
     from .core import _graph, _ig_call, get_token
-    data = _ig_call("GET", _graph(cfg, f"/{ch['ig_user_id']}"),
-                    fields=f"business_discovery.username({username}){{{FIELDS}}}", access_token=get_token(ch))
+    via = cfg["channels_by_id"].get(cfg.get("discovery_channel", "onebetterthought"), ch)
+    data = _ig_call("GET", _graph(cfg, f"/{via['ig_user_id']}"),
+                    fields=f"business_discovery.username({username}){{{FIELDS}}}", access_token=get_token(via))
     return data["business_discovery"]
 
 
