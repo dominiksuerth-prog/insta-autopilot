@@ -84,10 +84,14 @@ def fresh(idx, mood, days=28):
             and all(u < lim for u in m.get("used", []))]
 
 
-def pick(mood, n, rng=None, mark=True):
-    """Bis zu n Bilder einer Stimmung, die 28 Tage nicht genutzt wurden; notfalls die am längsten ungenutzten."""
+def pick(mood, n, rng=None, mark=True, avoid=None):
+    """Bis zu n Bilder einer Stimmung, die 28 Tage nicht genutzt wurden; notfalls die am längsten ungenutzten.
+    avoid: Dateinamen, die nicht vorkommen sollen (z. B. Bilder der Originalversion beim Recycling)."""
     rng = rng or random.Random()
     idx = load()
+    skip = {Path(a).stem for a in (avoid or [])}
+    idx = {k: v for k, v in idx.items() if k not in skip} if skip else idx
+    full = load() if skip else idx
     cand = fresh(idx, mood)
     rng.shuffle(cand)
     if len(cand) < n:
@@ -101,8 +105,8 @@ def pick(mood, n, rng=None, mark=True):
     out = cand[:n]
     if mark:
         for x in out:
-            idx[x].setdefault("used", []).append(_today().isoformat())
-        save(idx)
+            full[x].setdefault("used", []).append(_today().isoformat())
+        save(full)
     return [LIB / f"{x}.jpg" for x in out]
 
 

@@ -420,8 +420,13 @@ def build_post(cfg, ch, topic, hint="", state=None, kind=None):
         from .obt import pipeline as obt_pipeline
         wish = " – ".join(x for x in (topic, hint) if x)
         fmt = "sermon" if kind == "reel" and os.getenv("GEMINI_API_KEY") else "short"
-        script = obt_pipeline.plan(cfg, ch, state or load_state(), wish, fmt=fmt)
-        fields = obt_pipeline.build(cfg, ch, post_id, script)
+        st = state or load_state()
+        rc = None if wish else obt_pipeline.recycle_candidate(st, ch, now().date())
+        if rc:   # ab Mitte Januar: starke alte Reels neu geschnitten wiederverwenden
+            fields = obt_pipeline.remix(cfg, ch, st, rc[0], rc[1], post_id)
+        else:
+            script = obt_pipeline.plan(cfg, ch, st, wish, fmt=fmt)
+            fields = obt_pipeline.build(cfg, ch, post_id, script)
         return post_id, {"channel": ch["id"], "status": "draft", "created": now().isoformat(), **fields}
     if kind == "quote" and is_obt(ch):
         from .obt import quote

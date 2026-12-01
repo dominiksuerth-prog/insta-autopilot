@@ -99,7 +99,22 @@ def build(cfg, ch, post_id, script):
     lines = [{"text": t, "size": sizes(i, len(script["lines"])), "gap": 1.1 if i == len(script["lines"]) - 2 else 0.75}
              for i, t in enumerate(script["lines"])]
     clip_path = None
-    if script["format"] == "sermon":
+    if script.get("clip"):   # Recycling: gespeicherten Clip wiederverwenden (keine neuen Kosten)
+        try:
+            import requests
+            from ..aktien.pipeline import video_url
+            r = requests.get(video_url(script["clip"]), timeout=120)
+            r.raise_for_status()
+            clip_path = Path(tempfile.gettempdir()) / script["clip"]
+            clip_path.write_bytes(r.content)
+        except Exception as e:
+            notes.append(f"ℹ️ Gespeicherter Clip nicht ladbar, nur Bilder: {str(e)[:120]}")
+            clip_path = None
+    if script["format"] == "sermon" and script.get("clip"):
+        stills = library.pick(script["mood"], 3, rng, avoid=script.get("avoid_stills"))
+        if clip_path is None:
+            stills += library.pick(script["clip_mood"], 1, rng)
+    elif script["format"] == "sermon":
         stills = library.pick(script["mood"], 3, rng)
         hero = library.pick(script["clip_mood"], 1, rng)
         if hero:
@@ -110,7 +125,7 @@ def build(cfg, ch, post_id, script):
                           "film grain. Faces stay turned away or in shadow. One continuous shot, no cuts, no text.")
                 b = genai.video(prompt, m["video"], first_frame=("image/jpeg", hero[0].read_bytes()), seconds=5,
                                 what=f"Clip {post_id}")
-                clip_path = Path(tempfile.gettempdir()) / f"{post_id}_clip.mp4"
+                clip_path = Path(tempfile.gettempdir()) / f"{ch['id']}_clip_{post_id}.mp4"
                 clip_path.write_bytes(b)
             except genai.GenAILimit as e:
                 notes.append(f"ℹ️ Ohne Video-Clip: {e}")
@@ -119,7 +134,7 @@ def build(cfg, ch, post_id, script):
                 notes.append(f"ℹ️ Video-Clip fehlgeschlagen, nur Bilder: {str(e)[:150]}")
                 stills += hero
     else:   # "short": 2 Bilder, Schnitt pro Zeile, endet wieder auf Bild 1 (Loop)
-        stills = library.pick(script["mood"], 2, rng)[:2]
+        stills = library.pick(script["mood"], 2, rng, avoid=script.get("avoid_stills"))[:2]
     if not stills:
         raise RuntimeError("Bildarchiv ist leer – erst Nachschub abwarten")
     out_dir = ROOT / "docs" / "insta" / ch["id"] / post_id
@@ -132,9 +147,78 @@ def build(cfg, ch, post_id, script):
     print(f"OBT-Reel gerendert in {time.time() - t0:.0f} s ({total:.1f} s lang): {name}")
     from ..aktien.pipeline import store_video, video_url
     store_video(tmp)
+    clip_name = script.get("clip")
+    if clip_path and not clip_name:   # KI-Clip aufheben -> kann beim Recycling erneut genutzt werden
+        try:
+            store_video(clip_path)
+            clip_name = clip_path.name
+        except Exception as e:
+            print("Clip nicht gespeichert:", e)
     base = cfg["public_base_url"].rstrip("/")
     caption = script["caption"] or "Send this to someone who needs it tonight."
     return {"urls": [f"{base}/{ch['id']}/{post_id}/cover.jpg"], "video": name, "video_url": video_url(name),
             "caption": caption, "topic": "Reel: " + script["lines"][0][:60], "script": script["lines"],
             "idea": {k: script[k] for k in ("format", "theme", "mood")}, "format": "reel_obt",
+            "clip": clip_name, "stills": [s.name for s in stills], "recycled_from": script.get("recycled_from"),
             "ai_generated": True, "check": notes}
+
+
+# ---------------------------------------------------------------- Recycling (ab Mitte Januar 2027)
+RECYCLE_FROM = "2027-01-15"
+RECYCLE_MIN_AGE_DAYS = 45
+RECYCLE_EVERY = 4            # höchstens jeder 4. Post ist recycelt (Instagram wertet „Originalität“ im 30-Tage-Fenster)
+RECYCLE_TOP_SHARE = 0.2      # nur die besten 20 % nach Aufrufen
+
+CAPTION_PROMPT = """Write a fresh Instagram caption for this reel on {handle} (black-and-white, calm mentor voice).
+Script: {script}
+Line 1: one new thought (max 12 words, not a copy of the script).{question}
+Then exactly: "Send this to someone who needs it tonight." Then exactly 3 relevant lowercase hashtags on one line.
+Answer with the caption text only."""
+
+
+def recycle_candidate(state, ch, today):
+    """Bester alter Reel, der wieder dran sein darf – sonst None."""
+    from datetime import datetime, timedelta
+    if today.isoformat() < RECYCLE_FROM:
+        return None
+    mine = sorted((p for p in state["posts"].values() if p["channel"] == ch["id"] and p.get("status") != "replaced"),
+                  key=lambda p: p.get("created", ""), reverse=True)
+    if any(p.get("recycled_from") for p in mine[:RECYCLE_EVERY - 1]):
+        return None
+    pub = [(pid, p) for pid, p in state["posts"].items() if p["channel"] == ch["id"] and p.get("status") == "published"
+           and p.get("format") == "reel_obt" and p.get("script") and (p.get("stats") or {}).get("views") is not None]
+    if len(pub) < 5:
+        return None
+    pub.sort(key=lambda kv: kv[1]["stats"]["views"], reverse=True)
+    top = pub[:max(1, int(len(pub) * RECYCLE_TOP_SHARE))]
+    used = {p.get("recycled_from") for p in state["posts"].values() if p.get("recycled_from")
+            and (p.get("created") or "") > (today - timedelta(days=90)).isoformat()}
+    cutoff = (today - timedelta(days=RECYCLE_MIN_AGE_DAYS)).isoformat()
+    for pid, p in top:
+        if pid in used or (p.get("published") or "9999") > cutoff or p.get("recycled_from"):
+            continue
+        return pid, p
+    return None
+
+
+def remix(cfg, ch, state, old_id, old, post_id):
+    """Gleicher Text und Ton, neue Bilder, neue Musik, neue Caption -> für Instagram ein neues Video."""
+    import anthropic
+    idea = old.get("idea") or {}
+    script = {"format": idea.get("format", "sermon" if len(old["script"]) > 3 else "short"),
+              "theme": idea.get("theme", ""), "lines": list(old["script"]), "mood": idea.get("mood", "struggle"),
+              "clip_mood": idea.get("mood", "struggle"), "clip_motion": "", "clip": old.get("clip"),
+              "avoid_stills": old.get("stills") or [], "recycled_from": old_id}
+    try:
+        q = "\nLine 2: one calm, short question to the reader." if random.random() < 0.34 else ""
+        msg = anthropic.Anthropic().messages.create(
+            model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=300,
+            messages=[{"role": "user", "content": CAPTION_PROMPT.format(handle=ch["handle"],
+                                                                           script=" / ".join(script["lines"]), question=q)}])
+        script["caption"] = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
+    except Exception as e:
+        print("Neue Caption fehlgeschlagen:", e)
+        script["caption"] = old.get("caption", "")
+    fields = build(cfg, ch, post_id, script)
+    fields["check"] = [f"♻️ Neu geschnittene Version eines starken Reels ({old.get('topic', old_id)})"] + fields.get("check", [])
+    return fields
