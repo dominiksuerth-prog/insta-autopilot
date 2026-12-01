@@ -114,6 +114,18 @@ def handle_job(cfg, state, job):
             except Exception as e:
                 print("DIAG", path, "FEHLER", e)
         return
+    if a == "competitors_probe":
+        from autopilot import competitors
+        competitors.probe(cfg, cfg["channels_by_id"][job["channel"]], job.get("names") or [])
+        return
+    if a == "stats_now":   # Statistik inkl. Insights sofort neu holen
+        state.pop("insights_off", None)
+        for p in state["posts"].values():
+            (p.get("stats") or {}).pop("at", None)
+        save_state(state)
+        n = core.refresh_stats(cfg, load_state(), max_posts=60, every_hours=0)
+        log(load_state(), f"Statistik für {n} Posts neu geholt")
+        return
     if a == "competitors":
         targets = [job["channel"]] if job.get("channel") else [c["id"] for c in cfg["channels"] if c.get("competitors_weekly")]
         for cid in targets:

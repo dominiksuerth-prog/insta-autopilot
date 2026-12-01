@@ -56,7 +56,9 @@ def summarize(bd):
                       "er": round(100 * eng / fol, 2), "date": (m.get("timestamp") or "")[:10],
                       "permalink": m.get("permalink"), "caption": cap[:600],
                       "caption_len": len(cap), "hashtags": len(re.findall(r"#\w+", cap)),
-                      "img": m.get("thumbnail_url") or m.get("media_url")})
+                      "img": m.get("thumbnail_url") or m.get("media_url"),
+                      "video": m.get("media_url") if m.get("media_type") == "VIDEO" else None,
+                      "ts": m.get("timestamp")})
     dates = sorted(p["date"] for p in posts if p["date"])
     weeks = 1.0
     if len(dates) > 1:
@@ -67,13 +69,17 @@ def summarize(bd):
         mix[p["format"]] = mix.get(p["format"], 0) + 1
     by_fmt = {f: round(statistics.mean(p["er"] for p in posts if p["format"] == f), 2) for f in mix}
     top = sorted(posts, key=lambda p: p["er"], reverse=True)
+    med = statistics.median([p["er"] for p in posts]) if posts else 0
+    for p in posts:   # relativ zum eigenen Median -> Profile unterschiedlicher Größe vergleichbar
+        p["rel"] = round(p["er"] / med, 2) if med else None
+    reels = sorted((p for p in posts if p["format"] == "Reel" and p.get("video")), key=lambda p: p["er"], reverse=True)
     return {"username": bd.get("username"), "name": bd.get("name"), "bio": bd.get("biography"),
             "followers": bd.get("followers_count"), "media_count": bd.get("media_count"),
             "posts_per_week": round(len(posts) / weeks, 1), "format_mix": mix, "er_by_format": by_fmt,
             "er_median": round(statistics.median([p["er"] for p in posts]), 2) if posts else 0,
             "avg_caption_len": round(statistics.mean([p["caption_len"] for p in posts])) if posts else 0,
             "avg_hashtags": round(statistics.mean([p["hashtags"] for p in posts]), 1) if posts else 0,
-            "top": top[:5]}
+            "top": top[:5], "top_reels": reels[:3], "_all": posts}
 
 
 def _image_block(url):
@@ -85,6 +91,49 @@ def _image_block(url):
     except Exception:
         pass
     return None
+
+
+def timing(summaries):
+    """Resonanz nach Wochentag und Uhrzeit (Berliner Zeit), relativ zum Median des jeweiligen Profils."""
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Berlin")
+    days, slots = {}, {}
+    names = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+    for s in summaries:
+        for p in s.get("_all", []):
+            if not p.get("ts") or p.get("rel") is None:
+                continue
+            d = datetime.strptime(p["ts"], "%Y-%m-%dT%H:%M:%S%z").astimezone(tz)
+            days.setdefault(names[d.weekday()], []).append(p["rel"])
+            b = f"{d.hour // 3 * 3:02d}–{d.hour // 3 * 3 + 3:02d} Uhr"
+            slots.setdefault(b, []).append(p["rel"])
+    f = lambda dct, order=None: [(k, round(statistics.median(v), 2), len(v)) for k, v in
+                                 (sorted(dct.items(), key=lambda kv: (order or sorted(dct)).index(kv[0])))]
+    return {"weekday": f(days, names), "time": f(slots)}
+
+
+def _frames(url, n_max=4):
+    """Lädt ein Reel herunter und zieht Standbilder bei 0,3 s, 1,5 s, 3 s und kurz vor Schluss (nur zur Analyse, nichts wird gespeichert)."""
+    import subprocess, tempfile, imageio_ffmpeg
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    out = []
+    with tempfile.TemporaryDirectory() as td:
+        vid = Path(td) / "v.mp4"
+        r = requests.get(url, timeout=60)
+        if r.status_code != 200 or len(r.content) > 60_000_000:
+            return [], None
+        vid.write_bytes(r.content)
+        info = subprocess.run([ff, "-i", str(vid)], capture_output=True, text=True).stderr
+        m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info)
+        dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else None
+        times = [0.3, 1.5, 3.0] + ([max(0.5, dur - 1.0)] if dur and dur > 4.5 else [])
+        for i, tt in enumerate(times[:n_max]):
+            jp = Path(td) / f"f{i}.jpg"
+            subprocess.run([ff, "-y", "-loglevel", "error", "-ss", f"{tt}", "-i", str(vid), "-frames:v", "1",
+                            "-vf", "scale=480:-2", "-q:v", "5", str(jp)])
+            if jp.exists():
+                out.append((tt, base64.b64encode(jp.read_bytes()).decode()))
+    return out, dur
 
 
 PROMPT = """Du bist Content-Stratege für Instagram. Analysiere die Wettbewerber des Kanals {handle} und leite ab,
@@ -106,6 +155,15 @@ Schreibe auf Deutsch, knapp und konkret, als Markdown:
 - Formate, Hooks/erste Zeile, Themen, Länge, Posting-Frequenz – jeweils mit Beleg (Profil + Zahl)
 ## Design-Beobachtungen
 - Bildsprache, Schrift, Textmenge auf dem Bild, Farben, Wiedererkennung
+## Hook-Analyse der Top-Reels
+Zu den stärksten Reels gibt es unten Standbilder bei 0,3 s / 1,5 s / 3 s / kurz vor Schluss und die Länge.
+Pro Reel eine Zeile: erste Sekunde (Text auf dem Bild? wie viele Wörter? Bewegung?), Tempo, Länge, Schluss/Loop.
+Danach 3 Muster, die sich wiederholen.
+## Beste Posting-Zeit
+Werte die Tabelle unten aus (1,0 = typische Resonanz des Profils). Vorsichtig formulieren, Stichproben nennen.
+Unsere Posts gehen aktuell um {our_time} Uhr raus – sollten wir das ändern?
+## Kleine vs. große Profile
+Profile unter 300.000 Followern sind für uns besser übertragbar – stelle heraus, was speziell bei ihnen funktioniert.
 ## Übernehmen – Top 5 Maßnahmen für {handle}
 Nummeriert, jeweils: Maßnahme · warum (Beleg) · wie umsetzen im Autopilot (konkret: Prompt, Format, Design, Frequenz)
 ## Nicht übernehmen
@@ -136,7 +194,12 @@ def analyze(cfg, ch, summaries, ours=""):
                     f"{s['er_median']} | {s['er_by_format']} | {s['avg_caption_len']} | {s['avg_hashtags']}")
     content = [{"type": "text", "text": PROMPT.format(handle=ch["handle"], style=style, ours=ours or "-",
                                                       table="\n".join(rows),
-                                                      current=CURRENT.get(ch["id"], ""))}]
+                                                      current=CURRENT.get(ch["id"], ""), our_time=ch.get("time", "?"))}]
+    tm = timing(summaries)
+    content.append({"type": "text", "text": "\nResonanz nach Wochentag (Median relativ, Anzahl): "
+                    + ", ".join(f"{k} {v} ({n})" for k, v, n in tm["weekday"])
+                    + "\nResonanz nach Uhrzeit Berlin (Median relativ, Anzahl): "
+                    + ", ".join(f"{k} {v} ({n})" for k, v, n in tm["time"])})
     images = 0
     for s in summaries:
         for i, p in enumerate(s["top"][:3]):
@@ -147,7 +210,25 @@ def analyze(cfg, ch, summaries, ours=""):
                 if b:
                     content.append(b)
                     images += 1
-    msg = anthropic.Anthropic().messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=9000,
+    frames_used = 0
+    for s in summaries:
+        for i, p in enumerate(s.get("top_reels", [])[:2]):
+            if frames_used >= 24:
+                break
+            try:
+                fr, dur = _frames(p["video"])
+            except Exception as e:
+                print("Reel nicht analysierbar:", e)
+                fr, dur = [], None
+            if not fr:
+                continue
+            content.append({"type": "text", "text": f"\nHOOK @{s['username']} · Top-Reel {i + 1} · ER {p['er']} % · "
+                                                    f"Länge {round(dur or 0)} s · Caption: {p['caption'][:200]}"})
+            for tt, b64 in fr:
+                content.append({"type": "text", "text": f"Bild bei {tt:.1f} s:"})
+                content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}})
+                frames_used += 1
+    msg = anthropic.Anthropic().messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=12000,
                                                 messages=[{"role": "user", "content": content}])
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
 
@@ -183,6 +264,14 @@ def run(cfg, ch, state, log=print):
         fol = f"{s['followers'] or 0:,}".replace(",", ".")
         mix = ", ".join(f"{k} {v}" for k, v in s["format_mix"].items())
         lines.append(f"| @{s['username']} | {fol} | {s['posts_per_week']} | {s['er_median']} | {mix} |")
+    tmx = timing(summaries)
+    lines += ["", "## Resonanz nach Zeit (1,0 = typisch fürs Profil, Berliner Zeit)", "",
+              "| Wochentag | " + " | ".join(k for k, _, _ in tmx["weekday"]) + " |",
+              "|---|" + "---|" * len(tmx["weekday"]),
+              "| Resonanz | " + " | ".join(f"{v} ({n})" for _, v, n in tmx["weekday"]) + " |", "",
+              "| Uhrzeit | " + " | ".join(k for k, _, _ in tmx["time"]) + " |",
+              "|---|" + "---|" * len(tmx["time"]),
+              "| Resonanz | " + " | ".join(f"{v} ({n})" for _, v, n in tmx["time"]) + " |"]
     lines += ["", "## Stärkste Posts", ""]
     for s in summaries:
         for p in s["top"][:3]:
@@ -191,10 +280,27 @@ def run(cfg, ch, state, log=print):
         lines += ["", "## Nicht abrufbar (privat, kein Business-/Creator-Profil oder Name falsch)", ""] + [f"- {m}" for m in missing]
     path = d / f"{day}.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tm = timing(summaries)
     for s in summaries:
-        for p in s["top"]:
-            p.pop("img", None)   # CDN-Links laufen ab und gehören nicht ins Repo
-    (d / "latest.json").write_text(json.dumps({"date": day, "profiles": summaries, "missing": missing},
+        s.pop("_all", None)
+        for p in s["top"] + s.pop("top_reels", []):
+            for k in ("img", "video", "ts"):
+                p.pop(k, None)   # CDN-Links laufen ab und gehören nicht ins Repo
+    (d / "latest.json").write_text(json.dumps({"date": day, "profiles": summaries, "missing": missing, "timing": tm},
                                               ensure_ascii=False, indent=1), encoding="utf-8")
     m = re.search(r"## Kurzfazit[^\n]*\n(.+?)(\n## |\Z)", report, re.S)
     return path, (m.group(1).strip() if m else report[:500])
+
+
+def probe(cfg, ch, names):
+    """Testet Kandidaten: Follower, Posts/Woche, ER – für die Auswahl ähnlicher Profile."""
+    rows = []
+    for n in names:
+        try:
+            s = summarize(fetch(cfg, ch, n))
+            rows.append(f"PROBE @{n} | {s['followers']} | {s['posts_per_week']}/Wo | ER {s['er_median']} | {s['format_mix']} | {(s['bio'] or '')[:80]!r}")
+        except Exception as e:
+            rows.append(f"PROBE @{n} | FEHLER {str(e)[:80]}")
+    for r in rows:
+        print(r)
+    return rows
