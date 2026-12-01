@@ -4,7 +4,7 @@
       "topic_index": 16
     },
     "onebetterthought": {
-      "topic_index": 16
+      "topic_index": 17
     },
     "aktien_nachgerechnet": {
       "topic_index": 0
@@ -1439,10 +1439,91 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-02T19:00:00+01:00"
+    },
+    "20261201-0747-f1cfd3": {
+      "channel": "onebetterthought",
+      "topic": "Self-criticism vs. self-compassion: which one gets you studying?",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0747-f1cfd3/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0747-f1cfd3/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0747-f1cfd3/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0747-f1cfd3/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0747-f1cfd3/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0747-f1cfd3/6.jpg"
+      ],
+      "caption": "Failed a test? Your inner critic probably has a lot to say.\n\nMany of us believe harsh self-talk keeps us sharp. Be kind to yourself and you'll slack off, right?\n\nHere is what one study found. Breines & Chen (2012) ran four experiments with university students. In one, students failed a difficult test. Some then read a self-compassionate message: if you had difficulty, you're not alone, don't be too hard on yourself. Others got a self-esteem boost, or nothing. The self-compassion group spent more time studying for the second test.\n\nIn other experiments, self-compassion also increased the motivation to make amends after a mistake and to work on a personal weakness.\n\nHonest limit: this study did not compare self-compassion with harsh self-criticism head-on, and it was done with university students. Treat it as one useful thought, not a rule.\n\nTry it after your next bad result: remind yourself that others struggle too, then pick one small next step.\n\nSave this for later – and send it to someone who needs it.\n\n#selfcompassion #studytips #studentlife #psychology #motivation #learning #onebetterthought",
+      "check": [
+        "ℹ️ Geplant war ein Foto mit Spruch: Claude hat kein JSON geliefert",
+        "Cover framing: the study compared a self-compassion message with a self-esteem boost and with no message. It did not include a harsh self-criticism group. The cover says 'might' and the myth slide states this limit. Check that this is still clear enough.",
+        "The 'Try this' items are practical ideas based on the study's message. They are not tested interventions from the paper.",
+        "The wording of the original self-compassion message and the 'more time studying' result are taken from the fact base. Compare them with the original paper before posting.",
+        "No sample sizes are given because the fact base has none."
+      ],
+      "created": "2026-12-01T07:47:53.425868+01:00",
+      "scheduled": "2026-12-05T19:00:00+01:00"
+    },
+    "20261201-0747-7cd09b": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-01T07:48:17.729171+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0747-7cd09b/cover.jpg"
+      ],
+      "video": "onebetterthought_20261201-0747-7cd09b.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261201-0747-7cd09b.mp4",
+      "caption": "The first step back is always smaller than the one you fell from.\nTake it anyway. Nobody is counting but you.\nSend this to someone who needs it tonight.\n#startingagain #discipline #quietstrength #mindset #onebetterthought",
+      "topic": "Reel: Failing didn't disqualify you. Quitting afterward would have",
+      "script": [
+        "Failing didn't disqualify you. Quitting afterward would have."
+      ],
+      "idea": {
+        "format": "oneline",
+        "theme": "starting again after failing",
+        "mood": "rise"
+      },
+      "format": "reel_obt",
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-06T19:00:00+01:00"
+    },
+    "20261201-0748-6818e9": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-01T07:50:02.227175+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0748-6818e9/cover.jpg"
+      ],
+      "video": "onebetterthought_20261201-0748-6818e9.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261201-0748-6818e9.mp4",
+      "caption": "Big moments are made of small days nobody saw.\nShow up when it's quiet and unremarkable.\nThat's the part that counts.\nSend this to someone who needs it tonight.\n#consistency #discipline #quietstrength #mindset #onebetterthought",
+      "topic": "Reel: You don't need a breakthrough.",
+      "script": [
+        "You don't need a breakthrough.",
+        "You need a Tuesday you don't skip.",
+        "Nobody films the ordinary days.",
+        "That's where the work actually lives.",
+        "Some days it will feel like nothing is moving.",
+        "Do it anyway, and let the weeks speak.",
+        "You become what you repeat, not what you attempt once."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "consistency over intensity",
+        "mood": "calm"
+      },
+      "format": "reel_obt",
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-08T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-01T07:50:02+01:00",
+      "msg": "@onebetterthought: 3 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-11-30T20:44:01+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fehlgeschlagen – Kein Wettbewerber abrufbar: @dailystoic: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @thegoodquote: Instagram-API-Fehler 400: (#10) Application does not have "
@@ -1758,10 +1839,6 @@
     {
       "t": "2026-11-21T23:28:16+01:00",
       "msg": "Jahre: Rheinmetall – letzte 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-11-21T22:27:52+01:00",
-      "msg": "Duell: BMW vs. Mercedes-Benz – 5 Jahre: verworfen"
     }
   ],
   "last_autoplan": "2026-12-01",
