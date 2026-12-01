@@ -975,7 +975,7 @@
     "20261124-0119-495902": {
       "channel": "stehtdirzu",
       "topic": "Der Kündigungsbutton: So kündigst du online in 1 Minute",
-      "status": "approved",
+      "status": "published",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261124-0119-495902/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261124-0119-495902/2.jpg",
@@ -994,7 +994,9 @@
         "Der Stand der Faktenbasis ist 11/2026. Vor dem Posten prüfen, ob die Regeln noch gelten."
       ],
       "created": "2026-11-24T01:19:36.886107+01:00",
-      "scheduled": "2026-12-01T18:00:00+01:00"
+      "scheduled": "2026-12-01T18:00:00+01:00",
+      "media_id": "18071472845784267",
+      "published": "2026-12-01T19:54:00.094710+01:00"
     },
     "20261124-2034-11d33a": {
       "channel": "aktien_nachgerechnet",
@@ -1562,6 +1564,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T19:54:00+01:00",
+      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Der Kündigungsbutton: So kündigst du online in 1 Minute"
+    },
+    {
       "t": "2026-12-01T19:53:13+01:00",
       "msg": "Neu geschrieben: Bild: Nothing built to last ever felt fast while you were building"
     },
@@ -1876,10 +1882,6 @@
     {
       "t": "2026-11-22T12:49:03+01:00",
       "msg": "Neu geschrieben: Jahre: Nvidia – letzte 5 Jahre"
-    },
-    {
-      "t": "2026-11-22T12:46:29+01:00",
-      "msg": "Neu geschrieben: Duell: Coca-Cola vs. PepsiCo – 5 Jahre"
     }
   ],
   "last_autoplan": "2026-12-01",
