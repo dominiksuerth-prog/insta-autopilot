@@ -85,9 +85,15 @@ def summarize(bd):
 def _image_block(url):
     try:
         r = requests.get(url, timeout=30)
-        if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/") and len(r.content) < 4_500_000:
-            return {"type": "image", "source": {"type": "base64", "media_type": r.headers["content-type"].split(";")[0],
-                                                "data": base64.b64encode(r.content).decode()}}
+        if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
+            import io
+            from PIL import Image
+            im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            im.thumbnail((900, 900))          # API-Grenze bei vielen Bildern: max. 2000 px
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=80)
+            return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                "data": base64.b64encode(buf.getvalue()).decode()}}
     except Exception:
         pass
     return None
@@ -149,7 +155,7 @@ Kennzahlen der Wettbewerber (ER = (Likes+Kommentare)/Follower in %, Basis: letzt
 
 Die jeweils stärksten Posts (Caption gekürzt) folgen unten, zu vielen gibt es das Vorschaubild.
 
-Schreibe auf Deutsch, knapp und konkret, als Markdown:
+Schreibe auf Deutsch, knapp und konkret, als Markdown (insgesamt höchstens ca. 1.400 Wörter, Stichpunkte statt Absätze):
 ## Kurzfazit (3 Sätze)
 ## Was bei den anderen funktioniert
 - Formate, Hooks/erste Zeile, Themen, Länge, Posting-Frequenz – jeweils mit Beleg (Profil + Zahl)
@@ -230,7 +236,11 @@ def analyze(cfg, ch, summaries, ours=""):
                 frames_used += 1
     msg = anthropic.Anthropic().messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=12000,
                                                 messages=[{"role": "user", "content": content}])
-    return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
+    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
+    print("Analyse:", ch["id"], "stop_reason", getattr(msg, "stop_reason", "?"), "len", len(text))
+    if getattr(msg, "stop_reason", "") == "max_tokens":
+        text += "\n\n_(Bericht wurde gekürzt)_"
+    return text
 
 
 def _ours(state, ch):
