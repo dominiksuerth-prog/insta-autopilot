@@ -6,6 +6,7 @@ from .. import genai
 from . import library, render
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+MAX_CLIPS_PER_MONTH = 9          # je Clip ca. 0,42 $ (Omni 1.2, 5 s) – hält den Monat unter der 4,50-€-Bremse
 
 THEMES = ["self-respect", "keeping promises to yourself", "boundaries", "walking alone for a while",
           "consistency over intensity", "restraint and staying quiet", "discipline when motivation is gone",
@@ -67,6 +68,12 @@ def plan(cfg, ch, state, wish="", fmt=None):
     from ..core import _extract_json
     n = sum(1 for p in state["posts"].values() if p["channel"] == ch["id"] and p.get("format") == "reel_obt")
     fmt = fmt or "sermon"   # Reel-Tag: Sermon mit KI-Clip; sonst "short" (ohne Clip, fast kostenlos)
+    month = time.strftime("%Y-%m")
+    sermons = sum(1 for p in state["posts"].values() if p["channel"] == ch["id"] and p.get("format") == "reel_obt"
+                  and (p.get("idea") or {}).get("format") == "sermon" and (p.get("created") or "").startswith(month)
+                  and p.get("status") != "replaced")
+    if fmt == "sermon" and sermons >= MAX_CLIPS_PER_MONTH:
+        fmt = "short"   # Budget: max. ~9 KI-Clips im Monat (≈ 3,50 €), Rest als Kurz-Reel
     question = ("\n  Line 2 of the caption: one calm, short question to the reader (no yes/no question)."
                 if n % 3 == 2 else "")
     theme = wish or random.choice(THEMES)
