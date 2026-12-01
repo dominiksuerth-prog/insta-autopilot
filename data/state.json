@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 16
+      "topic_index": 17
     },
     "onebetterthought": {
       "topic_index": 17
@@ -1516,10 +1516,38 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-08T19:00:00+01:00"
+    },
+    "20261201-0750-3b7085": {
+      "channel": "stehtdirzu",
+      "topic": "Online gekauft? Dein 14-Tage-Widerrufsrecht",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/7.jpg"
+      ],
+      "caption": "Paket ausgepackt und schon beim ersten Blick gedacht: Das war ein Fehlkauf?\n\nDann ist das hier für dich. Beim Online-Kauf hast du in der Regel 14 Tage Widerrufsrecht. Du brauchst dafür keinen Grund. Passt nicht, gefällt nicht, anders vorgestellt: reicht.\n\nSo gehst du vor: Notier dir, wann die Ware bei dir angekommen ist. Erkläre den Widerruf eindeutig, zum Beispiel per E-Mail an den Händler, und zwar innerhalb der Frist. Heb den Nachweis auf. Schick die Ware ordentlich verpackt zurück und behalte die Rückzahlung im Blick.\n\nAchtung: Nicht alles kannst du widerrufen. Maßgefertigtes, schnell Verderbliches oder entsiegelte Hygieneartikel sind oft ausgenommen. Und: Ist etwas defekt, greift zusätzlich die gesetzliche Gewährleistung von 2 Jahren. Das ist ein anderes Recht.\n\nDas sind allgemeine Infos, keine Beratung im Einzelfall. Welche Regeln für deinen Kauf gelten, steht in der Widerrufsbelehrung des Händlers.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#widerrufsrecht #onlineshopping #verbraucherrecht #verbraucherschutz #stehtdirzu #retoure #gewährleistung",
+      "check": [
+        "Fristbeginn 'ab Erhalt der Ware' ist nicht in der Faktenbasis: Aussage und Sonderfälle (mehrere Pakete, Dienstleistungen, fehlende Belehrung) juristisch prüfen.",
+        "Ausnahmen vom Widerruf (maßgefertigt, verderblich, entsiegelte Hygieneartikel) stehen nicht in der Faktenbasis: Aufzählung prüfen und zur Faktenbasis ergänzen.",
+        "Aussage 'Widerruf innerhalb der Frist absenden, E-Mail reicht' prüfen (rechtzeitige Absendung genügt, Form der Erklärung).",
+        "Rücksendekosten und Rückzahlungsfrist bewusst weggelassen, da keine Zahlen in der Faktenbasis: ggf. ergänzen.",
+        "Faktenbasis nennt 14 Tage Widerruf und 2 Jahre Gewährleistung (Stand 11/2026): Aktualität prüfen."
+      ],
+      "created": "2026-12-01T07:50:34.498933+01:00",
+      "scheduled": "2026-12-08T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-01T07:50:34+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-01T07:50:02+01:00",
       "msg": "@onebetterthought: 3 neue Entwürfe für die nächsten 7 Tage"
@@ -1835,10 +1863,6 @@
     {
       "t": "2026-11-22T02:36:20+01:00",
       "msg": "@aktien_nachgerechnet: 2 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-21T23:28:16+01:00",
-      "msg": "Jahre: Rheinmetall – letzte 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-01",

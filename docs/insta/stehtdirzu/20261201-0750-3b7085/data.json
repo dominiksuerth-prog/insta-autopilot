@@ -1,0 +1,68 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "DAS STEHT DIR ZU",
+   "title": "Online gekauft? Du hast *14* Tage",
+   "subtitle": "Dein Widerrufsrecht: ohne Begründung, ohne Diskussion."
+  },
+  {
+   "type": "point",
+   "label": "MYTHOS",
+   "contra": "„Zurück geht nur, wenn die Ware kaputt ist.“",
+   "title": "Du brauchst *keinen* Grund",
+   "body": "Passt nicht, gefällt nicht, anders vorgestellt? Beim Online-Kauf hast du in der Regel 14 Tage Widerrufsrecht. Eine Begründung musst du nicht liefern."
+  },
+  {
+   "type": "point",
+   "label": "FRIST",
+   "title": "Die Uhr tickt ab *Erhalt*",
+   "body": "In der Regel startet die Frist, wenn die Ware bei dir ankommt, nicht beim Bestellen. Wichtig: Lies die Widerrufsbelehrung des Händlers und notier dir das Ankunftsdatum."
+  },
+  {
+   "type": "list",
+   "title": "So *widerrufst* du",
+   "items": [
+    "Eindeutig erklären: per E-Mail oder Brief an den Händler",
+    "Innerhalb der 14 Tage absenden, Nachweis aufheben",
+    "Ware ordentlich verpacken und zurückschicken",
+    "Rückzahlung im Blick behalten, sonst nachhaken"
+   ]
+  },
+  {
+   "type": "point",
+   "label": "AUSNAHMEN",
+   "title": "Nicht alles geht *zurück*",
+   "body": "Maßgefertigte Ware, schnell verderbliche Ware oder entsiegelte Hygieneartikel sind oft ausgenommen. Schau vor dem Kauf in die Infos des Händlers."
+  },
+  {
+   "type": "point",
+   "label": "NICHT VERWECHSELN",
+   "contra": "„Nach 14 Tagen ist alles vorbei.“",
+   "title": "Defekt? Dann zählt die *Gewährleistung*",
+   "body": "Ist die Ware mangelhaft, gilt beim Kauf die gesetzliche Gewährleistung von 2 Jahren. Das ist etwas anderes als der Widerruf und läuft länger."
+  },
+  {
+   "type": "cta",
+   "title": "Frist *notieren*, Beleg sichern",
+   "body": "Trag dir das Ankunftsdatum ein und setz eine Erinnerung vor Tag 14. Speicher den Post für dein nächstes Paket."
+  }
+ ],
+ "caption": "Paket ausgepackt und schon beim ersten Blick gedacht: Das war ein Fehlkauf?\n\nDann ist das hier für dich. Beim Online-Kauf hast du in der Regel 14 Tage Widerrufsrecht. Du brauchst dafür keinen Grund. Passt nicht, gefällt nicht, anders vorgestellt: reicht.\n\nSo gehst du vor: Notier dir, wann die Ware bei dir angekommen ist. Erkläre den Widerruf eindeutig, zum Beispiel per E-Mail an den Händler, und zwar innerhalb der Frist. Heb den Nachweis auf. Schick die Ware ordentlich verpackt zurück und behalte die Rückzahlung im Blick.\n\nAchtung: Nicht alles kannst du widerrufen. Maßgefertigtes, schnell Verderbliches oder entsiegelte Hygieneartikel sind oft ausgenommen. Und: Ist etwas defekt, greift zusätzlich die gesetzliche Gewährleistung von 2 Jahren. Das ist ein anderes Recht.\n\nDas sind allgemeine Infos, keine Beratung im Einzelfall. Welche Regeln für deinen Kauf gelten, steht in der Widerrufsbelehrung des Händlers.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.",
+ "hashtags": [
+  "#widerrufsrecht",
+  "#onlineshopping",
+  "#verbraucherrecht",
+  "#verbraucherschutz",
+  "#stehtdirzu",
+  "#retoure",
+  "#gewährleistung"
+ ],
+ "check": [
+  "Fristbeginn 'ab Erhalt der Ware' ist nicht in der Faktenbasis: Aussage und Sonderfälle (mehrere Pakete, Dienstleistungen, fehlende Belehrung) juristisch prüfen.",
+  "Ausnahmen vom Widerruf (maßgefertigt, verderblich, entsiegelte Hygieneartikel) stehen nicht in der Faktenbasis: Aufzählung prüfen und zur Faktenbasis ergänzen.",
+  "Aussage 'Widerruf innerhalb der Frist absenden, E-Mail reicht' prüfen (rechtzeitige Absendung genügt, Form der Erklärung).",
+  "Rücksendekosten und Rückzahlungsfrist bewusst weggelassen, da keine Zahlen in der Faktenbasis: ggf. ergänzen.",
+  "Faktenbasis nennt 14 Tage Widerruf und 2 Jahre Gewährleistung (Stand 11/2026): Aktualität prüfen."
+ ]
+}
