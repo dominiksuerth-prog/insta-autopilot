@@ -1578,6 +1578,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T20:04:07+01:00",
+      "msg": "⚠️ Fehler bei 'competitors': Kein Wettbewerber abrufbar: @finanzfluss: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @professorfinanzen: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @deraktionaer: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @visualcapitalist: Instagram-API-Fehler 400: (#10) Application does not have permission for this action"
+    },
+    {
       "t": "2026-12-01T20:04:03+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Kein Wettbewerber abrufbar: @dailystoic: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @thegoodquote: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @motivationmafia: Instagram-API-Fehler 400: (#10) Application does not have permission for this action"
     },
@@ -1892,10 +1896,6 @@
     {
       "t": "2026-11-23T04:07:08+01:00",
       "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-23T04:06:41+01:00",
-      "msg": "⚠️ @onebetterthought: Vorproduktion fehlgeschlagen – Themenliste für onebetterthought ist aufgebraucht – neue Themen in topics.txt ergänzen."
     }
   ],
   "last_autoplan": "2026-12-01",
