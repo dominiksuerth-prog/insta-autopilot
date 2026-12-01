@@ -1242,7 +1242,7 @@
     },
     "20261130-0508-3e3b11": {
       "channel": "aktien_nachgerechnet",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-11-30T05:10:04.825829+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261130-0508-3e3b11/cover.jpg"
@@ -1288,7 +1288,7 @@
     "20261130-0510-b52e36": {
       "channel": "stehtdirzu",
       "topic": "Drittanbietersperre: Schutz vor versteckten Handykosten",
-      "status": "draft",
+      "status": "approved",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261130-0510-b52e36/2.jpg",
@@ -1349,7 +1349,7 @@
     },
     "20261130-2017-c238bd": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-11-30T20:17:43.280574+01:00",
       "format": "quote_obt",
       "topic": "Bild: Some roads only fit one person. Stop waiting for company.",
@@ -1398,7 +1398,7 @@
     },
     "20261130-2017-97ffa3": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-11-30T20:17:56.675910+01:00",
       "format": "quote_obt",
       "topic": "Bild: The person you promised yourself you'd become is still waiti",
@@ -1492,7 +1492,7 @@
     },
     "20261201-0748-6818e9": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-01T07:50:02.227175+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261201-0748-6818e9/cover.jpg"
@@ -1523,7 +1523,7 @@
     "20261201-0750-3b7085": {
       "channel": "stehtdirzu",
       "topic": "Online gekauft? Dein 14-Tage-Widerrufsrecht",
-      "status": "draft",
+      "status": "approved",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261201-0750-3b7085/2.jpg",
@@ -1563,6 +1563,30 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-01T19:54:02+01:00",
+      "msg": "Bild: Some roads only fit one person. Stop waiting for company.: freigegeben"
+    },
+    {
+      "t": "2026-12-01T19:54:02+01:00",
+      "msg": "Reel: You don't need a breakthrough.: freigegeben"
+    },
+    {
+      "t": "2026-12-01T19:54:02+01:00",
+      "msg": "Online gekauft? Dein 14-Tage-Widerrufsrecht: freigegeben"
+    },
+    {
+      "t": "2026-12-01T19:54:02+01:00",
+      "msg": "Bild: The person you promised yourself you'd become is still waiti: freigegeben"
+    },
+    {
+      "t": "2026-12-01T19:54:02+01:00",
+      "msg": "Mythos: Sell in May – DAX: freigegeben"
+    },
+    {
+      "t": "2026-12-01T19:54:02+01:00",
+      "msg": "Drittanbietersperre: Schutz vor versteckten Handykosten: freigegeben"
+    },
     {
       "t": "2026-12-01T19:54:00+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Der Kündigungsbutton: So kündigst du online in 1 Minute"
@@ -1858,30 +1882,6 @@
     {
       "t": "2026-11-22T19:05:25+01:00",
       "msg": "Jahre: SAP – letzte 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-11-22T19:05:25+01:00",
-      "msg": "You wore a shirt you love? Fewer than 10% noticed.: freigegeben"
-    },
-    {
-      "t": "2026-11-22T19:05:25+01:00",
-      "msg": "Pendlerpauschale: richtig rechnen: freigegeben"
-    },
-    {
-      "t": "2026-11-22T19:05:25+01:00",
-      "msg": "Jahre: Nvidia – letzte 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-11-22T18:31:03+01:00",
-      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Jahre: Rheinmetall – letzte 5 Jahre"
-    },
-    {
-      "t": "2026-11-22T12:51:39+01:00",
-      "msg": "Neu geschrieben: Jahre: SAP – letzte 5 Jahre"
-    },
-    {
-      "t": "2026-11-22T12:49:03+01:00",
-      "msg": "Neu geschrieben: Jahre: Nvidia – letzte 5 Jahre"
     }
   ],
   "last_autoplan": "2026-12-01",
