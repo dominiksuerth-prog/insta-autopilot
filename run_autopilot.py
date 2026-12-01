@@ -100,6 +100,20 @@ def handle_job(cfg, state, job):
         n = core.suggest_topics(cfg, ch, int(job.get("n", 20)))
         log(state, f"{ch['handle']}: {n} neue Themen vorgeschlagen (Cockpit → Kanäle → Themen)")
         return
+    if a == "ig_diag":   # Diagnose: welche Rechte hat der Token, welche Seiten/IG-Konten sieht er (gibt den Token nie aus)
+        ch = cfg["channels_by_id"][job.get("channel", "onebetterthought")]
+        tok = core.get_token(ch)
+        for path, fields in (("/me", "id,name"), ("/me/permissions", None),
+                             ("/me/accounts", "name,instagram_business_account{username}"),
+                             (f"/{ch['ig_user_id']}", "username,followers_count")):
+            try:
+                kw = {"access_token": tok}
+                if fields:
+                    kw["fields"] = fields
+                print("DIAG", path, json.dumps(core._ig_call("GET", core._graph(cfg, path), **kw))[:800])
+            except Exception as e:
+                print("DIAG", path, "FEHLER", e)
+        return
     if a == "competitors":
         targets = [job["channel"]] if job.get("channel") else [c["id"] for c in cfg["channels"] if c.get("competitors_weekly")]
         for cid in targets:
