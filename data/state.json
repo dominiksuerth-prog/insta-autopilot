@@ -1633,6 +1633,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T21:20:39+01:00",
+      "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChbdGvC7VrSeqkbBN4pVR'}"
+    },
+    {
       "t": "2026-12-01T21:19:58+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'This model does not support assistant message prefill. The conversation must end with a user message.'}, 'request_id': 'req_011ChbdFn8eQSqvQ5YtE9uJ7'}"
     },
@@ -1947,10 +1951,6 @@
     {
       "t": "2026-11-24T20:46:46+01:00",
       "msg": "Treadmill or park? Walking helped creativity either way: freigegeben"
-    },
-    {
-      "t": "2026-11-24T20:46:46+01:00",
-      "msg": "Handwerker und Haushaltshilfe: 20 % direkt von der Steuer: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-01",
