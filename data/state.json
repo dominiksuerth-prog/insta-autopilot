@@ -1633,6 +1633,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-01T21:10:40+01:00",
+      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
+    },
+    {
       "t": "2026-12-01T21:08:50+01:00",
       "msg": "Statistik für 28 Posts neu geholt"
     },
@@ -1947,10 +1951,6 @@
     {
       "t": "2026-11-24T20:38:30+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: You wore a shirt you love? Fewer than 10% noticed."
-    },
-    {
-      "t": "2026-11-24T20:38:29+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Pendlerpauschale: richtig rechnen"
     }
   ],
   "last_autoplan": "2026-12-01",
