@@ -50,6 +50,29 @@ def main(job):
     (OUT / "chosen.json").write_text(json.dumps({"image": img_model, "video": vid_model}, indent=1))
     if job == "models":
         return
+    if job == "voices_epic":
+        import wave
+        d = OUT / "voices"
+        d.mkdir(parents=True, exist_ok=True)
+        line = "Nobody is coming to save you. Get up anyway. That is where self-respect begins."
+        styles = {
+            "trailer": ("You are the narrator of an epic movie trailer. Speak in a very deep, slow, resonant voice with "
+                        "gravitas and quiet intensity. Long, dramatic pauses between sentences. Lower your pitch at the "
+                        "end of each sentence. Weighty, cinematic, almost whispered power – never cheerful, never fast."),
+            "warrior": ("Speak like an old, battle-scarred commander addressing his soldiers before dawn: low, grave, "
+                        "controlled, every word deliberate and heavy. Pause after each sentence as if the words cost "
+                        "something. Calm but unshakable. Slow tempo."),
+        }
+        for v in ["Charon", "Algenib"]:
+            for sk, st in styles.items():
+                try:
+                    pcm, sr = genai.speech(line, v, st, what=f"Stimmprobe {v} {sk}")
+                    with wave.open(str(d / f"epic_{v}_{sk}.wav"), "wb") as w:
+                        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
+                    print("Stimme ok:", v, sk)
+                except Exception as e:
+                    print("Stimme fehlgeschlagen:", v, sk, e)
+        return
     if job == "voices":
         import wave
         d = OUT / "voices"
