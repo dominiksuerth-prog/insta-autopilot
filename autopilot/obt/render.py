@@ -46,7 +46,47 @@ def font(kind, size, var="SemiBold"):
 _k = None
 
 
+VOICE_GEMINI = "Charon"
+VOICE_STYLE = ("You are the narrator of an epic movie trailer. Speak in a very deep, slow, resonant voice with "
+               "gravitas and quiet intensity. Long, dramatic pauses between sentences. Lower your pitch at the "
+               "end of each sentence. Weighty, cinematic, almost whispered power – never cheerful, never fast.")
+EPIC_FX = ("highpass=f=55,equalizer=f=110:t=q:w=1.2:g=5,equalizer=f=3200:t=q:w=1:g=2,lowpass=f=9000,"
+           "acompressor=threshold=-20dB:ratio=3:attack=8:release=200:makeup=3,aecho=0.85:0.45:60|130:0.10|0.05")
+
+
 def tts(text, speed=0.86):
+    """Gemini-Stimme „Charon“ als Trailer-Erzähler (ca. 0,3 Cent pro Zeile); fällt Google aus -> Kokoro."""
+    if os.getenv("GEMINI_API_KEY"):
+        try:
+            return tts_gemini(text)
+        except Exception as e:
+            print("Gemini-Stimme nicht verfügbar, nutze Kokoro:", str(e)[:160])
+    return tts_kokoro(text, speed)
+
+
+def tts_gemini(text):
+    import hashlib, wave
+    import soundfile as sf
+    h = hashlib.sha1(f"{VOICE_GEMINI}|{VOICE_STYLE}|{text}".encode()).hexdigest()[:16]
+    raw = CACHE / "tts" / f"{h}.wav"
+    if not raw.exists():   # gleiche Zeile nicht doppelt bezahlen (z. B. beim Neu-Rendern)
+        from .. import genai
+        pcm, sr = genai.speech(text, VOICE_GEMINI, VOICE_STYLE, what="Stimme")
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(raw), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
+    sr_in = sf.info(raw).samplerate
+    tout = CACHE / "_v_out.wav"
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(raw), "-af",
+                    f"asetrate={int(sr_in * 0.94)},aresample={SR}," + EPIC_FX, "-ac", "1", str(tout)], check=True)
+    v, _ = sf.read(tout, dtype="float32")
+    nz = np.where(np.abs(v) > 0.01 * np.abs(v).max())[0]
+    if len(nz):
+        v = v[max(0, nz[0] - 600): nz[-1] + int(0.35 * SR)]
+    return v / (np.abs(v).max() + 1e-6) * 0.9
+
+
+def tts_kokoro(text, speed=0.86):
     global _k
     import soundfile as sf
     if _k is None:
