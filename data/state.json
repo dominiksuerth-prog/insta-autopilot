@@ -1688,10 +1688,51 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-09T19:00:00+01:00"
+    },
+    "20261203-0516-bb4bbe": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-03T05:25:44.463099+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261203-0516-bb4bbe/cover.jpg"
+      ],
+      "video": "onebetterthought_20261203-0516-bb4bbe.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261203-0516-bb4bbe.mp4",
+      "caption": "Nobody can see the weight you carry while you run.\nWhere have you been running someone else's race?\nSend this to someone who needs it tonight.\n#ownpace #discipline #quietstrength",
+      "topic": "Reel: Their pace is not yours.",
+      "script": [
+        "Their pace is not yours.",
+        "You see their chapter ten. You are on page two.",
+        "So you sprint, and call it ambition.",
+        "Or you stop, ashamed of a race you never entered.",
+        "Comparison is a road with no finish line.",
+        "Eyes on your own lane.",
+        "Borrow someone else's pace, and you lose your own."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "running your own race",
+        "mood": "alone"
+      },
+      "format": "reel_obt",
+      "clip": "onebetterthought_clip_20261203-0516-bb4bbe.mp4",
+      "stills": [
+        "anchor-bettkante.jpg",
+        "anchor-regenfenster.jpg",
+        "anchor-strasse.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-10T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-03T05:25:44+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-03T05:16:16+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Intensity is easy to love."
@@ -2007,10 +2048,6 @@
     {
       "t": "2026-11-25T18:30:54+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Jahre: SAP – letzte 5 Jahre"
-    },
-    {
-      "t": "2026-11-25T05:09:01+01:00",
-      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-03",
