@@ -1,0 +1,68 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "GEWÄHRLEISTUNG VS. GARANTIE",
+   "title": "Das steht dir *zu*, auch ohne Garantie",
+   "subtitle": "Zwei Wörter, ein riesiger Unterschied. Er kann dir bares Geld sparen."
+  },
+  {
+   "type": "point",
+   "label": "Gewährleistung",
+   "title": "Gewährleistung ist *Gesetz*",
+   "body": "Der Verkäufer haftet 2 Jahre für Mängel, die schon beim Kauf angelegt waren. Du musst nichts dazubuchen und nichts extra unterschreiben."
+  },
+  {
+   "type": "point",
+   "label": "Garantie",
+   "title": "Garantie ist ein *Extra*",
+   "body": "Die gibt der Hersteller oder Händler freiwillig. Er legt die Bedingungen selbst fest. Sie kommt obendrauf und ersetzt deine gesetzlichen Rechte nicht."
+  },
+  {
+   "type": "point",
+   "label": "Mythos",
+   "contra": "„Garantie abgelaufen? Pech gehabt.“",
+   "title": "Ohne Garantie hast du trotzdem *Rechte*",
+   "body": "Die Gewährleistung läuft unabhängig davon weiter, bis die 2 Jahre um sind. Dein Ansprechpartner ist der Verkäufer, nicht der Hersteller."
+  },
+  {
+   "type": "point",
+   "label": "Nicht verwechseln",
+   "title": "Widerruf ist etwas *anderes*",
+   "body": "Online gekauft: 14 Tage Widerrufsrecht, auch ohne Mangel. Gewährleistung greift bei Mängeln und läuft 2 Jahre. Zwei Rechte, die du auseinanderhalten solltest."
+  },
+  {
+   "type": "list",
+   "title": "So gehst du *vor*",
+   "items": [
+    "Mangel fotografieren, Kaufbeleg sichern",
+    "Verkäufer schriftlich informieren",
+    "Reparatur oder Ersatz verlangen, Frist setzen",
+    "Innerhalb der 2 Jahre melden, nicht später"
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Beleg *sichern*, Frist im Blick",
+   "body": "Speicher diesen Post. Schick ihn an alle, die gerade ein kaputtes Gerät anstarren. Allgemeine Info, keine Rechtsberatung im Einzelfall."
+  }
+ ],
+ "caption": "Garantie abgelaufen? Das heißt noch lange nicht, dass du leer ausgehst.\n\nViele verwechseln die zwei Begriffe. Dabei ist der Unterschied simpel: Die Gewährleistung ist gesetzlich. Beim Kauf haftet der Verkäufer 2 Jahre für Mängel. Die Garantie ist freiwillig. Hersteller oder Händler bestimmen selbst, was sie abdecken und wie lange.\n\nWichtig: Eine Garantie ersetzt deine gesetzlichen Rechte nicht, sie kommt obendrauf. Ist sie abgelaufen, kann die Gewährleistung trotzdem noch greifen. Dein Ansprechpartner ist dann der Verkäufer, nicht der Hersteller.\n\nDeine Schritte: Mangel fotografieren, Kaufbeleg sichern, Verkäufer schriftlich informieren, Reparatur oder Ersatz verlangen und eine Frist setzen. Und das alles innerhalb der 2 Jahre.\n\nUnd nicht verwechseln: Beim Online-Kauf gibt es zusätzlich 14 Tage Widerrufsrecht. Das ist ein eigenes Recht, auch ohne Mangel.\n\nDas ist eine allgemeine Information und keine Rechtsberatung im Einzelfall. Ob dir im konkreten Fall etwas zusteht, hängt von den Umständen ab.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.",
+ "hashtags": [
+  "#stehtdirzu",
+  "#verbraucherrecht",
+  "#gewährleistung",
+  "#garantie",
+  "#reklamation",
+  "#kaufrecht",
+  "#verbrauchertipps"
+ ],
+ "check": [
+  "Beginn der 2-Jahres-Frist: gesetzlich ab Ablieferung der Ware, nicht zwingend ab Kaufdatum. Formulierung 'Innerhalb der 2 Jahre' prüfen.",
+  "Bei gebrauchten Waren kann die Frist vertraglich verkürzt sein. Im Post nicht erwähnt, ggf. Hinweis ergänzen.",
+  "Beweislast (Mangel schon beim Kauf vorhanden?) bewusst weggelassen, da keine Zahl dazu in der Faktenbasis steht. Ggf. ergänzen.",
+  "Gewährleistung richtet sich gegen den Verkäufer, Garantie je nach Anbieter gegen Hersteller oder Händler: Aussage kurz juristisch gegenprüfen.",
+  "Widerrufsrecht gilt nicht für alle Online-Käufe (Ausnahmen, z. B. individuell angefertigte Ware). Ggf. Hinweis ergänzen.",
+  "'Frist setzen' ohne konkrete Tage formuliert, weil die Faktenbasis keine Nachfrist nennt."
+ ]
+}

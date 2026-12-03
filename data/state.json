@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 17
+      "topic_index": 18
     },
     "onebetterthought": {
       "topic_index": 17
@@ -1725,10 +1725,39 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-10T19:00:00+01:00"
+    },
+    "20261203-0525-82c1f2": {
+      "channel": "stehtdirzu",
+      "topic": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/7.jpg"
+      ],
+      "caption": "Garantie abgelaufen? Das heißt noch lange nicht, dass du leer ausgehst.\n\nViele verwechseln die zwei Begriffe. Dabei ist der Unterschied simpel: Die Gewährleistung ist gesetzlich. Beim Kauf haftet der Verkäufer 2 Jahre für Mängel. Die Garantie ist freiwillig. Hersteller oder Händler bestimmen selbst, was sie abdecken und wie lange.\n\nWichtig: Eine Garantie ersetzt deine gesetzlichen Rechte nicht, sie kommt obendrauf. Ist sie abgelaufen, kann die Gewährleistung trotzdem noch greifen. Dein Ansprechpartner ist dann der Verkäufer, nicht der Hersteller.\n\nDeine Schritte: Mangel fotografieren, Kaufbeleg sichern, Verkäufer schriftlich informieren, Reparatur oder Ersatz verlangen und eine Frist setzen. Und das alles innerhalb der 2 Jahre.\n\nUnd nicht verwechseln: Beim Online-Kauf gibt es zusätzlich 14 Tage Widerrufsrecht. Das ist ein eigenes Recht, auch ohne Mangel.\n\nDas ist eine allgemeine Information und keine Rechtsberatung im Einzelfall. Ob dir im konkreten Fall etwas zusteht, hängt von den Umständen ab.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#stehtdirzu #verbraucherrecht #gewährleistung #garantie #reklamation #kaufrecht #verbrauchertipps",
+      "check": [
+        "Beginn der 2-Jahres-Frist: gesetzlich ab Ablieferung der Ware, nicht zwingend ab Kaufdatum. Formulierung 'Innerhalb der 2 Jahre' prüfen.",
+        "Bei gebrauchten Waren kann die Frist vertraglich verkürzt sein. Im Post nicht erwähnt, ggf. Hinweis ergänzen.",
+        "Beweislast (Mangel schon beim Kauf vorhanden?) bewusst weggelassen, da keine Zahl dazu in der Faktenbasis steht. Ggf. ergänzen.",
+        "Gewährleistung richtet sich gegen den Verkäufer, Garantie je nach Anbieter gegen Hersteller oder Händler: Aussage kurz juristisch gegenprüfen.",
+        "Widerrufsrecht gilt nicht für alle Online-Käufe (Ausnahmen, z. B. individuell angefertigte Ware). Ggf. Hinweis ergänzen.",
+        "'Frist setzen' ohne konkrete Tage formuliert, weil die Faktenbasis keine Nachfrist nennt."
+      ],
+      "created": "2026-12-03T05:26:15.520326+01:00",
+      "scheduled": "2026-12-10T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-03T05:26:15+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-03T05:25:44+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -2044,10 +2073,6 @@
     {
       "t": "2026-11-26T00:18:23+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-25T18:30:54+01:00",
-      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Jahre: SAP – letzte 5 Jahre"
     }
   ],
   "last_autoplan": "2026-12-03",
