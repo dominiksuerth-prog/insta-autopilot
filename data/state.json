@@ -1771,10 +1771,37 @@
       ],
       "created": "2026-12-03T05:26:15.520326+01:00",
       "scheduled": "2026-12-10T18:00:00+01:00"
+    },
+    "20261204-0633-d7cb3e": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-04T06:35:29.080032+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261204-0633-d7cb3e/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261204-0633-d7cb3e.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261204-0633-d7cb3e.mp4",
+      "caption": "Stimmt die Börsenregel – oder nicht? Tipp ab, bevor du schaust. 🤔\n\n„September-Effekt“ – nachgerechnet 🔎\n\nBehauptung: Der September endet im Minus.\nGeprüft mit dem Nasdaq 100, 2007–2026: stimmte in 10 von 20 Jahren (50 %).\nUrteil: Eher Münzwurf.\n\nØ September −0,3%.\nGrundlage: Monatsschlusskurse, ohne Dividenden.\nEine Regel, die in der Vergangenheit oft stimmte, muss es in Zukunft nicht.\n\nHast du an diese Börsenregel geglaubt? Ja oder nein? 👇\n📩 Schick das jemandem, der fest an „September-Effekt“ glaubt.\n\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "mythos",
+        "tickers": [
+          "^NDX"
+        ],
+        "myth": "september",
+        "question": "STIMMT DER MYTHOS?"
+      },
+      "topic": "Mythos: September-Effekt – Nasdaq 100",
+      "check": [],
+      "format": "reel",
+      "scheduled": "2026-12-11T18:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-04T06:35:29+01:00",
+      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-04T06:33:37+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Slow progress is still progress. Quit measuring it against s"
@@ -2090,13 +2117,9 @@
     {
       "t": "2026-11-26T19:01:00+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Treadmill or park? Walking helped creativity either way"
-    },
-    {
-      "t": "2026-11-26T18:00:49+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Handwerker und Haushaltshilfe: 20 % direkt von der Steuer"
     }
   ],
-  "last_autoplan": "2026-12-03",
+  "last_autoplan": "2026-12-04",
   "last_run": "2026-12-03T05:26:17+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-01",
