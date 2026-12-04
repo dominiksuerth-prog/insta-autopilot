@@ -1263,7 +1263,7 @@
     },
     "20261128-0256-024270": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-11-28T02:58:13.872309+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261128-0256-024270/cover.jpg"
@@ -1282,7 +1282,9 @@
       "topic": "Mythos: Nie am Rekordhoch kaufen – S&P 500",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-04T18:30:00+01:00"
+      "scheduled": "2026-12-04T18:30:00+01:00",
+      "media_id": "17958034947302326",
+      "published": "2026-12-04T18:30:55.912462+01:00"
     },
     "20261129-0058-49bd3d": {
       "channel": "aktien_nachgerechnet",
@@ -1874,6 +1876,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-04T18:30:55+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Nie am Rekordhoch kaufen – S&P 500"
+    },
+    {
       "t": "2026-12-04T18:00:50+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
     },
@@ -2188,10 +2194,6 @@
     {
       "t": "2026-11-27T01:33:45+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-26T20:15:45+01:00",
-      "msg": "Why Monday, birthdays and the 1st of the month feel like a fresh start: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-04",
