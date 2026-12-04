@@ -1794,10 +1794,46 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-11T18:30:00+01:00"
+    },
+    "20261204-0635-aa8efb": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-04T06:39:47.084182+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261204-0635-aa8efb/cover.jpg"
+      ],
+      "video": "onebetterthought_20261204-0635-aa8efb.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261204-0635-aa8efb.mp4",
+      "caption": "A held tongue has never once needed an apology.\nSend this to someone who needs it tonight.\n#restraint #selfcontrol #quietstrength",
+      "topic": "Reel: Silence is not weakness.",
+      "script": [
+        "Silence is not weakness.",
+        "It is power you decided not to spend.",
+        "Learn what deserves your words, and give the rest silence."
+      ],
+      "idea": {
+        "format": "short",
+        "theme": "restraint and staying quiet",
+        "mood": "calm"
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "calm-2611301921-7.jpg",
+        "calm-2612030414-5.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-11T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-04T06:39:47+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-04T06:35:29+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -2113,10 +2149,6 @@
     {
       "t": "2026-11-26T20:15:45+01:00",
       "msg": "Duell: Allianz vs. Münchener Rück – 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-11-26T19:01:00+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Treadmill or park? Walking helped creativity either way"
     }
   ],
   "last_autoplan": "2026-12-04",
