@@ -1228,7 +1228,7 @@
       ],
       "created": "2026-11-27T01:34:44.178906+01:00",
       "scheduled": "2026-12-04T18:00:00+01:00",
-      "error": "Instagram-API-Fehler 403: Application request limit reached"
+      "error": "Instagram-API-Fehler 403: (#4) Application request limit reached"
     },
     "20261128-0254-f11d4e": {
       "channel": "aktien_nachgerechnet",
@@ -1876,6 +1876,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-04T18:33:13+01:00",
+      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
+    },
+    {
       "t": "2026-12-04T18:30:55+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Nie am Rekordhoch kaufen – S&P 500"
     },
@@ -2190,10 +2194,6 @@
     {
       "t": "2026-11-27T01:34:10+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-27T01:33:45+01:00",
-      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-04",
