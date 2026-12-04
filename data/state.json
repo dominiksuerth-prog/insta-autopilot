@@ -1228,7 +1228,7 @@
       ],
       "created": "2026-11-27T01:34:44.178906+01:00",
       "scheduled": "2026-12-04T18:00:00+01:00",
-      "error": "Instagram-API-Fehler 403: (#4) Application request limit reached"
+      "error": "Instagram-API-Fehler 400: User is performing too many actions"
     },
     "20261128-0254-f11d4e": {
       "channel": "aktien_nachgerechnet",
@@ -1495,7 +1495,8 @@
       ],
       "caption": "Nobody sees the quiet days you showed up anyway. Those are the ones that build you.\n\nSend this to someone who needs it tonight.\n#consistency #discipline #mindset #quietstrength #onebetterthought",
       "check": [],
-      "scheduled": "2026-12-04T19:00:00+01:00"
+      "scheduled": "2026-12-04T19:00:00+01:00",
+      "error": "Instagram-API-Fehler 403: (#4) Application request limit reached"
     },
     "20261130-2017-97ffa3": {
       "channel": "onebetterthought",
@@ -1876,6 +1877,14 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-04T19:00:24+01:00",
+      "msg": "⚠️ @onebetterthought – Bild: Intensity impresses people for a week. Consistency changes y: Instagram-API-Fehler 403: (#4) Application request limit reached"
+    },
+    {
+      "t": "2026-12-04T19:00:24+01:00",
+      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
+    },
+    {
       "t": "2026-12-04T18:33:13+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
     },
@@ -2186,14 +2195,6 @@
     {
       "t": "2026-11-27T19:54:54+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Preiserhöhung bekommen? Dein Sonderkündigungsrecht"
-    },
-    {
-      "t": "2026-11-27T01:34:44+01:00",
-      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-27T01:34:10+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-04",
