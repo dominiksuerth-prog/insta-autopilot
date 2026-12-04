@@ -1,0 +1,69 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "PAKET KAPUTT ODER WEG",
+   "title": "Paket kaputt? Wer *haftet*?",
+   "subtitle": "Meist nicht du. So gehst du Schritt für Schritt vor."
+  },
+  {
+   "type": "point",
+   "label": "ONLINE BESTELLT",
+   "contra": "„Der Paketdienst ist schuld, also ist er mein Ansprechpartner.“",
+   "title": "Dein Händler *haftet*, nicht du",
+   "body": "Bei einer Online-Bestellung trägt in der Regel der Verkäufer das Risiko auf dem Transportweg. Deine Ansprechperson ist der Shop, nicht der Paketdienst."
+  },
+  {
+   "type": "point",
+   "label": "SOFORT HANDELN",
+   "title": "Erst *beweisen*, dann ärgern",
+   "body": "Fotos von Karton, Inhalt und Paketaufkleber machen. Verpackung aufheben. Sichtbarer Schaden? Lass ihn direkt beim Zusteller vermerken oder verweigere die Annahme."
+  },
+  {
+   "type": "list",
+   "title": "So holst du dein *Geld*",
+   "items": [
+    "1. Schaden mit Fotos dokumentieren",
+    "2. Shop sofort schriftlich informieren",
+    "3. Ersatz oder Erstattung mit Frist fordern",
+    "4. Keine Reaktion? Verbraucherzentrale fragen"
+   ]
+  },
+  {
+   "type": "point",
+   "label": "PAKET NIE ANGEKOMMEN",
+   "contra": "„Laut Sendungsverfolgung zugestellt, Pech gehabt.“",
+   "title": "Verloren? Der Shop muss *liefern*",
+   "body": "Sichere Screenshot der Sendungsverfolgung. Melde dem Shop schriftlich, dass nichts angekommen ist. Verlange Lieferung oder dein Geld zurück. Prüfe auch Nachbarn und Abstellort."
+  },
+  {
+   "type": "point",
+   "label": "PRIVAT VERSCHICKT",
+   "title": "Selbst abgeschickt? Dann *du*",
+   "body": "Als Absender hast du den Vertrag mit dem Paketdienst. Du meldest den Schaden dort. Hebe Einlieferungsbeleg, Packfotos und Inhaltsnachweis auf. Die Haftung ist oft begrenzt."
+  },
+  {
+   "type": "cta",
+   "title": "Speicher dir das *ab*",
+   "body": "Beim nächsten kaputten Paket weißt du, was zu tun ist. Teil den Post mit jemandem, der gerade auf eine Bestellung wartet."
+  }
+ ],
+ "caption": "Paket kaputt angekommen? Dann bleib erst mal ruhig.\n\nBei Online-Bestellungen trägt in der Regel der Verkäufer das Risiko, bis die Ware bei dir ist. Dein Ansprechpartner ist also der Shop, nicht der Paketdienst. Lass dich nicht mit „Frag bei DHL nach“ abspeisen.\n\nWichtig ist, dass du sofort Beweise sicherst: Fotos von Karton, Inhalt und Paketaufkleber, Verpackung aufheben, Sendungsverfolgung sichern. Dann meldest du den Schaden schriftlich beim Shop und forderst Ersatz oder Erstattung. Setz dafür eine angemessene Frist. Reagiert niemand, kann die Verbraucherzentrale weiterhelfen.\n\nHast du selbst ein Paket verschickt, sieht es anders aus. Dann läuft die Schadensmeldung über dich beim Paketdienst. Einlieferungsbeleg und Packfotos sind dann Gold wert, und die Haftung ist oft begrenzt.\n\nDas sind allgemeine Infos, keine Rechtsberatung im Einzelfall. Ob und wie viel du bekommst, hängt vom konkreten Fall ab.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.",
+ "hashtags": [
+  "#paketverloren",
+  "#paketbeschädigt",
+  "#verbraucherrecht",
+  "#onlineshopping",
+  "#stehtdirzu",
+  "#verbraucherschutz",
+  "#paketdienst"
+ ],
+ "check": [
+  "Die Faktenbasis enthält keine Einträge zur Paket-Haftung (nur 'Gepäck-Haftung' als offener Punkt). Deshalb stehen im Post bewusst keine Zahlen, Beträge oder Fristen zu Reklamation oder Haftungsgrenzen. Bitte die Faktenbasis ergänzen und prüfen, ob konkrete Fristen und Haftungshöchstbeträge ergänzt werden sollen.",
+  "Aussage 'Verkäufer trägt bei Online-Bestellung an Verbraucher in der Regel das Transportrisiko' (Versendungskauf, § 475 BGB) rechtlich gegenprüfen.",
+  "Aussage 'Haftung beim privaten Versand oft begrenzt' gegen die aktuellen AGB der Paketdienste prüfen.",
+  "Tipp 'Schaden beim Zusteller vermerken lassen oder Annahme verweigern' auf Praxistauglichkeit prüfen.",
+  "Verweis auf die Verbraucherzentrale: Ist das als Anlaufstelle gewünscht?",
+  "Nennung von 'DHL' in der Caption als Beispiel: Ist eine Markennennung gewollt?"
+ ]
+}

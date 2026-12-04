@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 18
+      "topic_index": 19
     },
     "onebetterthought": {
       "topic_index": 17
@@ -1826,10 +1826,39 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-11T19:00:00+01:00"
+    },
+    "20261204-0639-0739a2": {
+      "channel": "stehtdirzu",
+      "topic": "Paket beschädigt oder verloren: Wer haftet?",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/7.jpg"
+      ],
+      "caption": "Paket kaputt angekommen? Dann bleib erst mal ruhig.\n\nBei Online-Bestellungen trägt in der Regel der Verkäufer das Risiko, bis die Ware bei dir ist. Dein Ansprechpartner ist also der Shop, nicht der Paketdienst. Lass dich nicht mit „Frag bei DHL nach“ abspeisen.\n\nWichtig ist, dass du sofort Beweise sicherst: Fotos von Karton, Inhalt und Paketaufkleber, Verpackung aufheben, Sendungsverfolgung sichern. Dann meldest du den Schaden schriftlich beim Shop und forderst Ersatz oder Erstattung. Setz dafür eine angemessene Frist. Reagiert niemand, kann die Verbraucherzentrale weiterhelfen.\n\nHast du selbst ein Paket verschickt, sieht es anders aus. Dann läuft die Schadensmeldung über dich beim Paketdienst. Einlieferungsbeleg und Packfotos sind dann Gold wert, und die Haftung ist oft begrenzt.\n\nDas sind allgemeine Infos, keine Rechtsberatung im Einzelfall. Ob und wie viel du bekommst, hängt vom konkreten Fall ab.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#paketverloren #paketbeschädigt #verbraucherrecht #onlineshopping #stehtdirzu #verbraucherschutz #paketdienst",
+      "check": [
+        "Die Faktenbasis enthält keine Einträge zur Paket-Haftung (nur 'Gepäck-Haftung' als offener Punkt). Deshalb stehen im Post bewusst keine Zahlen, Beträge oder Fristen zu Reklamation oder Haftungsgrenzen. Bitte die Faktenbasis ergänzen und prüfen, ob konkrete Fristen und Haftungshöchstbeträge ergänzt werden sollen.",
+        "Aussage 'Verkäufer trägt bei Online-Bestellung an Verbraucher in der Regel das Transportrisiko' (Versendungskauf, § 475 BGB) rechtlich gegenprüfen.",
+        "Aussage 'Haftung beim privaten Versand oft begrenzt' gegen die aktuellen AGB der Paketdienste prüfen.",
+        "Tipp 'Schaden beim Zusteller vermerken lassen oder Annahme verweigern' auf Praxistauglichkeit prüfen.",
+        "Verweis auf die Verbraucherzentrale: Ist das als Anlaufstelle gewünscht?",
+        "Nennung von 'DHL' in der Caption als Beispiel: Ist eine Markennennung gewollt?"
+      ],
+      "created": "2026-12-04T06:40:19.298372+01:00",
+      "scheduled": "2026-12-11T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-04T06:40:19+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-04T06:39:47+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -2145,10 +2174,6 @@
     {
       "t": "2026-11-26T20:15:45+01:00",
       "msg": "Fitnessstudio kündigen: Diese Regeln kennt kaum jemand: freigegeben"
-    },
-    {
-      "t": "2026-11-26T20:15:45+01:00",
-      "msg": "Duell: Allianz vs. Münchener Rück – 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-04",
