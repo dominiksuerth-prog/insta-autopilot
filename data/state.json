@@ -1483,7 +1483,7 @@
     },
     "20261130-2017-b3ef76": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-11-30T20:17:50.257076+01:00",
       "format": "quote_obt",
       "topic": "Bild: Intensity impresses people for a week. Consistency changes y",
@@ -1496,7 +1496,8 @@
       "caption": "Nobody sees the quiet days you showed up anyway. Those are the ones that build you.\n\nSend this to someone who needs it tonight.\n#consistency #discipline #mindset #quietstrength #onebetterthought",
       "check": [],
       "scheduled": "2026-12-04T19:00:00+01:00",
-      "error": "Instagram-API-Fehler 403: (#4) Application request limit reached"
+      "media_id": "18103140437396602",
+      "published": "2026-12-04T19:01:08.267998+01:00"
     },
     "20261130-2017-97ffa3": {
       "channel": "onebetterthought",
@@ -1877,6 +1878,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-04T19:01:08+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Intensity impresses people for a week. Consistency changes y"
+    },
+    {
       "t": "2026-12-04T19:00:24+01:00",
       "msg": "⚠️ @onebetterthought – Bild: Intensity impresses people for a week. Consistency changes y: Instagram-API-Fehler 403: (#4) Application request limit reached"
     },
@@ -2191,10 +2196,6 @@
     {
       "t": "2026-11-27T19:54:54+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Jahre: Tesla – letzte 5 Jahre"
-    },
-    {
-      "t": "2026-11-27T19:54:54+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Preiserhöhung bekommen? Dein Sonderkündigungsrecht"
     }
   ],
   "last_autoplan": "2026-12-04",
