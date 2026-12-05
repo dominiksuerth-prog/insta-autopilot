@@ -1695,7 +1695,7 @@
     },
     "20261202-0519-2003bb": {
       "channel": "aktien_nachgerechnet",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-02T05:21:06.259823+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261202-0519-2003bb/cover.jpg"
@@ -1789,7 +1789,7 @@
     "20261203-0525-82c1f2": {
       "channel": "stehtdirzu",
       "topic": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt",
-      "status": "draft",
+      "status": "approved",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/2.jpg",
@@ -1813,7 +1813,7 @@
     },
     "20261204-0633-d7cb3e": {
       "channel": "aktien_nachgerechnet",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-04T06:35:29.080032+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261204-0633-d7cb3e/cover.jpg"
@@ -1869,7 +1869,7 @@
     "20261204-0639-0739a2": {
       "channel": "stehtdirzu",
       "topic": "Paket beschädigt oder verloren: Wer haftet?",
-      "status": "draft",
+      "status": "approved",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261204-0639-0739a2/2.jpg",
@@ -1917,6 +1917,22 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-05T13:37:24+01:00",
+      "msg": "Mythos: September-Effekt – Nasdaq 100: freigegeben"
+    },
+    {
+      "t": "2026-12-05T13:37:24+01:00",
+      "msg": "Paket beschädigt oder verloren: Wer haftet?: freigegeben"
+    },
+    {
+      "t": "2026-12-05T13:37:24+01:00",
+      "msg": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt: freigegeben"
+    },
+    {
+      "t": "2026-12-05T13:37:24+01:00",
+      "msg": "Duell: DAX vs. S&P 500 – 10 Jahre: freigegeben"
+    },
     {
       "t": "2026-12-05T13:36:54+01:00",
       "msg": "Nervous before a test? Tell yourself it helps: freigegeben"
@@ -2220,22 +2236,6 @@
     {
       "t": "2026-11-29T01:00:07+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-11-28T13:34:55+01:00",
-      "msg": "Mythos: Nie am Rekordhoch kaufen – S&P 500: freigegeben"
-    },
-    {
-      "t": "2026-11-28T13:34:55+01:00",
-      "msg": "Mythos: Dezember-Rally – DAX: freigegeben"
-    },
-    {
-      "t": "2026-11-28T02:58:13+01:00",
-      "msg": "Neu geschrieben: Mythos: Nie am Rekordhoch kaufen – S&P 500"
-    },
-    {
-      "t": "2026-11-28T02:56:33+01:00",
-      "msg": "Neu geschrieben: Mythos: Dezember-Rally – DAX"
     }
   ],
   "last_autoplan": "2026-12-05",
