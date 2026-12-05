@@ -1228,7 +1228,7 @@
       ],
       "created": "2026-11-27T01:34:44.178906+01:00",
       "scheduled": "2026-12-04T18:00:00+01:00",
-      "error": "Instagram-API-Fehler 403: (#4) Application request limit reached"
+      "error": "Instagram-API-Fehler 400: User is performing too many actions"
     },
     "20261128-0254-f11d4e": {
       "channel": "aktien_nachgerechnet",
@@ -1679,7 +1679,7 @@
     },
     "20261201-1953-5a23af": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-01T19:53:13.153478+01:00",
       "format": "quote_obt",
       "topic": "Bild: Nothing built to last ever felt fast while you were building",
@@ -1692,7 +1692,8 @@
       "caption": "The work is still working, even when you can't see it yet.\nSend this to someone who needs it tonight.\n#patience #discipline #mindset #quietstrength #keepgoing",
       "check": [],
       "scheduled": "2026-12-05T19:00:00+01:00",
-      "error": "Instagram-API-Fehler 403: (#4) Application request limit reached"
+      "media_id": "18192019759411851",
+      "published": "2026-12-05T19:06:44.952216+01:00"
     },
     "20261202-0519-2003bb": {
       "channel": "aktien_nachgerechnet",
@@ -1918,6 +1919,14 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-05T19:06:45+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Nothing built to last ever felt fast while you were building"
+    },
+    {
+      "t": "2026-12-05T19:06:44+01:00",
+      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
+    },
     {
       "t": "2026-12-05T19:00:45+01:00",
       "msg": "⚠️ @onebetterthought – Bild: Nothing built to last ever felt fast while you were building: Instagram-API-Fehler 403: (#4) Application request limit reached"
@@ -2229,14 +2238,6 @@
     {
       "t": "2026-11-30T20:23:52+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: The alarm isn't the enemy."
-    },
-    {
-      "t": "2026-11-30T20:23:05+01:00",
-      "msg": "@onebetterthought: 1 Entwürfe vorproduziert"
-    },
-    {
-      "t": "2026-11-30T20:21:50+01:00",
-      "msg": "Reel: The alarm isn't the enemy.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-05",
