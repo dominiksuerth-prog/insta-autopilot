@@ -1228,7 +1228,7 @@
       ],
       "created": "2026-11-27T01:34:44.178906+01:00",
       "scheduled": "2026-12-04T18:00:00+01:00",
-      "error": "Instagram-API-Fehler 400: User is performing too many actions"
+      "error": "Instagram-API-Fehler 403: Application request limit reached"
     },
     "20261128-0254-f11d4e": {
       "channel": "aktien_nachgerechnet",
@@ -1918,6 +1918,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-05T18:23:49+01:00",
+      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
+    },
+    {
       "t": "2026-12-05T18:22:37+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
     },
@@ -2232,10 +2236,6 @@
     {
       "t": "2026-11-30T12:33:13+01:00",
       "msg": "@onebetterthought: 1 Entwürfe vorproduziert"
-    },
-    {
-      "t": "2026-11-30T05:10:58+01:00",
-      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-05",
