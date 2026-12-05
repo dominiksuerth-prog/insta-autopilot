@@ -1691,7 +1691,8 @@
       ],
       "caption": "The work is still working, even when you can't see it yet.\nSend this to someone who needs it tonight.\n#patience #discipline #mindset #quietstrength #keepgoing",
       "check": [],
-      "scheduled": "2026-12-05T19:00:00+01:00"
+      "scheduled": "2026-12-05T19:00:00+01:00",
+      "error": "Instagram-API-Fehler 403: (#4) Application request limit reached"
     },
     "20261202-0519-2003bb": {
       "channel": "aktien_nachgerechnet",
@@ -1917,6 +1918,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-05T19:00:45+01:00",
+      "msg": "⚠️ @onebetterthought – Bild: Nothing built to last ever felt fast while you were building: Instagram-API-Fehler 403: (#4) Application request limit reached"
+    },
     {
       "t": "2026-12-05T18:51:48+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
@@ -2232,10 +2237,6 @@
     {
       "t": "2026-11-30T20:21:50+01:00",
       "msg": "Reel: The alarm isn't the enemy.: freigegeben"
-    },
-    {
-      "t": "2026-11-30T20:17:56+01:00",
-      "msg": "Neu geschrieben: Bild: The person you promised yourself you'd become is still waiti"
     }
   ],
   "last_autoplan": "2026-12-05",
