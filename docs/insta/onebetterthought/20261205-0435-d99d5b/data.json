@@ -1,0 +1,57 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "STRESS REAPPRAISAL",
+   "title": "Nervous before a test? Tell yourself it *helps*",
+   "subtitle": "One study suggests the story you tell about your nerves matters."
+  },
+  {
+   "type": "point",
+   "label": "THE STUDY",
+   "title": "One *message* before a practice test",
+   "body": "Jamieson et al. (2010): students preparing for the GRE took a practice test. Half were told that feeling nervous can actually improve performance. The other half got no such information."
+  },
+  {
+   "type": "point",
+   "label": "WHAT THEY FOUND",
+   "title": "The reframed group scored *higher*",
+   "body": "On the math section, the students who heard that nerves can help scored higher. They also scored higher on the real GRE, one to three months later."
+  },
+  {
+   "type": "point",
+   "label": "WHAT IT MEANS",
+   "contra": "\"Nerves always ruin your performance.\"",
+   "title": "Nerves are not *automatically* the enemy",
+   "body": "In this study, how students saw their nerves went with better scores. It was one study with students. It is not a promise that it works for everyone."
+  },
+  {
+   "type": "list",
+   "title": "Try *this*",
+   "items": [
+    "Notice the nerves. Don't fight the feeling.",
+    "Tell yourself: \"This can help me perform.\"",
+    "Say it before you start, not halfway through."
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "*Save* this for your next test",
+   "body": "Send it to someone with a test coming up. Source: Jamieson et al. (2010), Journal of Experimental Social Psychology."
+  }
+ ],
+ "caption": "Your nerves before a test might not be the problem.\n\nIn a study by Jamieson and colleagues, students preparing for the GRE took a practice test. Half were told that feeling nervous can actually improve performance. The others heard nothing about it.\n\nThe first group scored higher on the math section. They also scored higher on the real GRE, one to three months later.\n\nThis was one study with students, so it is no guarantee. But it points to something quiet and useful: you don't have to wait until you feel calm. You can meet the nerves with a different thought.\n\nNext time your heart is racing before something that matters, try one sentence: \"This can help me perform.\" Then begin.\n\nNo hype. Just a better thought.\n\nSave this for later – and send it to someone who needs it.",
+ "hashtags": [
+  "#mindset",
+  "#discipline",
+  "#testanxiety",
+  "#selfrespect",
+  "#onebetterthought"
+ ],
+ "check": [
+  "Jamieson et al. (2010): the fact base gives no sample size, so none is mentioned. Compare with the original paper if you want to add one.",
+  "Check in the original whether the higher score on the real GRE refers to the math section only or to the total score. The slide just says 'higher on the real GRE'.",
+  "In the study, the researchers gave the information. The 'Try this' list turns it into self-talk. That is an extrapolation, so keep the wording as a suggestion, not a promise.",
+  "The caption is 5 hashtags, which fits both the channel rule (max. 5) and the carousel rule (5 to 8). The caption ends with the line required for carousels, not the standard channel line."
+ ]
+}

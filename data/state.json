@@ -4,7 +4,7 @@
       "topic_index": 19
     },
     "onebetterthought": {
-      "topic_index": 17
+      "topic_index": 18
     },
     "aktien_nachgerechnet": {
       "topic_index": 0
@@ -1890,10 +1890,37 @@
       ],
       "created": "2026-12-04T06:40:19.298372+01:00",
       "scheduled": "2026-12-11T18:00:00+01:00"
+    },
+    "20261205-0435-d99d5b": {
+      "channel": "onebetterthought",
+      "topic": "Nervous before a test? Tell yourself it helps",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/6.jpg"
+      ],
+      "caption": "Your nerves before a test might not be the problem.\n\nIn a study by Jamieson and colleagues, students preparing for the GRE took a practice test. Half were told that feeling nervous can actually improve performance. The others heard nothing about it.\n\nThe first group scored higher on the math section. They also scored higher on the real GRE, one to three months later.\n\nThis was one study with students, so it is no guarantee. But it points to something quiet and useful: you don't have to wait until you feel calm. You can meet the nerves with a different thought.\n\nNext time your heart is racing before something that matters, try one sentence: \"This can help me perform.\" Then begin.\n\nNo hype. Just a better thought.\n\nSave this for later – and send it to someone who needs it.\n\n#mindset #discipline #testanxiety #selfrespect #onebetterthought",
+      "check": [
+        "ℹ️ Geplant war ein KI-Reel: Claude hat kein JSON geliefert",
+        "Jamieson et al. (2010): the fact base gives no sample size, so none is mentioned. Compare with the original paper if you want to add one.",
+        "Check in the original whether the higher score on the real GRE refers to the math section only or to the total score. The slide just says 'higher on the real GRE'.",
+        "In the study, the researchers gave the information. The 'Try this' list turns it into self-talk. That is an extrapolation, so keep the wording as a suggestion, not a promise.",
+        "The caption is 5 hashtags, which fits both the channel rule (max. 5) and the carousel rule (5 to 8). The caption ends with the line required for carousels, not the standard channel line."
+      ],
+      "created": "2026-12-05T04:35:57.028614+01:00",
+      "scheduled": "2026-12-12T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-05T04:35:57+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-04T19:01:08+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Intensity impresses people for a week. Consistency changes y"
@@ -2209,10 +2236,6 @@
     {
       "t": "2026-11-27T19:54:54+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: What happens in your brain when you say \"angry\" out loud?"
-    },
-    {
-      "t": "2026-11-27T19:54:54+01:00",
-      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Jahre: Tesla – letzte 5 Jahre"
     }
   ],
   "last_autoplan": "2026-12-05",
