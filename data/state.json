@@ -1719,7 +1719,7 @@
     },
     "20261202-0521-e82e37": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-02T05:21:42.463951+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261202-0521-e82e37/cover.jpg"
@@ -1751,7 +1751,7 @@
     },
     "20261203-0516-bb4bbe": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-03T05:25:44.463099+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261203-0516-bb4bbe/cover.jpg"
@@ -1836,7 +1836,7 @@
     },
     "20261204-0635-aa8efb": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-04T06:39:47.084182+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261204-0635-aa8efb/cover.jpg"
@@ -1894,7 +1894,7 @@
     "20261205-0435-d99d5b": {
       "channel": "onebetterthought",
       "topic": "Nervous before a test? Tell yourself it helps",
-      "status": "draft",
+      "status": "approved",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/2.jpg",
@@ -1917,6 +1917,22 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-05T13:36:54+01:00",
+      "msg": "Nervous before a test? Tell yourself it helps: freigegeben"
+    },
+    {
+      "t": "2026-12-05T13:36:54+01:00",
+      "msg": "Reel: Silence is not weakness.: freigegeben"
+    },
+    {
+      "t": "2026-12-05T13:36:54+01:00",
+      "msg": "Reel: Their pace is not yours.: freigegeben"
+    },
+    {
+      "t": "2026-12-05T13:36:54+01:00",
+      "msg": "Reel: Slow is not stopped.: freigegeben"
+    },
     {
       "t": "2026-12-05T04:35:57+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -2220,22 +2236,6 @@
     {
       "t": "2026-11-28T02:56:33+01:00",
       "msg": "Neu geschrieben: Mythos: Dezember-Rally – DAX"
-    },
-    {
-      "t": "2026-11-27T23:08:31+01:00",
-      "msg": "Missed your New Year's goal? You don't have to wait for January: freigegeben"
-    },
-    {
-      "t": "2026-11-27T23:08:31+01:00",
-      "msg": "Jahre: Amazon – letzte 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-11-27T23:08:31+01:00",
-      "msg": "Abo-Fallen erkennen und wieder rauskommen: freigegeben"
-    },
-    {
-      "t": "2026-11-27T19:54:54+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: What happens in your brain when you say \"angry\" out loud?"
     }
   ],
   "last_autoplan": "2026-12-05",
