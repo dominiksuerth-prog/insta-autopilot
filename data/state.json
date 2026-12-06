@@ -4,7 +4,7 @@
       "topic_index": 19
     },
     "onebetterthought": {
-      "topic_index": 18
+      "topic_index": 19
     },
     "aktien_nachgerechnet": {
       "topic_index": 0
@@ -1926,10 +1926,38 @@
       ],
       "created": "2026-12-05T04:35:57.028614+01:00",
       "scheduled": "2026-12-12T19:00:00+01:00"
+    },
+    "20261206-0317-716cf9": {
+      "channel": "onebetterthought",
+      "topic": "Stress isn't always the enemy: the GRE study",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/6.jpg"
+      ],
+      "caption": "Your nerves are not always a warning sign.\n\nStudents preparing for the GRE took a practice test. Half were told that feeling nervous before a test can actually improve performance. The others got no such information.\n\nIn this study, the first group scored higher on the math section. They also scored higher on the real GRE, one to three months later.\n\nThis doesn't mean stress is good for everyone, or that it goes away. It's one study, with students, and the results are on average. But it shows that the story you tell yourself about your nerves can matter.\n\nNext time your heart is racing before something important, try one calm sentence: \"This can help me.\"\n\nSave this for later – and send it to someone who needs it.\n\n#mindset #discipline #stress #selfrespect #onebetterthought",
+      "check": [
+        "ℹ️ Geplant war ein Kurz-Reel: Claude hat kein JSON geliefert",
+        "Sample size of the Jamieson et al. (2010) study is not in the fact base, so it was left out. Add it only after checking the original paper.",
+        "Check against the original paper that the wording 'told that feeling nervous can improve performance' matches the study's reappraisal instruction.",
+        "Check that 'higher on the math section' (practice test and real GRE) is worded accurately, and that no verbal-section result is implied.",
+        "Hashtag conflict: the channel brief says max. 5, the carousel rules say 5 to 8. I used exactly 5, which fits both.",
+        "Caption ending: the carousel rules ('Save this for later – and send it to someone who needs it.') replace the channel line 'Send this to someone who needs it tonight.' here. Confirm that is intended."
+      ],
+      "created": "2026-12-06T03:18:07.059218+01:00",
+      "scheduled": "2026-12-13T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-06T03:18:07+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-06T03:17:32+01:00",
       "msg": "⚠️ @aktien_nachgerechnet: Vorproduktion fehlgeschlagen – Claude hat keine gültige Reel-Idee geliefert"
@@ -2245,10 +2273,6 @@
     {
       "t": "2026-11-30T20:43:55+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Kein Wettbewerber abrufbar: @finanzfluss: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @professorfinanzen: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @deraktionaer: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @visualcapitalist: Instagram-API-Fehler 400: (#10) Application does not have permission for this action"
-    },
-    {
-      "t": "2026-11-30T20:43:52+01:00",
-      "msg": "⚠️ Fehler bei 'competitors': Kein Wettbewerber abrufbar: @dailystoic: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @thegoodquote: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @motivationmafia: Instagram-API-Fehler 400: (#10) Application does not have permission for this action"
     }
   ],
   "last_autoplan": "2026-12-06",
