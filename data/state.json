@@ -1931,6 +1931,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-06T03:17:32+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet: Vorproduktion fehlgeschlagen – Claude hat keine gültige Reel-Idee geliefert"
+    },
+    {
       "t": "2026-12-05T19:06:45+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Nothing built to last ever felt fast while you were building"
     },
@@ -2245,13 +2249,9 @@
     {
       "t": "2026-11-30T20:43:52+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Kein Wettbewerber abrufbar: @dailystoic: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @thegoodquote: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @motivationmafia: Instagram-API-Fehler 400: (#10) Application does not have permission for this action"
-    },
-    {
-      "t": "2026-11-30T20:23:52+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: The alarm isn't the enemy."
     }
   ],
-  "last_autoplan": "2026-12-05",
+  "last_autoplan": "2026-12-06",
   "last_run": "2026-12-05T22:17:44+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-01",
