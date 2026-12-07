@@ -1393,7 +1393,7 @@
         "Der Slide zur Beanstandung ist allgemein gehalten. Prüfen, ob die Formulierung 'Du hast den Posten nicht beauftragt' ohne Einzelfallberatung vertretbar ist."
       ],
       "created": "2026-11-30T05:10:58.755157+01:00",
-      "scheduled": "2026-12-07T18:00:00+01:00"
+      "scheduled": "2026-12-11T18:00:00+01:00"
     },
     "20261130-1231-971a48": {
       "channel": "onebetterthought",
@@ -1698,7 +1698,7 @@
         "Faktenbasis nennt 14 Tage Widerruf und 2 Jahre Gewährleistung (Stand 11/2026): Aktualität prüfen."
       ],
       "created": "2026-12-01T07:50:34.498933+01:00",
-      "scheduled": "2026-12-08T18:00:00+01:00"
+      "scheduled": "2026-12-15T18:00:00+01:00"
     },
     "20261201-1953-5a23af": {
       "channel": "onebetterthought",
@@ -1845,7 +1845,7 @@
         "'Frist setzen' ohne konkrete Tage formuliert, weil die Faktenbasis keine Nachfrist nennt."
       ],
       "created": "2026-12-03T05:26:15.520326+01:00",
-      "scheduled": "2026-12-10T18:00:00+01:00"
+      "scheduled": "2026-12-18T18:00:00+01:00"
     },
     "20261204-0633-d7cb3e": {
       "channel": "aktien_nachgerechnet",
@@ -1925,7 +1925,7 @@
         "Nennung von 'DHL' in der Caption als Beispiel: Ist eine Markennennung gewollt?"
       ],
       "created": "2026-12-04T06:40:19.298372+01:00",
-      "scheduled": "2026-12-11T18:00:00+01:00"
+      "scheduled": "2026-12-22T18:00:00+01:00"
     },
     "20261205-0435-d99d5b": {
       "channel": "onebetterthought",
@@ -2066,11 +2066,31 @@
         "Faktenbasis Stand 11/2026: vor Nutzung auf Aktualität prüfen."
       ],
       "created": "2026-12-07T02:35:11.677475+01:00",
-      "scheduled": "2026-12-14T18:00:00+01:00"
+      "scheduled": "2026-12-25T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-07T14:53:52+01:00",
+      "msg": "Gutschein abgelaufen? Meist 3 Jahre gültig: geändert"
+    },
+    {
+      "t": "2026-12-07T14:53:52+01:00",
+      "msg": "Paket beschädigt oder verloren: Wer haftet?: freigegeben"
+    },
+    {
+      "t": "2026-12-07T14:53:52+01:00",
+      "msg": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt: freigegeben"
+    },
+    {
+      "t": "2026-12-07T14:53:52+01:00",
+      "msg": "Online gekauft? Dein 14-Tage-Widerrufsrecht: freigegeben"
+    },
+    {
+      "t": "2026-12-07T14:53:52+01:00",
+      "msg": "Drittanbietersperre: Schutz vor versteckten Handykosten: freigegeben"
+    },
     {
       "t": "2026-12-07T11:44:58+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
@@ -2370,26 +2390,6 @@
     {
       "t": "2026-12-01T19:54:02+01:00",
       "msg": "Bild: The person you promised yourself you'd become is still waiti: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:54:02+01:00",
-      "msg": "Mythos: Sell in May – DAX: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:54:02+01:00",
-      "msg": "Drittanbietersperre: Schutz vor versteckten Handykosten: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:54:00+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Der Kündigungsbutton: So kündigst du online in 1 Minute"
-    },
-    {
-      "t": "2026-12-01T19:53:13+01:00",
-      "msg": "Neu geschrieben: Bild: Nothing built to last ever felt fast while you were building"
-    },
-    {
-      "t": "2026-12-01T19:53:07+01:00",
-      "msg": "Reel: Failing didn't disqualify you. Quitting afterward would have: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-07",
