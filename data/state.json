@@ -1530,7 +1530,7 @@
     },
     "20261130-2017-97ffa3": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-11-30T20:17:56.675910+01:00",
       "format": "quote_obt",
       "topic": "Bild: The person you promised yourself you'd become is still waiti",
@@ -1542,7 +1542,9 @@
       ],
       "caption": "You don't repay that debt with a speech. You repay it with today.\nSend this to someone who needs it tonight.\n#discipline #mindset #quietstrength #selfrespect #dailyhabits",
       "check": [],
-      "scheduled": "2026-12-07T19:00:00+01:00"
+      "scheduled": "2026-12-07T19:00:00+01:00",
+      "media_id": "18126505262319458",
+      "published": "2026-12-07T19:00:26.861325+01:00"
     },
     "20261130-2021-59f6c8": {
       "channel": "onebetterthought",
@@ -2074,6 +2076,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-07T19:00:26+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: The person you promised yourself you'd become is still waiti"
+    },
+    {
       "t": "2026-12-07T18:30:37+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Sell in May – DAX"
     },
@@ -2388,10 +2394,6 @@
     {
       "t": "2026-12-01T19:54:02+01:00",
       "msg": "Reel: You don't need a breakthrough.: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:54:02+01:00",
-      "msg": "Online gekauft? Dein 14-Tage-Widerrufsrecht: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-07",
