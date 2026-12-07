@@ -1,7 +1,7 @@
 {
   "name": "Steht dir zu",
   "handle": "@stehtdir.zu",
-  "active": true,
+  "active": false,
   "language": "de",
   "ig_user_id": "17841456557692834",
   "token_env": "IG_TOKEN_STEHTDIRZU",
@@ -13,5 +13,6 @@
   ],
   "time": "18:00",
   "autoplan_days": 7,
-  "cta_hint": "Letzter Satz der Caption: 'Speichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.'"
+  "cta_hint": "Letzter Satz der Caption: 'Speichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.'",
+  "paused_reason": "Doppel-Post-Fehler 12/2026 – erst nach Bereinigung wieder einschalten"
 }
