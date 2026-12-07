@@ -2070,6 +2070,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-07T02:37:04+01:00",
+      "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-07.md)"
+    },
+    {
       "t": "2026-12-07T02:35:11+01:00",
       "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -2384,17 +2388,13 @@
     {
       "t": "2026-12-01T19:53:07+01:00",
       "msg": "Bild: Intensity impresses people for a week. Consistency changes y: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:53:07+01:00",
-      "msg": "Bild: Slow progress is still progress. Quit measuring it against s: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-07",
   "last_run": "2026-12-06T20:40:27+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-01",
-    "aktien_nachgerechnet": "2026-12-01"
+    "aktien_nachgerechnet": "2026-12-07"
   },
   "insights_off": {
     "stehtdirzu": "Instagram-API-Fehler 400: (#10) Application does not have permission for this action",
