@@ -1971,10 +1971,61 @@
       ],
       "created": "2026-12-06T03:18:07.059218+01:00",
       "scheduled": "2026-12-13T19:00:00+01:00"
+    },
+    "20261207-0230-2ffb25": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-07T02:32:13.246244+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261207-0230-2ffb25/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261207-0230-2ffb25.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261207-0230-2ffb25.mp4",
+      "caption": "Tipp vorher: Wer liegt nach 5 Jahren vorn? 🤔\n\nDeutsche Bank vs. Commerzbank – 5 Jahre im direkten Vergleich ⚔️\n\nCommerzbank: +440,4% → aus 10.000 € wurden 54.037 €\nDeutsche Bank: +205,3% → aus 10.000 € wurden 30.530 €\n\nZeitraum: 12/2021 bis 12/2026, Kursentwicklung ohne Dividenden, in Euro.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\nTeam Deutsche Bank oder Team Commerzbank? 👇\n📩 Schick das jemandem aus Team Deutsche Bank.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "duell",
+        "tickers": [
+          "DBK.DE",
+          "CBK.DE"
+        ],
+        "period": "5",
+        "question": "WELCHE BANK GEWINNT?"
+      },
+      "topic": "Duell: Deutsche Bank vs. Commerzbank – 5 Jahre",
+      "check": [],
+      "format": "reel",
+      "scheduled": "2026-12-13T18:30:00+01:00"
+    },
+    "20261207-0232-9b10b8": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-07T02:34:00.082980+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261207-0232-9b10b8/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261207-0232-9b10b8.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261207-0232-9b10b8.mp4",
+      "caption": "Stimmt die Börsenregel – oder nicht? Tipp ab, bevor du schaust. 🤔\n\n„Januar-Barometer“ – nachgerechnet 🔎\n\nBehauptung: Rest des Jahres (Feb–Dez) geht in dieselbe Richtung wie der Januar.\nGeprüft mit dem S&P 500, 2006–2025: stimmte in 11 von 20 Jahren (55 %).\nUrteil: Eher Münzwurf.\n\nØ +10,0% je Jahr.\nGrundlage: Monatsschlusskurse, ohne Dividenden.\nEine Regel, die in der Vergangenheit oft stimmte, muss es in Zukunft nicht.\n\nWelche Börsenweisheit soll ich als Nächstes prüfen? 👇\n📩 Schick das jemandem, der fest an „Januar-Barometer“ glaubt.\n\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "mythos",
+        "tickers": [
+          "^GSPC"
+        ],
+        "myth": "januar",
+        "question": ""
+      },
+      "topic": "Mythos: Januar-Barometer – S&P 500",
+      "check": [],
+      "format": "reel",
+      "scheduled": "2026-12-14T18:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-07T02:34:00+01:00",
+      "msg": "@aktien_nachgerechnet: 2 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-06T20:16:54+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Failing didn't disqualify you. Quitting afterward would have"
@@ -2290,13 +2341,9 @@
     {
       "t": "2026-12-01T07:50:34+01:00",
       "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-01T07:50:02+01:00",
-      "msg": "@onebetterthought: 3 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
-  "last_autoplan": "2026-12-06",
+  "last_autoplan": "2026-12-07",
   "last_run": "2026-12-06T20:40:27+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-01",
