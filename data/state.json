@@ -2070,6 +2070,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-07T02:38:53+01:00",
+      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-07.md)"
+    },
+    {
       "t": "2026-12-07T02:37:04+01:00",
       "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-07.md)"
     },
@@ -2384,16 +2388,12 @@
     {
       "t": "2026-12-01T19:53:07+01:00",
       "msg": "Duell: Visa vs. Mastercard – 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:53:07+01:00",
-      "msg": "Bild: Intensity impresses people for a week. Consistency changes y: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-07",
   "last_run": "2026-12-06T20:40:27+01:00",
   "competitors_last": {
-    "onebetterthought": "2026-12-01",
+    "onebetterthought": "2026-12-07",
     "aktien_nachgerechnet": "2026-12-07"
   },
   "insights_off": {

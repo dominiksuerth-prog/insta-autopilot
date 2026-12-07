@@ -1,84 +1,84 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-07",
  "profiles": [
   {
    "username": "dailystoic",
    "name": "Daily Stoic",
    "bio": "Ancient wisdom for everyday life.\n@ryanholiday \n@dailystoicpodcast \nSign Up For Daily Stoic Emails:",
-   "followers": 3444887,
-   "media_count": 6041,
-   "posts_per_week": 15.6,
+   "followers": 3444905,
+   "media_count": 6053,
+   "posts_per_week": 16.5,
    "format_mix": {
-    "Karussell": 23,
-    "Reel": 17
+    "Reel": 18,
+    "Karussell": 22
    },
    "er_by_format": {
-    "Karussell": 0.14,
-    "Reel": 0.05
+    "Reel": 0.05,
+    "Karussell": 0.14
    },
-   "er_median": 0.08,
-   "avg_caption_len": 198,
+   "er_median": 0.09,
+   "avg_caption_len": 183,
    "avg_hashtags": 0,
    "top": [
     {
      "format": "Karussell",
-     "likes": 11839,
-     "comments": 30,
-     "er": 0.34,
+     "likes": 12699,
+     "comments": 34,
+     "er": 0.37,
      "date": "2026-11-21",
      "permalink": "https://www.instagram.com/p/DgAWOeMlpG4/",
      "caption": "Get Stoic wisdom delivered daily at dailystoic.com/email",
      "caption_len": 56,
      "hashtags": 0,
-     "rel": 4.0
+     "rel": 4.11
     },
     {
      "format": "Karussell",
-     "likes": 10000,
-     "comments": 43,
-     "er": 0.29,
-     "date": "2026-11-18",
-     "permalink": "https://www.instagram.com/p/Df4mBc2Fq0z/",
-     "caption": "Sign up for a daily Stoic inspired email at: dailystoic.com/email",
-     "caption_len": 65,
-     "hashtags": 0,
-     "rel": 3.41
-    },
-    {
-     "format": "Karussell",
-     "likes": 8608,
-     "comments": 55,
-     "er": 0.25,
-     "date": "2026-11-16",
-     "permalink": "https://www.instagram.com/p/DfzUyTPFo5V/",
-     "caption": "Get Stoic wisdom delivered daily at dailystoic.com/email",
-     "caption_len": 56,
-     "hashtags": 0,
-     "rel": 2.94
-    },
-    {
-     "format": "Karussell",
-     "likes": 7573,
-     "comments": 34,
-     "er": 0.22,
-     "date": "2026-11-19",
-     "permalink": "https://www.instagram.com/p/Df7N6OCligG/",
-     "caption": "Sign up for a daily Stoic inspired email dailystoic.com/email",
-     "caption_len": 61,
-     "hashtags": 0,
-     "rel": 2.59
-    },
-    {
-     "format": "Karussell",
-     "likes": 7058,
-     "comments": 9,
-     "er": 0.21,
+     "likes": 8256,
+     "comments": 12,
+     "er": 0.24,
      "date": "2026-11-26",
      "permalink": "https://www.instagram.com/p/DgNLlo2ljd7/",
      "caption": "Get Stoic wisdom delivered daily at dailystoic.com/email",
      "caption_len": 56,
      "hashtags": 0,
-     "rel": 2.47
+     "rel": 2.67
+    },
+    {
+     "format": "Karussell",
+     "likes": 7912,
+     "comments": 34,
+     "er": 0.23,
+     "date": "2026-11-19",
+     "permalink": "https://www.instagram.com/p/Df7N6OCligG/",
+     "caption": "Sign up for a daily Stoic inspired email dailystoic.com/email",
+     "caption_len": 61,
+     "hashtags": 0,
+     "rel": 2.56
+    },
+    {
+     "format": "Karussell",
+     "likes": 7502,
+     "comments": 35,
+     "er": 0.22,
+     "date": "2026-11-26",
+     "permalink": "https://www.instagram.com/p/DgNl28WFs1R/",
+     "caption": "5 Stoic quotes on gratitude. Send this to someone you’re grateful for today 🤍\n\nWe are thankful today and every day for all of you. Thank you for being a part of the dailystoic community, the largest group of Stoics in history.",
+     "caption_len": 226,
+     "hashtags": 0,
+     "rel": 2.44
+    },
+    {
+     "format": "Karussell",
+     "likes": 7710,
+     "comments": 17,
+     "er": 0.22,
+     "date": "2026-11-25",
+     "permalink": "https://www.instagram.com/p/DgKn25ulvr3/",
+     "caption": "Sign up for a daily Stoic inspired email at: dailystoic.com/email",
+     "caption_len": 65,
+     "hashtags": 0,
+     "rel": 2.44
     }
    ]
   },
@@ -86,50 +86,50 @@
    "username": "thegoodquote",
    "name": "The Good Quote",
    "bio": "A soft landing for those rebuilding life.\nA project by @earthtoroxanne \nORDER THE NEW BOOK 👇🌻",
-   "followers": 22427725,
-   "media_count": 98,
-   "posts_per_week": 35.0,
+   "followers": 22419561,
+   "media_count": 117,
+   "posts_per_week": 5.5,
    "format_mix": {
-    "Bild": 34,
-    "Karussell": 3,
-    "Reel": 3
+    "Bild": 33,
+    "Karussell": 6,
+    "Reel": 1
    },
    "er_by_format": {
-    "Bild": 0.24,
-    "Karussell": 0.0,
-    "Reel": 0.07
+    "Bild": 0.2,
+    "Karussell": 0.07,
+    "Reel": 0.0
    },
-   "er_median": 0.02,
-   "avg_caption_len": 354,
+   "er_median": 0.01,
+   "avg_caption_len": 398,
    "avg_hashtags": 0,
    "top": [
     {
      "format": "Bild",
-     "likes": 161850,
-     "comments": 320,
+     "likes": 161869,
+     "comments": 321,
      "er": 0.72,
      "date": "2026-10-22",
      "permalink": "https://www.instagram.com/p/DezynxWlzXy/",
      "caption": "Doing everything on your own can start as survival and quietly become a habit. ⁠\n⁠\nAfter being let down again and again, it makes sense to put up a wall, but being impenetrable doesn’t make you strong. ⁠\n⁠\nSoftness isn’t a weakness, and you deserve support, and love, and people who actually show up. ⁠\n⁠\nHealing is learning to let your walls down for the ones who’ve earned it.⁠\n⁠\n🌻",
      "caption_len": 383,
      "hashtags": 0,
-     "rel": 36.0
+     "rel": 48.0
     },
     {
      "format": "Bild",
-     "likes": 153493,
-     "comments": 177,
+     "likes": 153467,
+     "comments": 178,
      "er": 0.69,
      "date": "2026-10-20",
      "permalink": "https://www.instagram.com/p/DetrPYzlqhZ/",
      "caption": "What’s meant for you will be consistent, and you won’t have to beg for it.",
      "caption_len": 74,
      "hashtags": 0,
-     "rel": 34.5
+     "rel": 46.0
     },
     {
      "format": "Bild",
-     "likes": 150148,
+     "likes": 150096,
      "comments": 228,
      "er": 0.67,
      "date": "2026-10-18",
@@ -137,11 +137,11 @@
      "caption": "Forgiving someone and trusting them again are two separate things. ⁠\n⁠\nYou can accept an apology and still keep your distance. ⁠\n⁠\nSome lines, once crossed, change a relationship for good, and that’s okay. 🌻",
      "caption_len": 207,
      "hashtags": 0,
-     "rel": 33.5
+     "rel": 44.67
     },
     {
      "format": "Bild",
-     "likes": 139760,
+     "likes": 139765,
      "comments": 205,
      "er": 0.62,
      "date": "2026-10-21",
@@ -149,19 +149,19 @@
      "caption": "Protect that peace because you paid for it with everything you had. 🌻",
      "caption_len": 69,
      "hashtags": 0,
-     "rel": 31.0
+     "rel": 41.33
     },
     {
      "format": "Bild",
-     "likes": 137752,
-     "comments": 221,
+     "likes": 137745,
+     "comments": 222,
      "er": 0.62,
      "date": "2026-10-19",
      "permalink": "https://www.instagram.com/p/DerGc-ejILz/",
      "caption": "Pay attention to who speaks well of you when you’re not around. ⁠\n⁠\nReal friends defend your name, celebrate your wins and believe in you even when you’re not there to see it. ⁠\n⁠\nHold on to those people, and be that person for them too.🌻",
      "caption_len": 238,
      "hashtags": 0,
-     "rel": 31.0
+     "rel": 41.33
     }
    ]
   },
@@ -169,82 +169,82 @@
    "username": "motivationmafia",
    "name": "Motivation Mafia ™",
    "bio": "Inspiration\nMotivation\nMindset",
-   "followers": 2398222,
-   "media_count": 9905,
-   "posts_per_week": 11.7,
+   "followers": 2396963,
+   "media_count": 9922,
+   "posts_per_week": 15.6,
    "format_mix": {
-    "Bild": 27,
-    "Karussell": 1,
-    "Reel": 12
+    "Bild": 30,
+    "Reel": 8,
+    "Karussell": 2
    },
    "er_by_format": {
-    "Bild": 0.11,
-    "Karussell": 0.13,
-    "Reel": 0.03
+    "Bild": 0.1,
+    "Reel": 0.01,
+    "Karussell": 0.09
    },
    "er_median": 0.04,
-   "avg_caption_len": 144,
-   "avg_hashtags": 0.8,
+   "avg_caption_len": 186,
+   "avg_hashtags": 0.7,
    "top": [
     {
      "format": "Bild",
-     "likes": 10945,
-     "comments": 41,
-     "er": 0.46,
+     "likes": 13074,
+     "comments": 50,
+     "er": 0.55,
      "date": "2026-11-27",
      "permalink": "https://www.instagram.com/p/DgP2TBaBHVx/",
      "caption": "Somewhere along the way, listening became less important than reacting, understanding became less important than judging, and having an opinion became more important than being willing to learn.\n\nNot everything needs an immediate response. \nNot every disagreement needs to turn into an argument. \nAnd not every situation is as simple as it looks from the outside.\n\nThink before you speak. \nAsk questions before making assumptions. \nTry to understand where someone else is coming from, even when you don’t agree.\n\nWe need more people who are willing to think for themselves, listen to others, show com",
      "caption_len": 706,
      "hashtags": 1,
-     "rel": 10.22
+     "rel": 13.75
     },
     {
      "format": "Bild",
-     "likes": 6817,
+     "likes": 6877,
      "comments": 11,
-     "er": 0.28,
+     "er": 0.29,
      "date": "2026-11-18",
      "permalink": "https://www.instagram.com/p/Df4U8egBOkD/",
      "caption": "Something to think about! 💯\n#motivationmafia",
      "caption_len": 44,
      "hashtags": 1,
-     "rel": 6.22
+     "rel": 7.25
     },
     {
      "format": "Bild",
-     "likes": 5664,
-     "comments": 30,
-     "er": 0.24,
+     "likes": 6762,
+     "comments": 31,
+     "er": 0.28,
      "date": "2026-11-27",
      "permalink": "https://www.instagram.com/p/DgP2BeGBrjb/",
      "caption": "So grateful! 🙏",
      "caption_len": 14,
      "hashtags": 0,
-     "rel": 5.33
+     "rel": 7.0
     },
     {
      "format": "Bild",
-     "likes": 5569,
+     "likes": 5848,
      "comments": 25,
-     "er": 0.23,
+     "er": 0.25,
      "date": "2026-11-20",
      "permalink": "https://www.instagram.com/p/Df-D_kdhbfi/",
      "caption": "‼️💯",
      "caption_len": 3,
      "hashtags": 0,
-     "rel": 5.11
+     "rel": 6.25
     },
     {
      "format": "Bild",
-     "likes": 4821,
-     "comments": 6,
-     "er": 0.2,
-     "date": "2026-11-20",
-     "permalink": "https://www.instagram.com/p/Df9yyRVB7FA/",
-     "caption": "Trying is better than regret 💯",
-     "caption_len": 30,
+     "likes": 4981,
+     "comments": 22,
+     "er": 0.21,
+     "date": "2026-11-27",
+     "permalink": "https://www.instagram.com/p/DgQLfPshRFw/",
+     "caption": "💯",
+     "caption_len": 1,
      "hashtags": 0,
-     "rel": 4.44
+     "rel": 5.25
     }
    ]
   },
@@ -252,7 +252,7 @@
    "username": "thoughtsmagnet",
    "name": "Thoughtsmagnet | Vulnerable Moments",
    "bio": "Normalizing vulnerability.",
-   "followers": 351431,
+   "followers": 351047,
    "media_count": 400,
    "posts_per_week": 8.5,
    "format_mix": {
@@ -261,7 +261,7 @@
    },
    "er_by_format": {
     "Reel": 0.08,
-    "Karussell": 0.02
+    "Karussell": 0.03
    },
    "er_median": 0.02,
    "avg_caption_len": 358,
@@ -269,7 +269,7 @@
    "top": [
     {
      "format": "Reel",
-     "likes": 1755,
+     "likes": 1751,
      "comments": 12,
      "er": 0.5,
      "date": "2026-09-12",
@@ -293,7 +293,7 @@
     },
     {
      "format": "Reel",
-     "likes": 881,
+     "likes": 882,
      "comments": 21,
      "er": 0.26,
      "date": "2026-09-01",
@@ -305,7 +305,7 @@
     },
     {
      "format": "Reel",
-     "likes": 769,
+     "likes": 770,
      "comments": 4,
      "er": 0.22,
      "date": "2026-09-12",
@@ -317,7 +317,7 @@
     },
     {
      "format": "Reel",
-     "likes": 699,
+     "likes": 698,
      "comments": 5,
      "er": 0.2,
      "date": "2026-09-07",
@@ -333,80 +333,80 @@
    "username": "stoicreflections",
    "name": "Stoic Reflections",
    "bio": "Philosophy for high achievers\n-\nShop all products ↓",
-   "followers": 1201151,
-   "media_count": 774,
-   "posts_per_week": 14.0,
+   "followers": 1203133,
+   "media_count": 780,
+   "posts_per_week": 12.7,
    "format_mix": {
-    "Karussell": 7,
-    "Bild": 33
+    "Bild": 34,
+    "Karussell": 6
    },
    "er_by_format": {
-    "Karussell": 0.49,
-    "Bild": 0.68
+    "Bild": 0.62,
+    "Karussell": 0.46
    },
-   "er_median": 0.47,
-   "avg_caption_len": 127,
+   "er_median": 0.46,
+   "avg_caption_len": 112,
    "avg_hashtags": 2.9,
    "top": [
     {
      "format": "Bild",
-     "likes": 35679,
-     "comments": 122,
-     "er": 2.98,
-     "date": "2026-11-11",
-     "permalink": "https://www.instagram.com/p/DfltvKFos5T/",
-     "caption": "You will spend every day of your life with yourself.\n\nMake it a place worth living.\n\n#stoicism #selfgrowth #innerpeace",
-     "caption_len": 118,
+     "likes": 18088,
+     "comments": 54,
+     "er": 1.51,
+     "date": "2026-11-30",
+     "permalink": "https://www.instagram.com/p/DgW6wDRoSOc/",
+     "caption": "Growth begins where comfort ends.\n\n#Mindset #Discipline #PersonalGrowth",
+     "caption_len": 71,
      "hashtags": 3,
-     "rel": 6.27
+     "rel": 3.32
     },
     {
      "format": "Bild",
-     "likes": 30837,
-     "comments": 165,
-     "er": 2.58,
-     "date": "2026-11-11",
-     "permalink": "https://www.instagram.com/p/DfmAGIOIolW/",
-     "caption": "Anger rarely starts where it lands. When we can’t face the source of our pain, we hand it to whoever can’t hand it back. The boss yells at the man, the man at his wife, the wife at the child, the child at the cat.\n\nYour past can explain your anger. It doesn’t excuse passing it on.\n\nThe chain ends with the one who chooses to feel it instead of forward it.\n\n#anger #emotionalhealth #stoicism",
-     "caption_len": 391,
-     "hashtags": 3,
-     "rel": 5.43
-    },
-    {
-     "format": "Karussell",
-     "likes": 16634,
-     "comments": 87,
-     "er": 1.39,
-     "date": "2026-11-11",
-     "permalink": "https://www.instagram.com/p/DflcJnolnte/",
-     "caption": "Most people wait to feel ready. The work never asked for that. Make the thing, in the time you have, with what you know now. Taste is built by doing, not by thinking about doing.\n\n#creativity #stoicism #rickrubin",
-     "caption_len": 212,
-     "hashtags": 3,
-     "rel": 2.93
-    },
-    {
-     "format": "Bild",
-     "likes": 16232,
-     "comments": 105,
-     "er": 1.36,
+     "likes": 17635,
+     "comments": 111,
+     "er": 1.47,
      "date": "2026-11-16",
      "permalink": "https://www.instagram.com/p/Dfy1bobo75L/",
      "caption": "Trying never leaves you empty-handed.\nNot trying is the only real loss.\n\n#stoicism #courage #growthmindset",
      "caption_len": 106,
      "hashtags": 3,
-     "rel": 2.86
+     "rel": 3.23
     },
     {
      "format": "Bild",
-     "likes": 15208,
-     "comments": 121,
-     "er": 1.28,
+     "likes": 15603,
+     "comments": 123,
+     "er": 1.31,
      "date": "2026-11-13",
      "permalink": "https://www.instagram.com/p/DfqYWKJo99G/",
      "caption": "A perfect circle can be drawn by anyone.\nYour print can only be left by you.\n\n#stoicism #selfgrowth #mindset",
      "caption_len": 108,
      "hashtags": 3,
-     "rel": 2.69
+     "rel": 2.88
+    },
+    {
+     "format": "Bild",
+     "likes": 13775,
+     "comments": 61,
+     "er": 1.15,
+     "date": "2026-12-02",
+     "permalink": "https://www.instagram.com/p/DgcEy41IZdp/",
+     "caption": "Every setback and every victory shapes you into the person you need to become. Your struggles today may be the keys to tomorrow’s opportunities.\n\n#Mindset #Growth #LifeLessons",
+     "caption_len": 175,
+     "hashtags": 3,
+     "rel": 2.53
+    },
+    {
+     "format": "Bild",
+     "likes": 13188,
+     "comments": 108,
+     "er": 1.11,
+     "date": "2026-11-19",
+     "permalink": "https://www.instagram.com/p/Df6cK5MIUa0/",
+     "caption": "Fear isn’t a sign to stop.\nIt’s proof that it matters.\n\n#stoicism #courage #selfdiscipline",
+     "caption_len": 90,
+     "hashtags": 3,
+     "rel": 2.44
     }
    ]
   },
@@ -497,80 +497,80 @@
   "weekday": [
    [
     "Mo",
-    0.76,
-    36
+    1.0,
+    35
    ],
    [
     "Di",
-    0.8,
-    29
+    0.82,
+    26
    ],
    [
     "Mi",
-    0.94,
-    25
+    1.0,
+    26
    ],
    [
     "Do",
-    1.03,
+    0.74,
     38
    ],
    [
     "Fr",
-    1.0,
-    43
+    1.06,
+    42
    ],
    [
     "Sa",
-    1.18,
+    1.0,
     37
    ],
    [
     "So",
-    0.99,
-    32
+    0.94,
+    36
    ]
   ],
   "time": [
    [
     "00–03 Uhr",
-    1.31,
-    25
+    1.27,
+    28
    ],
    [
     "03–06 Uhr",
-    2.09,
-    25
+    1.83,
+    23
    ],
    [
     "06–09 Uhr",
-    1.52,
-    8
+    1.65,
+    7
    ],
    [
     "09–12 Uhr",
-    3.93,
-    8
+    2.75,
+    7
    ],
    [
     "12–15 Uhr",
-    1.41,
-    39
+    1.18,
+    42
    ],
    [
     "15–18 Uhr",
     1.0,
-    36
+    37
    ],
    [
     "18–21 Uhr",
-    0.71,
+    0.67,
     57
    ],
    [
     "21–24 Uhr",
-    0.71,
-    42
+    0.73,
+    39
    ]
   ]
  }
