@@ -1228,7 +1228,7 @@
       ],
       "created": "2026-11-27T01:34:44.178906+01:00",
       "scheduled": "2026-12-04T18:00:00+01:00",
-      "error": "Instagram-API-Fehler 403: Application request limit reached"
+      "error": "Instagram-API-Fehler 400: User is performing too many actions"
     },
     "20261128-0254-f11d4e": {
       "channel": "aktien_nachgerechnet",
@@ -2070,6 +2070,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-07T11:44:58+01:00",
+      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
+    },
+    {
       "t": "2026-12-07T02:38:53+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-07.md)"
     },
@@ -2384,10 +2388,6 @@
     {
       "t": "2026-12-01T19:53:07+01:00",
       "msg": "Reel: Failing didn't disqualify you. Quitting afterward would have: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:53:07+01:00",
-      "msg": "Duell: Visa vs. Mastercard – 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-07",
