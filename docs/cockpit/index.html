@@ -437,7 +437,7 @@ const cover = p => p.thumb && p.pruned ? p.thumb : ((p.urls||[])[0] || p.thumb |
 function topicsLeft(c){ const cs = S.state.channels[c.id] || {}; return Math.max(0, (c._topics||[]).length - (cs.topic_index||0)); }
 const isReel = c => c.format==="reel_aktien";
 function toast(t){ const el=document.createElement("div"); el.className="toast"; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),3200); }
-const BADGE = {draft:["b-draft","Entwurf"],approved:["b-approved","Freigegeben"],published:["b-published","Veröffentlicht"],rejected:["b-rejected","Verworfen"]};
+const BADGE = {draft:["b-draft","Entwurf"],approved:["b-approved","Freigegeben"],published:["b-published","Veröffentlicht"],rejected:["b-rejected","Verworfen"],failed:["b-rejected","Angehalten – prüfen"]};
 function badge(p){
   if (p._regen) return `<span class="badge b-pend">wird neu erzeugt …</span>`;
   const [c,t] = p._late ? ["b-late","Termin verpasst"] : (BADGE[p.status]||["b-pub",p.status]);

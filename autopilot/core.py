@@ -527,9 +527,10 @@ def apply_decision(state, d):
     post = state["posts"].get(d.get("post_id", ""))
     if not post:
         return None
-    if post["status"] not in ("draft", "approved"):
+    if post["status"] not in ("draft", "approved", "failed"):
         return f"{post['topic']}: bereits {post['status']} – nichts geändert"
     a = d.get("action")
+    post.pop("attempts", None)
     if d.get("caption"):
         post["caption"] = d["caption"]
     if d.get("scheduled"):
@@ -564,8 +565,30 @@ def publish_post(cfg, state, post_id):
     return f"Veröffentlicht auf {ch['handle']}: {post['topic']}"
 
 
+def _norm_cap(s):
+    return re.sub(r"\s+", " ", (s or "")).strip()[:80]
+
+
+def already_on_instagram(cfg, ch, post):
+    """Schutz gegen Doppel-Posts: Liegt ein Beitrag mit gleicher Caption schon im Profil? -> Media-ID, sonst None."""
+    want = _norm_cap(post.get("caption"))
+    if not want:
+        return None
+    data = _ig_call("GET", _graph(cfg, f"/{ch['ig_user_id']}/media"), fields="id,caption,timestamp", limit=15,
+                    access_token=get_token(ch))
+    for m in data.get("data", []):
+        if _norm_cap(m.get("caption")) == want:
+            return m["id"]
+    return None
+
+
+MAX_PUBLISH_ATTEMPTS = 2
+
+
 def publish_due(cfg, state):
-    """Veröffentlicht alle freigegebenen Posts, deren Termin erreicht ist."""
+    """Veröffentlicht alle freigegebenen Posts, deren Termin erreicht ist.
+    Sicherung (seit 12/2026): vor jedem erneuten Versuch wird geprüft, ob der Post schon online ist;
+    nach 2 Fehlversuchen oder bei Instagram-Sperre ("too many actions") wird angehalten statt endlos wiederholt."""
     msgs = []
     for pid, p in sorted(state["posts"].items(), key=lambda kv: kv[1].get("scheduled") or ""):
         if p["status"] != "approved" or not p.get("scheduled") or parse_dt(p["scheduled"]) > now():
@@ -573,13 +596,37 @@ def publish_due(cfg, state):
         ch = cfg["channels_by_id"].get(p["channel"])
         if not ch or not ch.get("active"):
             continue
+        if state.get("publish_pause", {}).get(ch["id"], "") > now().isoformat():
+            continue
+        try:
+            mid = already_on_instagram(cfg, ch, p)
+        except Exception as e:
+            print("Doppel-Check nicht möglich:", e)
+            mid = None if not p.get("attempts") else "unknown"
+        if mid:
+            p["status"] = "published" if mid != "unknown" else "failed"
+            p["media_id"] = None if mid == "unknown" else mid
+            p.setdefault("published", now().isoformat())
+            p["error"] = "Bereits online – nicht erneut veröffentlicht" if mid != "unknown" else \
+                "Angehalten: Status unklar, bitte im Profil prüfen"
+            save_state(state)
+            msgs.append(f"🛡 {ch['handle']} – {p['topic']}: {p['error']}")
+            continue
         try:
             msgs.append("✅ " + publish_post(cfg, state, pid))
         except Exception as e:
-            if p.get("error") != str(e):
-                p["error"] = str(e)
-                save_state(state)
-                msgs.append(f"⚠️ {ch['handle']} – {p['topic']}: {e}")
+            p["attempts"] = p.get("attempts", 0) + 1
+            p["error"] = str(e)
+            if "too many actions" in str(e).lower() or "(#9)" in str(e) or "#368" in str(e):
+                state.setdefault("publish_pause", {})[ch["id"]] = (now() + timedelta(hours=24)).isoformat()
+                p["status"] = "failed"
+                msgs.append(f"⛔ {ch['handle']}: Instagram bremst den Account – 24 h Pause. {p['topic']}: {e}")
+            elif p["attempts"] >= MAX_PUBLISH_ATTEMPTS:
+                p["status"] = "failed"
+                msgs.append(f"⛔ {ch['handle']} – {p['topic']}: nach {p['attempts']} Versuchen angehalten: {e}")
+            else:
+                msgs.append(f"⚠️ {ch['handle']} – {p['topic']}: {e} (neuer Versuch beim nächsten Lauf)")
+            save_state(state)
     return msgs
 
 

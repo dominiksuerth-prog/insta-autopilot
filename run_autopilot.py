@@ -100,6 +100,22 @@ def handle_job(cfg, state, job):
         n = core.suggest_topics(cfg, ch, int(job.get("n", 20)))
         log(state, f"{ch['handle']}: {n} neue Themen vorgeschlagen (Cockpit → Kanäle → Themen)")
         return
+    if a == "ig_count":   # zählt Beiträge mit gleicher Caption (Doppel-Posts) – nur lesen
+        ch = cfg["channels_by_id"][job["channel"]]
+        tok = core.get_token(ch)
+        url, seen, n = core._graph(cfg, f"/{ch['ig_user_id']}/media"), {}, 0
+        params = {"fields": "id,caption,timestamp", "limit": 100, "access_token": tok}
+        while url and n < 400:
+            d = core._ig_call("GET", url, **params)
+            for m in d.get("data", []):
+                n += 1
+                k = core._norm_cap(m.get("caption"))
+                seen.setdefault(k, []).append(m["id"])
+            url = (d.get("paging") or {}).get("next")
+            params = {}
+        dup = {k[:50]: len(v) for k, v in seen.items() if len(v) > 1}
+        print("COUNT", ch["id"], "Beiträge:", n, "Doppelte:", json.dumps(dup, ensure_ascii=False))
+        return
     if a == "ig_diag":   # Diagnose: welche Rechte hat der Token, welche Seiten/IG-Konten sieht er (gibt den Token nie aus)
         ch = cfg["channels_by_id"][job.get("channel", "onebetterthought")]
         tok = core.get_token(ch)
@@ -218,7 +234,7 @@ def handle_callback(cfg, cb):
     action, post_id = cb["data"].split(":", 1)
     state = load_state()
     post = state["posts"].get(post_id)
-    if not post or post["status"] not in ("draft", "approved"):
+    if not post or post["status"] not in ("draft", "approved", "failed"):
         tg_text(f"Dieser Post ist bereits {post['status'] if post else 'unbekannt'}.")
         return
     ch = cfg["channels_by_id"][post["channel"]]
