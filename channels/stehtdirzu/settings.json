@@ -1,7 +1,7 @@
 {
   "name": "Steht dir zu",
   "handle": "@stehtdir.zu",
-  "active": false,
+  "active": true,
   "language": "de",
   "ig_user_id": "17841456557692834",
   "token_env": "IG_TOKEN_STEHTDIRZU",
@@ -12,5 +12,6 @@
   "time": "18:00",
   "autoplan_days": 7,
   "cta_hint": "Letzter Satz der Caption: 'Speichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.'",
-  "paused_reason": "Ruhephase nach Doppel-Post-Fehler; ab 11.12. nur noch Di + Fr"
+  "paused_reason": "Ruhephase nach Doppel-Post-Fehler; ab 11.12. nur noch Di + Fr",
+  "resume_from": "2026-12-11"
 }

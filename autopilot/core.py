@@ -465,6 +465,8 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
     for slot in slots(ch, now(), days_ahead):
         if limit is not None and len(new_ids) >= limit:
             break
+        if ch.get("resume_from") and slot.date().isoformat() < ch["resume_from"]:
+            continue   # Ruhephase: vorher nichts planen
         if slot.isoformat()[:16] in taken:
             continue
         kind = None
