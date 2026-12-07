@@ -4,7 +4,7 @@
       "topic_index": 19
     },
     "onebetterthought": {
-      "topic_index": 19
+      "topic_index": 20
     },
     "aktien_nachgerechnet": {
       "topic_index": 0
@@ -2018,10 +2018,38 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-14T18:30:00+01:00"
+    },
+    "20261207-0234-a3ee79": {
+      "channel": "onebetterthought",
+      "topic": "5 things you're grateful for, once a week: what changed",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/7.jpg"
+      ],
+      "caption": "Five things. Once a week. That's the whole habit.\n\nIn a 2003 study, students wrote down five things they were grateful for once a week, for about ten weeks. Other groups listed hassles or neutral events.\n\nIn this study, the gratitude group felt better about their lives as a whole, was more optimistic about the coming week, reported fewer physical symptoms and exercised more regularly.\n\nIt does not fix your life. It does not ask you to pretend. It asks you to look at what is already there, for a few minutes, on purpose.\n\nHonest limits: these were students, and most results were self-reported. Treat it as a small experiment, not a promise.\n\nPick a day. Write five lines. See what you notice.\n\nSave this for later – and send it to someone who needs it.\n\n#gratitude #mindset #discipline #selfrespect #onebetterthought",
+      "check": [
+        "ℹ️ Geplant war ein KI-Reel: Claude hat kein JSON geliefert",
+        "Check against the original paper (Emmons & McCullough, 2003, Study 1): 'about ten weeks', five items weekly, and the outcomes (life appraisal, optimism for the coming week, fewer physical symptoms, more exercise).",
+        "Check the daily-version claim (more helping/emotional support) against the original paper; it is phrased as self-reported.",
+        "Conflict in the brief: channel rules say max. 5 hashtags, the carousel rules say 5 to 8. I used exactly 5 to satisfy both.",
+        "Conflict in the brief: the channel caption format ends with 'Send this to someone who needs it tonight.' The carousel rules require a different last line. I used the carousel rule: 'Save this for later – and send it to someone who needs it.'"
+      ],
+      "created": "2026-12-07T02:34:40.480272+01:00",
+      "scheduled": "2026-12-14T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-07T02:34:40+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-07T02:34:00+01:00",
       "msg": "@aktien_nachgerechnet: 2 neue Entwürfe für die nächsten 7 Tage"
@@ -2337,10 +2365,6 @@
     {
       "t": "2026-12-01T19:53:07+01:00",
       "msg": "Reel: Intensity is easy to love.: freigegeben"
-    },
-    {
-      "t": "2026-12-01T07:50:34+01:00",
-      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-07",
