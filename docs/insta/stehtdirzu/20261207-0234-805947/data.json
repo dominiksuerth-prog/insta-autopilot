@@ -1,0 +1,61 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "GUTSCHEIN ABGELAUFEN?",
+   "title": "Dein Gutschein ist oft *länger* gültig",
+   "subtitle": "Meist 3 Jahre. Nicht nur bis zum aufgedruckten Datum."
+  },
+  {
+   "type": "point",
+   "label": "Der Irrtum",
+   "contra": "„Abgelaufen ist abgelaufen. Pech gehabt.“",
+   "title": "Meist gilt die *Verjährung*",
+   "body": "Steht auf dem Gutschein kein Ablaufdatum, gilt die regelmäßige Verjährung: 3 Jahre ab Ende des Kaufjahres."
+  },
+  {
+   "type": "point",
+   "label": "So rechnest du",
+   "title": "Die Frist startet zum *Jahresende*",
+   "body": "Gekauft mitten im Jahr? Die 3 Jahre zählen erst ab Ende dieses Kalenderjahres. Du hast oft mehr Zeit, als du denkst."
+  },
+  {
+   "type": "list",
+   "title": "So gehst du *vor*",
+   "items": [
+    "Kaufbeleg, Mail oder Kontoauszug suchen",
+    "Kaufjahr klären, Fristende ausrechnen",
+    "Händler schriftlich zur Einlösung auffordern",
+    "Antworten und Nachweise aufbewahren"
+   ]
+  },
+  {
+   "type": "point",
+   "label": "Achtung",
+   "title": "Steht ein Datum drauf? *Prüfen*",
+   "body": "Bei aufgedrucktem Ablaufdatum kann es anders aussehen. Lies die Bedingungen und frag nach. Allgemeine Info, keine Rechtsberatung im Einzelfall."
+  },
+  {
+   "type": "cta",
+   "title": "Alte Gutscheine *checken*",
+   "body": "Schau heute in Schublade, Portemonnaie und Postfach. Speichere den Post und schick ihn an jemanden mit vergessenem Gutschein."
+  }
+ ],
+ "caption": "Gutschein abgelaufen? Dann wirf ihn noch nicht weg.\n\nViele denken: Datum vorbei, Geld weg. So einfach ist es oft nicht. Steht auf dem Gutschein kein Ablaufdatum, gilt meist die regelmäßige Verjährung. Das sind 3 Jahre ab Ende des Kaufjahres. Du hast also oft mehr Zeit, als du denkst.\n\nSo gehst du vor:\nSuch den Kaufbeleg, die Bestell-Mail oder den Kontoauszug. Finde das Kaufjahr heraus. Rechne: Ende des Kaufjahres plus 3 Jahre. Dann fordere den Händler schriftlich auf, den Gutschein einzulösen. Heb alle Antworten auf.\n\nWichtig: Steht ein Ablaufdatum drauf oder gibt es besondere Bedingungen, kann es anders aussehen. Lies nach und frag beim Händler nach. Das hier ist eine allgemeine Info und keine Rechtsberatung im Einzelfall. Eine Garantie gibt es nicht, aber fragen kostet nichts.\n\nDas steht dir zu: Dein Geld nicht still und leise verfallen zu lassen.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.",
+ "hashtags": [
+  "#stehtdirzu",
+  "#verbraucherrechte",
+  "#gutschein",
+  "#verjährung",
+  "#verbrauchertipps",
+  "#geldzurück",
+  "#dassteht​dirzu"
+ ],
+ "check": [
+  "Aussage zu Gutscheinen MIT aufgedrucktem Ablaufdatum (Slide 5, Caption): Faktenbasis nennt nur Gutscheine ohne Ablaufdatum. Rechtlich prüfen, ob die Formulierung 'kann anders aussehen' passt.",
+  "Verjährung ist ein Leistungsverweigerungsrecht des Händlers, kein automatisches Erlöschen. Formulierung 'Meist' bewusst vorsichtig gewählt, bitte prüfen.",
+  "Optional bei Veröffentlichung vor Jahresende 2026: Hinweis, dass Gutscheine aus dem Kaufjahr 2023 Ende 2026 verjähren. Wurde nicht aufgenommen, weil Jahreszahlen nicht in der Faktenbasis stehen.",
+  "Hashtag #dassteh​dirzu enthält evtl. ein unsichtbares Zeichen. Vor dem Posten neu eintippen.",
+  "Faktenbasis Stand 11/2026: vor Nutzung auf Aktualität prüfen."
+ ]
+}

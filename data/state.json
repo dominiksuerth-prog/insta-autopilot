@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 19
+      "topic_index": 20
     },
     "onebetterthought": {
       "topic_index": 20
@@ -2042,10 +2042,37 @@
       ],
       "created": "2026-12-07T02:34:40.480272+01:00",
       "scheduled": "2026-12-14T19:00:00+01:00"
+    },
+    "20261207-0234-805947": {
+      "channel": "stehtdirzu",
+      "topic": "Gutschein abgelaufen? Meist 3 Jahre gültig",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/6.jpg"
+      ],
+      "caption": "Gutschein abgelaufen? Dann wirf ihn noch nicht weg.\n\nViele denken: Datum vorbei, Geld weg. So einfach ist es oft nicht. Steht auf dem Gutschein kein Ablaufdatum, gilt meist die regelmäßige Verjährung. Das sind 3 Jahre ab Ende des Kaufjahres. Du hast also oft mehr Zeit, als du denkst.\n\nSo gehst du vor:\nSuch den Kaufbeleg, die Bestell-Mail oder den Kontoauszug. Finde das Kaufjahr heraus. Rechne: Ende des Kaufjahres plus 3 Jahre. Dann fordere den Händler schriftlich auf, den Gutschein einzulösen. Heb alle Antworten auf.\n\nWichtig: Steht ein Ablaufdatum drauf oder gibt es besondere Bedingungen, kann es anders aussehen. Lies nach und frag beim Händler nach. Das hier ist eine allgemeine Info und keine Rechtsberatung im Einzelfall. Eine Garantie gibt es nicht, aber fragen kostet nichts.\n\nDas steht dir zu: Dein Geld nicht still und leise verfallen zu lassen.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#stehtdirzu #verbraucherrechte #gutschein #verjährung #verbrauchertipps #geldzurück #dassteht​dirzu",
+      "check": [
+        "Aussage zu Gutscheinen MIT aufgedrucktem Ablaufdatum (Slide 5, Caption): Faktenbasis nennt nur Gutscheine ohne Ablaufdatum. Rechtlich prüfen, ob die Formulierung 'kann anders aussehen' passt.",
+        "Verjährung ist ein Leistungsverweigerungsrecht des Händlers, kein automatisches Erlöschen. Formulierung 'Meist' bewusst vorsichtig gewählt, bitte prüfen.",
+        "Optional bei Veröffentlichung vor Jahresende 2026: Hinweis, dass Gutscheine aus dem Kaufjahr 2023 Ende 2026 verjähren. Wurde nicht aufgenommen, weil Jahreszahlen nicht in der Faktenbasis stehen.",
+        "Hashtag #dassteh​dirzu enthält evtl. ein unsichtbares Zeichen. Vor dem Posten neu eintippen.",
+        "Faktenbasis Stand 11/2026: vor Nutzung auf Aktualität prüfen."
+      ],
+      "created": "2026-12-07T02:35:11.677475+01:00",
+      "scheduled": "2026-12-14T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-07T02:35:11+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-07T02:34:40+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -2361,10 +2388,6 @@
     {
       "t": "2026-12-01T19:53:07+01:00",
       "msg": "Bild: Slow progress is still progress. Quit measuring it against s: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:53:07+01:00",
-      "msg": "Reel: Intensity is easy to love.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-07",
