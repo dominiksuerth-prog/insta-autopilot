@@ -2088,10 +2088,46 @@
       ],
       "created": "2026-12-07T02:35:11.677475+01:00",
       "scheduled": "2026-12-25T18:00:00+01:00"
+    },
+    "20261208-0100-de3f60": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-08T01:03:33.573514+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261208-0100-de3f60/cover.jpg"
+      ],
+      "video": "onebetterthought_20261208-0100-de3f60.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261208-0100-de3f60.mp4",
+      "caption": "Trust is rebuilt in the promises nobody else will ever see.\nSend this to someone who needs it tonight.\n#selfdiscipline #keepyourword #quietmindset",
+      "topic": "Reel: You stopped believing yourself.",
+      "script": [
+        "You stopped believing yourself.",
+        "Not from one big lie. From a hundred small ones.",
+        "Keep one promise today, and start believing yourself."
+      ],
+      "idea": {
+        "format": "short",
+        "theme": "keeping promises to yourself",
+        "mood": "alone"
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "alone-2612041406-6.jpg",
+        "alone-2612041406-4.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-15T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-08T01:03:33+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-07T19:00:26+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: The person you promised yourself you'd become is still waiti"
@@ -2407,10 +2443,6 @@
     {
       "t": "2026-12-01T19:54:02+01:00",
       "msg": "Bild: Some roads only fit one person. Stop waiting for company.: freigegeben"
-    },
-    {
-      "t": "2026-12-01T19:54:02+01:00",
-      "msg": "Reel: You don't need a breakthrough.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-08",
