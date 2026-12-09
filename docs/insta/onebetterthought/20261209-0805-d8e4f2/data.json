@@ -1,0 +1,58 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "THE STUDY",
+   "title": "A gratitude list. Then more *exercise*?",
+   "subtitle": "One small writing habit. One surprising side effect."
+  },
+  {
+   "type": "point",
+   "label": "THE STUDY",
+   "title": "Students wrote down *five* things a week",
+   "body": "In Study 1 (Emmons & McCullough, 2003), students listed five things they were grateful for once a week, for about ten weeks. Comparison groups listed hassles or neutral events."
+  },
+  {
+   "type": "point",
+   "label": "WHAT THEY FOUND",
+   "title": "The gratitude group *exercised* more",
+   "body": "On average, they also felt better about their lives, were more optimistic about the coming week, and reported fewer physical symptoms than the comparison groups."
+  },
+  {
+   "type": "point",
+   "label": "WHAT IT MEANS",
+   "contra": "\"Gratitude is just a nice feeling.\"",
+   "title": "It showed up in *behaviour* too",
+   "body": "In a daily version, the gratitude group more often reported helping someone or offering emotional support. This was a study with students. Your results may differ."
+  },
+  {
+   "type": "list",
+   "title": "Try *this*",
+   "items": [
+    "Once a week, write down five things you're grateful for.",
+    "Be specific: one person, one moment, one small thing.",
+    "Pick a fixed time, like Sunday evening.",
+    "Notice how you move afterwards. Don't force it."
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Save this for your *Sunday*",
+   "body": "Small habit, honest limits: one study, students, on average. Source: Emmons & McCullough (2003), Journal of Personality and Social Psychology."
+  }
+ ],
+ "caption": "Writing down what you're grateful for might change more than your mood.\n\nIn one study, students wrote down five things they were grateful for once a week, for about ten weeks. Other groups listed hassles or neutral events. On average, the gratitude group felt better about their lives, was more optimistic about the coming week, reported fewer physical symptoms and exercised more regularly.\n\nThat doesn't make it a cure for anything. It was students, and it was one study. But the habit is small: five lines, once a week, no app needed.\n\nNobody is coming to build the habit for you. Pick a time. Write five lines. See what you do afterwards.\n\nSave this for later – and send it to someone who needs it.",
+ "hashtags": [
+  "#gratitude",
+  "#mindset",
+  "#discipline",
+  "#selfrespect",
+  "#habits"
+ ],
+ "check": [
+  "Original paper prüfen: Wurde 'exercised more regularly' selbst berichtet (self-report)? Falls ja, ggf. 'reported' ergänzen.",
+  "'About ten weeks' und 'five things once a week' gegen Emmons & McCullough (2003) Study 1 abgleichen.",
+  "Cover-Titel suggeriert Zusammenhang; Studie belegt nur, dass die Gratitude-Gruppe mehr Bewegung berichtete – Formulierung ggf. prüfen.",
+  "Caption-Hashtags: 5 Stück, passt zu Kanalregel (max. 5)."
+ ]
+}

@@ -4,7 +4,7 @@
       "topic_index": 20
     },
     "onebetterthought": {
-      "topic_index": 20
+      "topic_index": 21
     },
     "aktien_nachgerechnet": {
       "topic_index": 0
@@ -2122,10 +2122,37 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-15T19:00:00+01:00"
+    },
+    "20261209-0805-d8e4f2": {
+      "channel": "onebetterthought",
+      "topic": "Writing down gratitude, then exercising more? The study.",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/6.jpg"
+      ],
+      "caption": "Writing down what you're grateful for might change more than your mood.\n\nIn one study, students wrote down five things they were grateful for once a week, for about ten weeks. Other groups listed hassles or neutral events. On average, the gratitude group felt better about their lives, was more optimistic about the coming week, reported fewer physical symptoms and exercised more regularly.\n\nThat doesn't make it a cure for anything. It was students, and it was one study. But the habit is small: five lines, once a week, no app needed.\n\nNobody is coming to build the habit for you. Pick a time. Write five lines. See what you do afterwards.\n\nSave this for later – and send it to someone who needs it.\n\n#gratitude #mindset #discipline #selfrespect #habits",
+      "check": [
+        "ℹ️ Geplant war ein KI-Reel: Claude hat kein JSON geliefert",
+        "Original paper prüfen: Wurde 'exercised more regularly' selbst berichtet (self-report)? Falls ja, ggf. 'reported' ergänzen.",
+        "'About ten weeks' und 'five things once a week' gegen Emmons & McCullough (2003) Study 1 abgleichen.",
+        "Cover-Titel suggeriert Zusammenhang; Studie belegt nur, dass die Gratitude-Gruppe mehr Bewegung berichtete – Formulierung ggf. prüfen.",
+        "Caption-Hashtags: 5 Stück, passt zu Kanalregel (max. 5)."
+      ],
+      "created": "2026-12-09T08:06:20.696347+01:00",
+      "scheduled": "2026-12-16T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-09T08:06:20+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-09T08:05:46+01:00",
       "msg": "⚠️ @aktien_nachgerechnet: Vorproduktion fehlgeschlagen – Claude hat keine gültige Reel-Idee geliefert"
@@ -2441,10 +2468,6 @@
     {
       "t": "2026-12-01T20:21:03+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
-    },
-    {
-      "t": "2026-12-01T20:04:07+01:00",
-      "msg": "⚠️ Fehler bei 'competitors': Kein Wettbewerber abrufbar: @finanzfluss: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @professorfinanzen: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @deraktionaer: Instagram-API-Fehler 400: (#10) Application does not have permission for this action; @visualcapitalist: Instagram-API-Fehler 400: (#10) Application does not have permission for this action"
     }
   ],
   "last_autoplan": "2026-12-09",
