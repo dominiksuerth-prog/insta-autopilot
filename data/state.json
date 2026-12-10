@@ -2153,7 +2153,7 @@
     "20261209-0805-d8e4f2": {
       "channel": "onebetterthought",
       "topic": "Writing down gratitude, then exercising more? The study.",
-      "status": "approved",
+      "status": "replaced",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261209-0805-d8e4f2/2.jpg",
@@ -2171,7 +2171,8 @@
         "Caption-Hashtags: 5 Stück, passt zu Kanalregel (max. 5)."
       ],
       "created": "2026-12-09T08:06:20.696347+01:00",
-      "scheduled": "2026-12-16T19:00:00+01:00"
+      "scheduled": "2026-12-16T19:00:00+01:00",
+      "replaced_by": "20261210-2207-1c7df4"
     },
     "20261210-1147-996e5c": {
       "channel": "onebetterthought",
@@ -2495,10 +2496,53 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-14T19:00:00+01:00"
+    },
+    "20261210-2207-1c7df4": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T22:09:19.942690+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2207-1c7df4/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2207-1c7df4.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2207-1c7df4.mp4",
+      "caption": "Small and daily weighs more than large and rare.\nWhat could you repeat tomorrow without waiting to feel ready?\nSend this to someone who needs it tonight.\n#consistency #discipline #onebetterthought",
+      "topic": "Reel: Intensity is not discipline.",
+      "script": [
+        "Intensity is not discipline.",
+        "It is a mood with good timing.",
+        "Moods leave. Usually by Thursday.",
+        "One brutal night feels like proof.",
+        "It is only a spark.",
+        "Twenty quiet minutes, repeated, build what one night cannot.",
+        "Intensity impresses you. Consistency changes you."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "consistency over intensity",
+        "mood": "struggle",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "struggle-2611301943-0.jpg",
+        "struggle-2611301943-2.jpg",
+        "struggle-2611301943-1.jpg",
+        "struggle-2611301943-7.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-16T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T22:09:19+01:00",
+      "msg": "Neu geschrieben: Reel: Intensity is not discipline."
+    },
     {
       "t": "2026-12-10T22:07:36+01:00",
       "msg": "Neu geschrieben: Reel: Spectators don't know your route."
@@ -2814,10 +2858,6 @@
     {
       "t": "2026-12-04T19:01:08+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Intensity impresses people for a week. Consistency changes y"
-    },
-    {
-      "t": "2026-12-04T19:00:24+01:00",
-      "msg": "⚠️ @onebetterthought – Bild: Intensity impresses people for a week. Consistency changes y: Instagram-API-Fehler 403: (#4) Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-10",
