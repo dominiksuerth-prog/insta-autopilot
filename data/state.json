@@ -1976,7 +1976,7 @@
     "20261205-0435-d99d5b": {
       "channel": "onebetterthought",
       "topic": "Nervous before a test? Tell yourself it helps",
-      "status": "approved",
+      "status": "replaced",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261205-0435-d99d5b/2.jpg",
@@ -1994,7 +1994,8 @@
         "The caption is 5 hashtags, which fits both the channel rule (max. 5) and the carousel rule (5 to 8). The caption ends with the line required for carousels, not the standard channel line."
       ],
       "created": "2026-12-05T04:35:57.028614+01:00",
-      "scheduled": "2026-12-12T19:00:00+01:00"
+      "scheduled": "2026-12-12T19:00:00+01:00",
+      "replaced_by": "20261210-2009-9fa807"
     },
     "20261206-0317-716cf9": {
       "channel": "onebetterthought",
@@ -2200,10 +2201,46 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-17T19:00:00+01:00"
+    },
+    "20261210-2009-9fa807": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T20:13:25.807109+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2009-9fa807/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2009-9fa807.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2009-9fa807.mp4",
+      "caption": "The reply you never send can't be used against you.\nSend this to someone who needs it tonight.\n#restraint #selfcontrol #quietstrength",
+      "topic": "Reel: Anger always wants an audience.",
+      "script": [
+        "Anger always wants an audience.",
+        "Restraint is leaving before the show begins.",
+        "Give the anger no audience. It leaves."
+      ],
+      "idea": {
+        "format": "short",
+        "theme": "restraint and staying quiet",
+        "mood": "calm"
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "calm-2612030414-4.jpg",
+        "calm-2611301921-3.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-12T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T20:13:25+01:00",
+      "msg": "Neu geschrieben: Reel: Anger always wants an audience."
+    },
     {
       "t": "2026-12-10T20:09:53+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Their pace is not yours.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
@@ -2519,10 +2556,6 @@
     {
       "t": "2026-12-01T21:31:13+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
-    },
-    {
-      "t": "2026-12-01T21:20:39+01:00",
-      "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChbdGvC7VrSeqkbBN4pVR'}"
     }
   ],
   "last_autoplan": "2026-12-10",
