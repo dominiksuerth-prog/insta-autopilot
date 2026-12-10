@@ -50,6 +50,25 @@ def main(job):
     (OUT / "chosen.json").write_text(json.dumps({"image": img_model, "video": vid_model}, indent=1))
     if job == "models":
         return
+    if job == "voices_test":
+        import wave
+        d = OUT / "voices"
+        d.mkdir(parents=True, exist_ok=True)
+        line = "Their pace is not yours."
+        sysi = ("You are a voice actor. Read ONLY the user's text aloud, nothing else. Delivery: epic movie trailer "
+                "narrator, very deep, slow and resonant, with quiet intensity.")
+        variants = {"plain": dict(style=""), "system": dict(style="", system=sysi),
+                    "say": dict(style="", system=""), }
+        for k, kw in variants.items():
+            txt = line if k != "say" else f"Say slowly and deeply: {line}"
+            try:
+                pcm, sr = genai.speech(txt, "Charon", what=f"Stimmtest {k}", **kw)
+                with wave.open(str(d / f"test_{k}.wav"), "wb") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
+                print("Stimmtest", k, round(len(pcm) / 2 / sr, 1), "s")
+            except Exception as e:
+                print("Stimmtest fehlgeschlagen", k, e)
+        return
     if job == "voices_epic":
         import wave
         d = OUT / "voices"

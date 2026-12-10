@@ -252,7 +252,7 @@ def batch_poll(name):
 TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
 
 
-def speech(text, voice="Charon", style="", model=None, what="Stimme"):
+def speech(text, voice="Charon", style="", model=None, what="Stimme", system=""):
     """Gemini-Sprachausgabe -> (pcm16-Bytes, Samplerate). Sehr günstig (Bruchteil eines Cents pro Satz)."""
     import base64, re
     charge(0.003, what)
@@ -260,6 +260,7 @@ def speech(text, voice="Charon", style="", model=None, what="Stimme"):
     last = None
     for m in ([model] if model else TTS_MODELS):
         body = {"contents": [{"parts": [{"text": prompt}]}],
+                **({"systemInstruction": {"parts": [{"text": system}]}} if system else {}),
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
         r = requests.post(f"{BASE}/models/{m}:generateContent", headers=_hdr(), json=body, timeout=180)
