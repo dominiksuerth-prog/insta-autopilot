@@ -1864,7 +1864,9 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-10T19:00:00+01:00"
+      "scheduled": "2026-12-10T19:00:00+01:00",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
     "20261203-0525-82c1f2": {
       "channel": "stehtdirzu",
@@ -2203,6 +2205,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-10T20:09:53+01:00",
+      "msg": "⚠️ @onebetterthought – Reel: Their pace is not yours.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
+    },
+    {
       "t": "2026-12-10T20:09:04+01:00",
       "msg": "⚠️ Fehler bei 'suggest_topics': Claude hat kein JSON geliefert"
     },
@@ -2517,10 +2523,6 @@
     {
       "t": "2026-12-01T21:20:39+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChbdGvC7VrSeqkbBN4pVR'}"
-    },
-    {
-      "t": "2026-12-01T21:19:58+01:00",
-      "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'This model does not support assistant message prefill. The conversation must end with a user message.'}, 'request_id': 'req_011ChbdFn8eQSqvQ5YtE9uJ7'}"
     }
   ],
   "last_autoplan": "2026-12-10",
