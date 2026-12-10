@@ -2274,7 +2274,7 @@
     },
     "20261210-2017-c6d59e": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "replaced",
       "created": "2026-12-10T20:20:29.907147+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2017-c6d59e/cover.jpg"
@@ -2302,7 +2302,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-14T19:00:00+01:00"
+      "scheduled": "2026-12-14T19:00:00+01:00",
+      "replaced_by": "20261210-2206-afbc2f"
     },
     "20261210-2139-c72636": {
       "channel": "onebetterthought",
@@ -2455,10 +2456,53 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-17T19:00:00+01:00"
+    },
+    "20261210-2206-afbc2f": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T22:07:36.553472+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2206-afbc2f/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2206-afbc2f.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2206-afbc2f.mp4",
+      "caption": "Ask the ones who have actually run where you are going.\nSend this to someone who needs it tonight.\n#ownrace #discipline #quietmentor",
+      "topic": "Reel: Spectators don't know your route.",
+      "script": [
+        "Spectators don't know your route.",
+        "They see you slow down and call it wrong.",
+        "They see you turn and call it failure.",
+        "But they have never run this road.",
+        "They only know the view from the stands.",
+        "Hear them out. Then check your own legs.",
+        "Spectators get opinions. Only the runner gets the route."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "running your own race",
+        "mood": "struggle",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "struggle-2611301126-5.jpg",
+        "struggle-2611301943-6.jpg",
+        "struggle-2611301943-3.jpg",
+        "struggle-2611301943-4.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-14T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T22:07:36+01:00",
+      "msg": "Neu geschrieben: Reel: Spectators don't know your route."
+    },
     {
       "t": "2026-12-10T22:06:05+01:00",
       "msg": "Neu gerendert: Reel: A boundary is not cruelty."
@@ -2774,10 +2818,6 @@
     {
       "t": "2026-12-04T19:00:24+01:00",
       "msg": "⚠️ @onebetterthought – Bild: Intensity impresses people for a week. Consistency changes y: Instagram-API-Fehler 403: (#4) Application request limit reached"
-    },
-    {
-      "t": "2026-12-04T19:00:24+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
     }
   ],
   "last_autoplan": "2026-12-10",
