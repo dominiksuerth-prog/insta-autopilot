@@ -47,8 +47,9 @@ _k = None
 
 
 VOICE_GEMINI = "Charon"
-# Kurze Regieanweisung im von Google empfohlenen Muster "Say …: <Text>" (lange Absätze liest das Modell sonst mit vor)
-VOICE_STYLE = "Say this like an epic movie trailer narrator, very deep, slow and resonant, with quiet intensity"
+# Das Sprachmodell liest jede Regieanweisung mit vor -> nur der reine Text; Tiefe und Tempo machen wir per Klangbearbeitung
+VOICE_STYLE = ""
+VOICE_TEMPO = 0.9          # 10 % langsamer
 EPIC_FX = ("highpass=f=55,equalizer=f=110:t=q:w=1.2:g=5,equalizer=f=3200:t=q:w=1:g=2,lowpass=f=9000,"
            "acompressor=threshold=-20dB:ratio=3:attack=8:release=200:makeup=3,aecho=0.85:0.45:60|130:0.10|0.05")
 
@@ -64,36 +65,38 @@ def tts(text, speed=0.86):
 
 
 def tts_gemini(text):
+    """Gemini „Charon“: holen, tiefer legen, Pausen kürzen, dann Länge prüfen (bis zu 3 Versuche)."""
     import hashlib, wave
     import soundfile as sf
     h = hashlib.sha1(f"{VOICE_GEMINI}|{VOICE_STYLE}|{text}".encode()).hexdigest()[:16]
     raw = CACHE / "tts" / f"{h}.wav"
     words = max(1, len(text.split()))
-    max_s = 2.5 + words * 0.75          # langsam gesprochen ca. 0,5 s pro Wort – deutlich mehr heißt: falsch
-    if not raw.exists():   # gleiche Zeile nicht doppelt bezahlen (z. B. beim Neu-Rendern)
-        from .. import genai
-        for attempt in range(2):
-            pcm, sr = genai.speech(f"{VOICE_STYLE}: {text}", VOICE_GEMINI, "", what="Stimme")
-            if len(pcm) / 2 / sr <= max_s * 1.8:
-                break
-            print(f"Gemini-Stimme zu lang ({len(pcm) / 2 / sr:.1f} s für {words} Wörter), neuer Versuch")
-        else:
-            raise RuntimeError("Gemini-Stimme liefert zu lange Aufnahme")
-        raw.parent.mkdir(parents=True, exist_ok=True)
-        with wave.open(str(raw), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
-    sr_in = sf.info(raw).samplerate
-    tout = CACHE / "_v_out.wav"
-    subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(raw), "-af",
-                    f"asetrate={int(sr_in * 0.94)},aresample={SR}," + EPIC_FX, "-ac", "1", str(tout)], check=True)
-    v, _ = sf.read(tout, dtype="float32")
-    v = _squeeze_silence(v, SR, keep=0.45)
-    nz = np.where(np.abs(v) > 0.01 * np.abs(v).max())[0]
-    if len(nz):
-        v = v[max(0, nz[0] - 600): nz[-1] + int(0.35 * SR)]
-    if len(v) / SR > max_s:
-        raise RuntimeError(f"Gemini-Zeile zu lang ({len(v) / SR:.1f} s)")
-    return v / (np.abs(v).max() + 1e-6) * 0.9
+    max_s = 1.5 + words * 0.75           # ca. 0,5 s pro Wort – deutlich mehr heißt: Modell hat zusätzlich etwas gesprochen
+    last = None
+    for attempt in range(3):
+        if not raw.exists():   # gleiche Zeile nicht doppelt bezahlen (z. B. beim Neu-Rendern)
+            from .. import genai
+            pcm, sr = genai.speech(text, VOICE_GEMINI, "", what="Stimme")
+            raw.parent.mkdir(parents=True, exist_ok=True)
+            with wave.open(str(raw), "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
+        sr_in = sf.info(raw).samplerate
+        tout = CACHE / "_v_out.wav"
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(raw), "-af",
+                        f"asetrate={int(sr_in * 0.94)},aresample={SR},atempo={VOICE_TEMPO / 0.94 * 0.94:.3f}," + EPIC_FX,
+                        "-ac", "1", str(tout)], check=True)
+        v, _ = sf.read(tout, dtype="float32")
+        v = _squeeze_silence(v, SR, keep=0.45)
+        nz = np.where(np.abs(v) > 0.02 * np.abs(v).max())[0]
+        if len(nz):
+            v = v[max(0, nz[0] - 600): nz[-1] + int(0.35 * SR)]
+        dur = len(v) / SR
+        if dur <= max_s:
+            return v / (np.abs(v).max() + 1e-6) * 0.9
+        last = f"{dur:.1f} s für {words} Wörter (roh {sf.info(raw).duration:.1f} s)"
+        print("Gemini-Zeile zu lang:", last, "– neuer Versuch")
+        raw.unlink(missing_ok=True)
+    raise RuntimeError(f"Gemini-Stimme zu lang ({last})")
 
 
 def _squeeze_silence(v, sr, keep=0.45, thr=0.02):
