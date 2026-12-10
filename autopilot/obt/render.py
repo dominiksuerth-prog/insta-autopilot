@@ -47,9 +47,8 @@ _k = None
 
 
 VOICE_GEMINI = "Charon"
-VOICE_STYLE = ("You are the narrator of an epic movie trailer. Speak in a very deep, slow, resonant voice with "
-               "gravitas and quiet intensity. Long, dramatic pauses between sentences. Lower your pitch at the "
-               "end of each sentence. Weighty, cinematic, almost whispered power – never cheerful, never fast.")
+# Kurze Regieanweisung im von Google empfohlenen Muster "Say …: <Text>" (lange Absätze liest das Modell sonst mit vor)
+VOICE_STYLE = "Say this like an epic movie trailer narrator, very deep, slow and resonant, with quiet intensity"
 EPIC_FX = ("highpass=f=55,equalizer=f=110:t=q:w=1.2:g=5,equalizer=f=3200:t=q:w=1:g=2,lowpass=f=9000,"
            "acompressor=threshold=-20dB:ratio=3:attack=8:release=200:makeup=3,aecho=0.85:0.45:60|130:0.10|0.05")
 
@@ -69,9 +68,17 @@ def tts_gemini(text):
     import soundfile as sf
     h = hashlib.sha1(f"{VOICE_GEMINI}|{VOICE_STYLE}|{text}".encode()).hexdigest()[:16]
     raw = CACHE / "tts" / f"{h}.wav"
+    words = max(1, len(text.split()))
+    max_s = 2.5 + words * 0.75          # langsam gesprochen ca. 0,5 s pro Wort – deutlich mehr heißt: falsch
     if not raw.exists():   # gleiche Zeile nicht doppelt bezahlen (z. B. beim Neu-Rendern)
         from .. import genai
-        pcm, sr = genai.speech(text, VOICE_GEMINI, VOICE_STYLE, what="Stimme")
+        for attempt in range(2):
+            pcm, sr = genai.speech(f"{VOICE_STYLE}: {text}", VOICE_GEMINI, "", what="Stimme")
+            if len(pcm) / 2 / sr <= max_s * 1.8:
+                break
+            print(f"Gemini-Stimme zu lang ({len(pcm) / 2 / sr:.1f} s für {words} Wörter), neuer Versuch")
+        else:
+            raise RuntimeError("Gemini-Stimme liefert zu lange Aufnahme")
         raw.parent.mkdir(parents=True, exist_ok=True)
         with wave.open(str(raw), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
@@ -80,10 +87,35 @@ def tts_gemini(text):
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(raw), "-af",
                     f"asetrate={int(sr_in * 0.94)},aresample={SR}," + EPIC_FX, "-ac", "1", str(tout)], check=True)
     v, _ = sf.read(tout, dtype="float32")
+    v = _squeeze_silence(v, SR, keep=0.45)
     nz = np.where(np.abs(v) > 0.01 * np.abs(v).max())[0]
     if len(nz):
         v = v[max(0, nz[0] - 600): nz[-1] + int(0.35 * SR)]
+    if len(v) / SR > max_s:
+        raise RuntimeError(f"Gemini-Zeile zu lang ({len(v) / SR:.1f} s)")
     return v / (np.abs(v).max() + 1e-6) * 0.9
+
+
+def _squeeze_silence(v, sr, keep=0.45, thr=0.02):
+    """Kürzt Pausen innerhalb einer Zeile auf höchstens `keep` Sekunden."""
+    fr = int(0.02 * sr)
+    if len(v) < fr * 3:
+        return v
+    n = len(v) // fr
+    e = np.sqrt((v[: n * fr].reshape(n, fr) ** 2).mean(axis=1))
+    loud = e > thr * (e.max() + 1e-9)
+    out, i, kf = [], 0, int(keep / 0.02)
+    while i < n:
+        j = i
+        while j < n and loud[j] == loud[i]:
+            j += 1
+        seg = v[i * fr: j * fr]
+        if not loud[i] and (j - i) > kf:
+            seg = np.concatenate([seg[: kf // 2 * fr], seg[-(kf - kf // 2) * fr:]])
+        out.append(seg)
+        i = j
+    out.append(v[n * fr:])
+    return np.concatenate(out)
 
 
 def tts_kokoro(text, speed=0.86):
@@ -201,12 +233,21 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
     import soundfile as sf
     from scipy.signal import lfilter
     voice_parts, tl, t = [], [], 0.35
-    for it in lines:
-        v = tts(it["text"])
+    voices = None
+    if os.getenv("GEMINI_API_KEY"):
+        try:   # alle Zeilen mit derselben Stimme – sonst komplett Kokoro
+            voices = [tts_gemini(it["text"]) for it in lines]
+        except Exception as e:
+            print("Gemini-Stimme nicht verfügbar, ganzer Reel mit Kokoro:", str(e)[:160])
+    if voices is None:
+        voices = [tts_kokoro(it["text"]) for it in lines]
+    for it, v in zip(lines, voices):
         d = len(v) / SR
         voice_parts.append((t, v)); tl.append(dict(it, t0=t, dur=d))
         t += d + it.get("gap", 0.7)
     total = t + 2.6
+    if total > 75:
+        raise RuntimeError(f"Reel wäre {total:.0f} s lang – abgebrochen")
     hit = tl[-1]["t0"] - 0.05
     # Ton
     mus = music(total, hit, seed=seed, key=int(seed) % 5 - 2)

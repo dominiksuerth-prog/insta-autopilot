@@ -100,6 +100,27 @@ def handle_job(cfg, state, job):
         n = core.suggest_topics(cfg, ch, int(job.get("n", 20)))
         log(state, f"{ch['handle']}: {n} neue Themen vorgeschlagen (Cockpit → Kanäle → Themen)")
         return
+    if a == "rerender":   # OBT-Reel mit gleichem Text/Caption neu rendern (z. B. nach Stimmen-Fehler)
+        from autopilot.obt import pipeline as obt_pipeline
+        pid = job["post_id"]
+        p = state["posts"][pid]
+        ch = cfg["channels_by_id"][p["channel"]]
+        idea = p.get("idea") or {}
+        script = {"format": idea.get("format", "short"), "theme": idea.get("theme", ""), "lines": list(p["script"]),
+                  "mood": idea.get("mood", "struggle"), "clip_mood": idea.get("mood", "struggle"), "clip_motion": "",
+                  "clip": p.get("clip"), "caption": p.get("caption", "")}
+        f = obt_pipeline.build(cfg, ch, pid, script)
+        state = load_state()
+        p = state["posts"][pid]
+        for k in ("video", "video_url", "cover", "urls", "stills"):
+            if k in f:
+                p[k] = f[k]
+        p.pop("error", None); p.pop("attempts", None)
+        if p["status"] == "failed":
+            p["status"] = "approved"
+        save_state(state)
+        log(state, f"Neu gerendert: {p['topic']}")
+        return
     if a == "ig_count":   # zählt Beiträge mit gleicher Caption (Doppel-Posts) – nur lesen
         ch = cfg["channels_by_id"][job["channel"]]
         tok = core.get_token(ch)
