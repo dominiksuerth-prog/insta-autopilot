@@ -2206,7 +2206,7 @@
     },
     "20261210-2009-9fa807": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "replaced",
       "created": "2026-12-10T20:13:25.807109+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2009-9fa807/cover.jpg"
@@ -2234,7 +2234,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-12T19:00:00+01:00"
+      "scheduled": "2026-12-12T19:00:00+01:00",
+      "replaced_by": "20261210-2139-c72636"
     },
     "20261210-2013-ccfbc3": {
       "channel": "onebetterthought",
@@ -2299,10 +2300,52 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-14T19:00:00+01:00"
+    },
+    "20261210-2139-c72636": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T21:41:03.968563+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2139-c72636/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2139-c72636.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2139-c72636.mp4",
+      "caption": "Ask who chose the finish line before you ask how fast.\nSend this to someone who needs it tonight.\n#ownpath #quietmentor #focus",
+      "topic": "Reel: Won the wrong race.",
+      "script": [
+        "Won the wrong race.",
+        "Everyone clapped. Nobody asked if you chose it.",
+        "You followed the crowd to the starting line.",
+        "You never checked where the road was going.",
+        "A medal looks the same on any road.",
+        "Better to lose your own race than win theirs."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "running your own race",
+        "mood": "alone",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "alone-2611301126-0.jpg",
+        "alone-2612081050-0.jpg",
+        "alone-2612081050-7.jpg",
+        "alone-2612081050-3.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-12T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T21:41:03+01:00",
+      "msg": "Neu geschrieben: Reel: Won the wrong race."
+    },
     {
       "t": "2026-12-10T20:22:17+01:00",
       "msg": "Unbekannter Auftrag: rerender"
@@ -2618,10 +2661,6 @@
     {
       "t": "2026-12-04T06:35:29+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-04T06:33:37+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Slow progress is still progress. Quit measuring it against s"
     }
   ],
   "last_autoplan": "2026-12-10",
