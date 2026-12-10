@@ -67,13 +67,14 @@ def plan(cfg, ch, state, wish="", fmt=None):
     import anthropic
     from ..core import _extract_json
     n = sum(1 for p in state["posts"].values() if p["channel"] == ch["id"] and p.get("format") == "reel_obt")
-    fmt = fmt or "sermon"   # Reel-Tag: Sermon mit KI-Clip; sonst "short" (ohne Clip, fast kostenlos)
+    no_clip = fmt == "sermon_noclip"
+    fmt = "sermon" if fmt in (None, "sermon", "sermon_noclip") else fmt
     month = time.strftime("%Y-%m")
     sermons = sum(1 for p in state["posts"].values() if p["channel"] == ch["id"] and p.get("format") == "reel_obt"
                   and (p.get("idea") or {}).get("format") == "sermon" and (p.get("created") or "").startswith(month)
                   and p.get("status") != "replaced")
     if fmt == "sermon" and sermons >= MAX_CLIPS_PER_MONTH:
-        fmt = "short"   # Budget: max. ~9 KI-Clips im Monat (≈ 3,50 €), Rest als Kurz-Reel
+        no_clip = True   # Budget: max. ~9 KI-Clips im Monat (≈ 3,50 €), Rest als langer Reel ohne Clip
     question = ("\n  Line 2 of the caption: one calm, short question to the reader (no yes/no question)."
                 if n % 3 == 2 else "")
     theme = wish or random.choice(THEMES)
@@ -100,7 +101,7 @@ def plan(cfg, ch, state, wish="", fmt=None):
     cm = data.get("clip_mood") if data.get("clip_mood") in library.MOODS else mood
     return {"format": fmt, "theme": theme, "lines": lines, "mood": mood, "clip_mood": cm,
             "clip_motion": data.get("clip_motion", "slow push-in, subtle natural motion"),
-            "caption": data.get("caption", "").strip()}
+            "caption": data.get("caption", "").strip(), "no_clip": no_clip}
 
 
 def build(cfg, ch, post_id, script):
@@ -125,6 +126,8 @@ def build(cfg, ch, post_id, script):
         stills = library.pick(script["mood"], 3, rng, avoid=script.get("avoid_stills"))
         if clip_path is None:
             stills += library.pick(script["clip_mood"], 1, rng)
+    elif script["format"] == "sermon" and script.get("no_clip"):   # langer Reel ohne KI-Clip: 4 Bilder, kostenlos
+        stills = library.pick(script["mood"], 4, rng, avoid=script.get("avoid_stills"))
     elif script["format"] == "sermon":
         stills = library.pick(script["mood"], 3, rng)
         hero = library.pick(script["clip_mood"], 1, rng)
@@ -169,7 +172,8 @@ def build(cfg, ch, post_id, script):
     caption = script["caption"] or "Send this to someone who needs it tonight."
     return {"urls": [f"{base}/{ch['id']}/{post_id}/cover.jpg"], "video": name, "video_url": video_url(name),
             "caption": caption, "topic": "Reel: " + script["lines"][0][:60], "script": script["lines"],
-            "idea": {k: script[k] for k in ("format", "theme", "mood")}, "format": "reel_obt",
+            "idea": dict({k: script[k] for k in ("format", "theme", "mood")}, no_clip=bool(script.get("no_clip"))),
+            "format": "reel_obt",
             "clip": clip_name, "stills": [s.name for s in stills], "recycled_from": script.get("recycled_from"),
             "ai_generated": True, "check": notes}
 

@@ -419,7 +419,8 @@ def build_post(cfg, ch, topic, hint="", state=None, kind=None):
     if kind in ("reel", "short") and is_obt(ch):
         from .obt import pipeline as obt_pipeline
         wish = " – ".join(x for x in (topic, hint) if x)
-        fmt = "sermon" if kind == "reel" and os.getenv("GEMINI_API_KEY") else "short"
+        # Reel-Tag: langer Reel mit KI-Clip; sonst langer Reel ohne Clip (Kurz-Reels liefen deutlich schlechter)
+        fmt = "sermon" if kind == "reel" and os.getenv("GEMINI_API_KEY") else "sermon_noclip"
         st = state or load_state()
         rc = None if wish else obt_pipeline.recycle_candidate(st, ch, now().date())
         if rc:   # ab Mitte Januar: starke alte Reels neu geschnitten wiederverwenden
