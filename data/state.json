@@ -2175,7 +2175,7 @@
     },
     "20261210-1147-996e5c": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "replaced",
       "created": "2026-12-10T11:50:44.223678+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-1147-996e5c/cover.jpg"
@@ -2203,7 +2203,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-17T19:00:00+01:00"
+      "scheduled": "2026-12-17T19:00:00+01:00",
+      "replaced_by": "20261210-2200-c4f8b5"
     },
     "20261210-2009-9fa807": {
       "channel": "onebetterthought",
@@ -2417,10 +2418,53 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-15T19:00:00+01:00"
+    },
+    "20261210-2200-c4f8b5": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T22:02:14.261539+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2200-c4f8b5/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2200-c4f8b5.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2200-c4f8b5.mp4",
+      "caption": "The people who clap loudest rarely know where you're headed.\nSend this to someone who needs it tonight.\n#onebetterthought #ownpath #quietstrength",
+      "topic": "Reel: Your race will be quiet.",
+      "script": [
+        "Your race will be quiet.",
+        "No crowd. No finish banner. No applause.",
+        "Loud races belong to other people.",
+        "They come with cheering and a clear map.",
+        "Yours comes with doubt and an empty road.",
+        "Run it anyway. Nobody has to watch.",
+        "The crowd goes home. The quiet race stays yours."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "running your own race",
+        "mood": "alone",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "alone-2612041406-0.jpg",
+        "alone-2612081050-1.jpg",
+        "alone-2612081050-4.jpg",
+        "alone-2612041406-2.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-17T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T22:02:14+01:00",
+      "msg": "Neu geschrieben: Reel: Your race will be quiet."
+    },
     {
       "t": "2026-12-10T22:00:43+01:00",
       "msg": "Neu geschrieben: Reel: Waking up is not rising."
@@ -2736,10 +2780,6 @@
     {
       "t": "2026-12-04T18:00:50+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
-    },
-    {
-      "t": "2026-12-04T06:40:19+01:00",
-      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-10",
