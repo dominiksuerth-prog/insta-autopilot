@@ -2304,6 +2304,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-10T20:22:17+01:00",
+      "msg": "Unbekannter Auftrag: rerender"
+    },
+    {
       "t": "2026-12-10T20:22:15+01:00",
       "msg": "Unbekannter Auftrag: rerender"
     },
@@ -2618,10 +2622,6 @@
     {
       "t": "2026-12-04T06:33:37+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Slow progress is still progress. Quit measuring it against s"
-    },
-    {
-      "t": "2026-12-04T06:33:36+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Fitnessstudio kündigen: Diese Regeln kennt kaum jemand"
     }
   ],
   "last_autoplan": "2026-12-10",
