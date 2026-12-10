@@ -2332,10 +2332,9 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "alone-2611301126-0.jpg",
-        "alone-2612081050-0.jpg",
-        "alone-2612081050-7.jpg",
-        "alone-2612081050-3.jpg"
+        "alone-2612081050-5.jpg",
+        "alone-2611301126-4.jpg",
+        "anchor-regenfenster.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2461,6 +2460,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T22:04:29+01:00",
+      "msg": "Neu gerendert: Reel: Won the wrong race."
+    },
     {
       "t": "2026-12-10T22:02:57+01:00",
       "msg": "Neu gerendert: Reel: Silence is not weakness."
@@ -2776,10 +2779,6 @@
     {
       "t": "2026-12-04T18:33:13+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
-    },
-    {
-      "t": "2026-12-04T18:30:55+01:00",
-      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Nie am Rekordhoch kaufen – S&P 500"
     }
   ],
   "last_autoplan": "2026-12-10",
