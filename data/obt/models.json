@@ -215,6 +215,15 @@
   "display": "Nano Banana 2.1"
  },
  {
+  "name": "gemini-nano-banana-3",
+  "methods": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "display": "Nano Banana 3"
+ },
+ {
   "name": "gemini-3.5-flash",
   "methods": [
    "generateContent",
@@ -402,6 +411,14 @@
   "display": "Gemini 2.5 Computer Use Preview 10-2025"
  },
  {
+  "name": "gemini-transcribe-1",
+  "methods": [
+   "generateContent",
+   "countTokens"
+  ],
+  "display": "Gemini Transcribe 1"
+ },
+ {
   "name": "antigravity-preview-05-2026",
   "methods": [
    "generateContent",
@@ -531,6 +548,13 @@
   "display": "Gemini 3.8 Live Extended Thinking"
  },
  {
+  "name": "gemini-4-live",
+  "methods": [
+   "bidiGenerateContent"
+  ],
+  "display": "Gemini 4 Live"
+ },
+ {
   "name": "genie-4",
   "methods": [],
   "display": "Genie 4"
@@ -548,6 +572,20 @@
    "bidiGenerateContent"
   ],
   "display": "Gemini 3.5 Live Translate Preview"
+ },
+ {
+  "name": "gemini-4-live-translate",
+  "methods": [
+   "bidiGenerateContent"
+  ],
+  "display": "Gemini 4 Live Translate"
+ },
+ {
+  "name": "gemini-transcribe-live-1",
+  "methods": [
+   "bidiGenerateContent"
+  ],
+  "display": "Gemini Transcribe Live 1"
  },
  {
   "name": "lyria-realtime-exp",
