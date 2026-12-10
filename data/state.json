@@ -1940,8 +1940,8 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "calm-2611301921-7.jpg",
-        "calm-2612030414-5.jpg"
+        "calm-2612030414-2.jpg",
+        "anchor-statue.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2462,6 +2462,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-10T22:02:57+01:00",
+      "msg": "Neu gerendert: Reel: Silence is not weakness."
+    },
+    {
       "t": "2026-12-10T22:02:14+01:00",
       "msg": "Neu geschrieben: Reel: Your race will be quiet."
     },
@@ -2776,10 +2780,6 @@
     {
       "t": "2026-12-04T18:30:55+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Nie am Rekordhoch kaufen – S&P 500"
-    },
-    {
-      "t": "2026-12-04T18:00:50+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-10",
