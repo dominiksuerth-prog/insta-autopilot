@@ -2072,7 +2072,7 @@
     "20261207-0234-a3ee79": {
       "channel": "onebetterthought",
       "topic": "5 things you're grateful for, once a week: what changed",
-      "status": "approved",
+      "status": "replaced",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261207-0234-a3ee79/2.jpg",
@@ -2091,7 +2091,8 @@
         "Conflict in the brief: the channel caption format ends with 'Send this to someone who needs it tonight.' The carousel rules require a different last line. I used the carousel rule: 'Save this for later – and send it to someone who needs it.'"
       ],
       "created": "2026-12-07T02:34:40.480272+01:00",
-      "scheduled": "2026-12-14T19:00:00+01:00"
+      "scheduled": "2026-12-14T19:00:00+01:00",
+      "replaced_by": "20261210-2017-c6d59e"
     },
     "20261207-0234-805947": {
       "channel": "stehtdirzu",
@@ -2266,10 +2267,46 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-13T19:00:00+01:00"
+    },
+    "20261210-2017-c6d59e": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T20:20:29.907147+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2017-c6d59e/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2017-c6d59e.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2017-c6d59e.mp4",
+      "caption": "A boundary is just honesty that finally stays in the room.\nWhat are you still tolerating that you would never ask of a friend?\nSend this to someone who needs it tonight.\n#selfrespect #quietstrength #onebetterthought",
+      "topic": "Reel: Self-respect will cost you.",
+      "script": [
+        "Self-respect will cost you.",
+        "Some people only liked how easily you agreed.",
+        "Let them go. Keep your self-respect."
+      ],
+      "idea": {
+        "format": "short",
+        "theme": "self-respect",
+        "mood": "alone"
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "alone-2612081050-6.jpg",
+        "alone-2612081050-2.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-14T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T20:20:29+01:00",
+      "msg": "Neu geschrieben: Reel: Self-respect will cost you."
+    },
     {
       "t": "2026-12-10T20:17:00+01:00",
       "msg": "Neu geschrieben: Reel: Mornings show who leads you."
@@ -2585,10 +2622,6 @@
     {
       "t": "2026-12-01T21:43:45+01:00",
       "msg": "Bild: Nothing built to last ever felt fast while you were building: freigegeben"
-    },
-    {
-      "t": "2026-12-01T21:33:51+01:00",
-      "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-01.md)"
     }
   ],
   "last_autoplan": "2026-12-10",
