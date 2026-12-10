@@ -2304,6 +2304,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-10T20:22:09+01:00",
+      "msg": "Unbekannter Auftrag: rerender"
+    },
+    {
       "t": "2026-12-10T20:22:06+01:00",
       "msg": "⛔ @onebetterthought – Reel: Their pace is not yours.: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
@@ -2618,10 +2622,6 @@
     {
       "t": "2026-12-03T05:16:15+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: Allianz vs. Münchener Rück – 5 Jahre"
-    },
-    {
-      "t": "2026-12-02T05:21:42+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-10",
