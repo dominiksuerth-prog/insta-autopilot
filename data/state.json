@@ -2304,6 +2304,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-10T20:20:40+01:00",
+      "msg": "⚠️ Fehler bei 'regenerate': Claude hat kein JSON geliefert"
+    },
+    {
       "t": "2026-12-10T20:20:29+01:00",
       "msg": "Neu geschrieben: Reel: Self-respect will cost you."
     },
@@ -2618,10 +2622,6 @@
     {
       "t": "2026-12-02T05:21:06+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-01T21:43:45+01:00",
-      "msg": "Bild: Nothing built to last ever felt fast while you were building: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-10",
