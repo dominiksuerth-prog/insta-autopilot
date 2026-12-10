@@ -2203,6 +2203,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-10T20:09:04+01:00",
+      "msg": "⚠️ Fehler bei 'suggest_topics': Claude hat kein JSON geliefert"
+    },
+    {
       "t": "2026-12-10T20:08:35+01:00",
       "msg": "⚠️ Fehler bei 'suggest_topics': Claude hat kein JSON geliefert"
     },
@@ -2517,10 +2521,6 @@
     {
       "t": "2026-12-01T21:19:58+01:00",
       "msg": "⚠️ Fehler bei 'competitors': Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'This model does not support assistant message prefill. The conversation must end with a user message.'}, 'request_id': 'req_011ChbdFn8eQSqvQ5YtE9uJ7'}"
-    },
-    {
-      "t": "2026-12-01T21:16:54+01:00",
-      "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-01.md)"
     }
   ],
   "last_autoplan": "2026-12-10",
