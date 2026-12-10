@@ -2239,7 +2239,7 @@
     },
     "20261210-2013-ccfbc3": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "replaced",
       "created": "2026-12-10T20:17:00.331448+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2013-ccfbc3/cover.jpg"
@@ -2267,7 +2267,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-13T19:00:00+01:00"
+      "scheduled": "2026-12-13T19:00:00+01:00",
+      "replaced_by": "20261210-2141-c5826a"
     },
     "20261210-2017-c6d59e": {
       "channel": "onebetterthought",
@@ -2338,10 +2339,52 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-12T19:00:00+01:00"
+    },
+    "20261210-2141-c5826a": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T21:42:14.231289+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2141-c5826a/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2141-c5826a.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2141-c5826a.mp4",
+      "caption": "People cannot respect a line you never drew.\nSend this to someone who needs it tonight.\n#boundaries #selfdiscipline #onebetterthought",
+      "topic": "Reel: A boundary is not cruelty.",
+      "script": [
+        "A boundary is not cruelty.",
+        "It is telling people where you end.",
+        "Without it, they will guess. And guess wrong.",
+        "You say yes, and resent them quietly.",
+        "Then you blame them for a line they never saw.",
+        "A boundary spoken costs less than resentment kept."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "boundaries",
+        "mood": "calm",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "calm-2611301921-4.jpg",
+        "calm-2612030414-1.jpg",
+        "calm-2612030414-6.jpg",
+        "calm-2612030414-0.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-13T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T21:42:14+01:00",
+      "msg": "Neu geschrieben: Reel: A boundary is not cruelty."
+    },
     {
       "t": "2026-12-10T21:41:03+01:00",
       "msg": "Neu geschrieben: Reel: Won the wrong race."
@@ -2657,10 +2700,6 @@
     {
       "t": "2026-12-04T06:39:47+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-04T06:35:29+01:00",
-      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-10",
