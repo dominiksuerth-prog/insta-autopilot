@@ -78,10 +78,21 @@ def plan(cfg, ch, state, wish="", fmt=None):
                 if n % 3 == 2 else "")
     theme = wish or random.choice(THEMES)
     rec = "\n".join("- " + r for r in recent_scripts(state, ch["id"])) or "- (none yet)"
-    msg = anthropic.Anthropic().messages.create(
-        model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=900,
-        messages=[{"role": "user", "content": PROMPT.format(handle=ch["handle"], theme=theme, fmt=fmt, recent=rec, question=question)}])
-    data = _extract_json("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
+    data, err = None, None
+    for _ in range(3):   # das Modell denkt teils lange nach -> genug Tokens und bis zu 3 Versuche
+        try:
+            msg = anthropic.Anthropic().messages.create(
+                model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=6000,
+                messages=[{"role": "user", "content": PROMPT.format(handle=ch["handle"], theme=theme, fmt=fmt,
+                                                                    recent=rec, question=question)}])
+            data = _extract_json("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
+            if data.get("lines"):
+                break
+        except Exception as e:
+            err = e
+            print("Skript-Versuch fehlgeschlagen:", str(e)[:200], getattr(locals().get("msg"), "stop_reason", ""))
+    if not data:
+        raise RuntimeError(f"Claude hat kein JSON geliefert ({err})")
     lines = [str(x).strip() for x in data.get("lines", []) if str(x).strip()][: (3 if fmt == "short" else 7)]
     if not lines:
         raise RuntimeError("Claude hat kein Skript geliefert")
@@ -212,7 +223,7 @@ def remix(cfg, ch, state, old_id, old, post_id):
     try:
         q = "\nLine 2: one calm, short question to the reader." if random.random() < 0.34 else ""
         msg = anthropic.Anthropic().messages.create(
-            model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=300,
+            model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=3000,
             messages=[{"role": "user", "content": CAPTION_PROMPT.format(handle=ch["handle"],
                                                                            script=" / ".join(script["lines"]), question=q)}])
         script["caption"] = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()

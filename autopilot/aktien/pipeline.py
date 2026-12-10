@@ -106,7 +106,7 @@ def plan_idea(cfg, ch, state, wish="", avoid=()):
     prompt = IDEA_PROMPT.format(handle=ch["handle"], universe=uni, recent=rec, wish=wish_txt, avoid=avoid_txt)
     client = anthropic.Anthropic()
     for _ in range(3):
-        msg = client.messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=600,
+        msg = client.messages.create(model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=4000,
                                      tools=[IDEA_TOOL], messages=[{"role": "user", "content": prompt}])
         raw = next((b.input for b in msg.content if getattr(b, "type", "") == "tool_use"), None)
         if raw is None:

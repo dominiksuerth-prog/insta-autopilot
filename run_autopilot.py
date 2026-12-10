@@ -321,6 +321,18 @@ def autoplan(cfg):
         if not ch.get("active") or days <= 0:
             continue
         state = load_state()
+        if not core.is_reel_channel(ch) and not core.is_obt(ch):   # Themenliste rechtzeitig selbst auffüllen
+            try:
+                tf = ROOT / "channels" / ch["id"] / "topics.txt"
+                left = len([x for x in tf.read_text(encoding="utf-8").splitlines() if x.strip() and not x.strip().startswith("#")]) \
+                    - core.channel_state(state, ch["id"]).get("topic_index", 0)
+                if left < 6:
+                    n = core.suggest_topics(cfg, ch, 15)
+                    log(load_state(), f"{ch['handle']}: Themenliste fast leer – {n} neue Themen ergänzt")
+                    notify(f"💡 {ch['handle']}: {n} neue Themen ergänzt (im Cockpit unter Kanäle → Themen prüfbar).")
+                    state = load_state()
+            except Exception as e:
+                log(load_state(), f"⚠️ {ch['handle']}: Themen auffüllen fehlgeschlagen – {str(e)[:150]}")
         try:
             ids = plan_channel(cfg, state, ch, days)
             if ids:

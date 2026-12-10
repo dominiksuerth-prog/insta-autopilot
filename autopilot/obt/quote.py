@@ -48,7 +48,7 @@ def plan(cfg, ch, state, wish=""):
     for _ in range(3):   # gelegentlich kommt kein sauberes JSON – dann neu fragen
         try:
             msg = anthropic.Anthropic().messages.create(
-                model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=800,
+                model=cfg.get("claude_model", "claude-sonnet-5-5"), max_tokens=4000,
                 messages=[{"role": "user", "content": PROMPT.format(handle=ch["handle"], theme=theme, recent=rec)}])
             data = _extract_json("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
             if isinstance(data, dict) and data.get("line"):
