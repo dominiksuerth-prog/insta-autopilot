@@ -2000,7 +2000,7 @@
     "20261206-0317-716cf9": {
       "channel": "onebetterthought",
       "topic": "Stress isn't always the enemy: the GRE study",
-      "status": "approved",
+      "status": "replaced",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261206-0317-716cf9/2.jpg",
@@ -2019,7 +2019,8 @@
         "Caption ending: the carousel rules ('Save this for later – and send it to someone who needs it.') replace the channel line 'Send this to someone who needs it tonight.' here. Confirm that is intended."
       ],
       "created": "2026-12-06T03:18:07.059218+01:00",
-      "scheduled": "2026-12-13T19:00:00+01:00"
+      "scheduled": "2026-12-13T19:00:00+01:00",
+      "replaced_by": "20261210-2013-ccfbc3"
     },
     "20261207-0230-2ffb25": {
       "channel": "aktien_nachgerechnet",
@@ -2233,10 +2234,46 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-12T19:00:00+01:00"
+    },
+    "20261210-2013-ccfbc3": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T20:17:00.331448+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2013-ccfbc3/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2013-ccfbc3.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2013-ccfbc3.mp4",
+      "caption": "The phone beside your bed never once asked permission.\nSend this to someone who needs it tonight.\n#morningdiscipline #selfcontrol #onebetterthought",
+      "topic": "Reel: Mornings show who leads you.",
+      "script": [
+        "Mornings show who leads you.",
+        "Either you do, or the first notification does.",
+        "Lead your morning, or be led all day."
+      ],
+      "idea": {
+        "format": "short",
+        "theme": "owning your mornings",
+        "mood": "rise"
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "rise-2611301605-4.jpg",
+        "rise-2611301605-6.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-13T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T20:17:00+01:00",
+      "msg": "Neu geschrieben: Reel: Mornings show who leads you."
+    },
     {
       "t": "2026-12-10T20:13:25+01:00",
       "msg": "Neu geschrieben: Reel: Anger always wants an audience."
@@ -2552,10 +2589,6 @@
     {
       "t": "2026-12-01T21:33:51+01:00",
       "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-01.md)"
-    },
-    {
-      "t": "2026-12-01T21:31:13+01:00",
-      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
     }
   ],
   "last_autoplan": "2026-12-10",
