@@ -2369,10 +2369,9 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "calm-2611301921-4.jpg",
-        "calm-2612030414-1.jpg",
-        "calm-2612030414-6.jpg",
-        "calm-2612030414-0.jpg"
+        "calm-2611301126-3.jpg",
+        "calm-2611301126-7.jpg",
+        "calm-2611301605-1.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2460,6 +2459,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T22:06:05+01:00",
+      "msg": "Neu gerendert: Reel: A boundary is not cruelty."
+    },
     {
       "t": "2026-12-10T22:04:29+01:00",
       "msg": "Neu gerendert: Reel: Won the wrong race."
@@ -2775,10 +2778,6 @@
     {
       "t": "2026-12-04T19:00:24+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
-    },
-    {
-      "t": "2026-12-04T18:33:13+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-10",
