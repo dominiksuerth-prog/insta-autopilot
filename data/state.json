@@ -2119,7 +2119,7 @@
     },
     "20261208-0100-de3f60": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "replaced",
       "created": "2026-12-08T01:03:33.573514+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261208-0100-de3f60/cover.jpg"
@@ -2147,7 +2147,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-15T19:00:00+01:00"
+      "scheduled": "2026-12-15T19:00:00+01:00",
+      "replaced_by": "20261210-2159-293ce1"
     },
     "20261209-0805-d8e4f2": {
       "channel": "onebetterthought",
@@ -2377,10 +2378,53 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-13T19:00:00+01:00"
+    },
+    "20261210-2159-293ce1": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-10T22:00:43.465075+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2159-293ce1/cover.jpg"
+      ],
+      "video": "onebetterthought_20261210-2159-293ce1.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2159-293ce1.mp4",
+      "caption": "The morning you avoid is usually the one you needed most.\nWhat is the first thing you do before you've decided anything?\nSend this to someone who needs it tonight.\n#discipline #mornings #onebetterthought",
+      "topic": "Reel: Waking up is not rising.",
+      "script": [
+        "Waking up is not rising.",
+        "Anyone's body can do the first one.",
+        "Five more minutes sounds harmless.",
+        "But you lose the first argument before breakfast.",
+        "And you carry that loss through every hour.",
+        "Winning it costs ten seconds of discomfort.",
+        "Waking is automatic. Rising is yours."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "owning your mornings",
+        "mood": "rise",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "rise-2612041406-5.jpg",
+        "rise-2612041406-3.jpg",
+        "rise-2612041406-1.jpg",
+        "anchor-laeufer.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-15T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-10T22:00:43+01:00",
+      "msg": "Neu geschrieben: Reel: Waking up is not rising."
+    },
     {
       "t": "2026-12-10T21:42:14+01:00",
       "msg": "Neu geschrieben: Reel: A boundary is not cruelty."
@@ -2696,10 +2740,6 @@
     {
       "t": "2026-12-04T06:40:19+01:00",
       "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-04T06:39:47+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-10",
