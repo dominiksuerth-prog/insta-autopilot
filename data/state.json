@@ -2171,6 +2171,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-10T11:47:16+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet: Vorproduktion fehlgeschlagen – Claude hat keine gültige Reel-Idee geliefert"
+    },
+    {
       "t": "2026-12-09T23:23:37+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Slow is not stopped."
     },
@@ -2485,13 +2489,9 @@
     {
       "t": "2026-12-01T20:25:53+01:00",
       "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-01.md)"
-    },
-    {
-      "t": "2026-12-01T20:24:55+01:00",
-      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-01.md)"
     }
   ],
-  "last_autoplan": "2026-12-09",
+  "last_autoplan": "2026-12-10",
   "last_run": "2026-12-09T23:23:39+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-07",
