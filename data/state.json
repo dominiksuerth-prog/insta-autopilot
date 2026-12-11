@@ -2582,10 +2582,55 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-18T18:30:00+01:00"
+    },
+    "20261211-0525-cbbcd5": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-11T05:26:28.110363+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261211-0525-cbbcd5/cover.jpg"
+      ],
+      "video": "onebetterthought_20261211-0525-cbbcd5.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261211-0525-cbbcd5.mp4",
+      "caption": "The second attempt is always watched less than you fear.\nSend this to someone who needs it tonight.\n#startingagain #discipline #mindset",
+      "topic": "Reel: Starting again costs pride.",
+      "script": [
+        "Starting again costs pride.",
+        "Nothing else. Just pride.",
+        "You failed where people could see.",
+        "So you wait for a quieter moment.",
+        "That moment never arrives. Only later does.",
+        "Begin badly. Begin small. Begin while it still stings.",
+        "Pay the pride now. The years cost more."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "starting again after failing",
+        "mood": "struggle",
+        "no_clip": false
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "struggle-2611301943-5.jpg",
+        "anchor-boxer.jpg",
+        "anchor-haende.jpg",
+        "rise-2612041406-7.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [
+        "ℹ️ Video-Clip fehlgeschlagen, nur Bilder: Video-Fehler 402: {\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your proje"
+      ],
+      "scheduled": "2026-12-18T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-11T05:26:28+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-11T05:25:06+01:00",
       "msg": "@aktien_nachgerechnet: 2 neue Entwürfe für die nächsten 7 Tage"
@@ -2901,10 +2946,6 @@
     {
       "t": "2026-12-05T13:36:54+01:00",
       "msg": "Reel: Slow is not stopped.: freigegeben"
-    },
-    {
-      "t": "2026-12-05T04:35:57+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-11",

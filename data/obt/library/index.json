@@ -30,7 +30,8 @@
   "subject": "boxer",
   "created": "2026-11-30",
   "used": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-11"
   ]
  },
  "anchor-haende": {
@@ -38,7 +39,8 @@
   "subject": "haende",
   "created": "2026-11-30",
   "used": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-11"
   ]
  },
  "anchor-laeufer": {
@@ -307,7 +309,9 @@
   "mood": "struggle",
   "subject": "close-up of hands wrapping boxing tape around knuckles, side light, sweat",
   "created": "2026-12-01",
-  "used": []
+  "used": [
+   "2026-12-11"
+  ]
  },
  "struggle-2611301943-6": {
   "mood": "struggle",
@@ -449,7 +453,9 @@
   "mood": "rise",
   "subject": "a person opening a heavy door into bright light from a dark hallway",
   "created": "2026-12-04",
-  "used": []
+  "used": [
+   "2026-12-11"
+  ]
  },
  "alone-2612081050-0": {
   "mood": "alone",
