@@ -2365,9 +2365,9 @@
       "format": "reel_obt",
       "clip": "onebetterthought_clip_20261210-2139-c72636.mp4",
       "stills": [
-        "alone-2612041406-2.jpg",
-        "alone-2612081050-0.jpg",
-        "alone-2612081050-1.jpg"
+        "alone-2612081050-6.jpg",
+        "alone-2612081050-7.jpg",
+        "anchor-regenfenster.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2699,6 +2699,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-12T13:17:46+01:00",
+      "msg": "Neu gerendert: Reel: Won the wrong race."
+    },
+    {
       "t": "2026-12-12T13:15:16+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
     },
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-05T19:06:45+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Nothing built to last ever felt fast while you were building"
-    },
-    {
-      "t": "2026-12-05T19:06:44+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
     }
   ],
   "last_autoplan": "2026-12-12",
