@@ -2520,10 +2520,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "struggle-2611301126-5.jpg",
-        "struggle-2611301943-6.jpg",
+        "struggle-2611301943-2.jpg",
         "struggle-2611301943-3.jpg",
-        "struggle-2611301943-4.jpg"
+        "struggle-2611301943-4.jpg",
+        "struggle-2611301943-6.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2699,6 +2699,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T12:59:20+01:00",
+      "msg": "Neu gerendert: Reel: Spectators don't know your route."
+    },
     {
       "t": "2026-12-12T12:57:55+01:00",
       "msg": "Neu gerendert: Reel: Your race will be quiet."
@@ -3014,10 +3018,6 @@
     {
       "t": "2026-12-05T18:09:42+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
-    },
-    {
-      "t": "2026-12-05T18:08:30+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
     }
   ],
   "last_autoplan": "2026-12-12",
