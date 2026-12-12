@@ -2642,18 +2642,15 @@
         "no_clip": false
       },
       "format": "reel_obt",
-      "clip": null,
+      "clip": "onebetterthought_clip_20261211-0525-cbbcd5.mp4",
       "stills": [
         "anchor-boxer.jpg",
         "anchor-haende.jpg",
-        "struggle-2611301126-1.jpg",
-        "anchor-boxer.jpg"
+        "struggle-2611301126-1.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
-      "check": [
-        "ℹ️ Ohne Video-Clip: KI-Budget erreicht: 4.50 € von 4.50 € diesen Monat – Clip 20261211-0525-cbbcd5 übersprungen"
-      ],
+      "check": [],
       "scheduled": "2026-12-18T19:00:00+01:00"
     },
     "20261212-1229-b4ee68": {
@@ -2698,6 +2695,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:28:21+01:00",
+      "msg": "Neu gerendert: Reel: Starting again costs pride."
+    },
     {
       "t": "2026-12-12T13:26:10+01:00",
       "msg": "Neu gerendert: Reel: Intensity is not discipline."
@@ -3013,10 +3014,6 @@
     {
       "t": "2026-12-07T02:34:00+01:00",
       "msg": "@aktien_nachgerechnet: 2 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-06T20:16:54+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Failing didn't disqualify you. Quitting afterward would have"
     }
   ],
   "last_autoplan": "2026-12-12",
