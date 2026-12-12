@@ -2594,7 +2594,7 @@
     },
     "20261211-0523-b8cd44": {
       "channel": "aktien_nachgerechnet",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-11T05:25:06.161934+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261211-0523-b8cd44/cover.jpg"
@@ -2695,6 +2695,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:33:20+01:00",
+      "msg": "Mythos: 10 Jahre halten – DAX: freigegeben"
+    },
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Duell: Netflix vs. Walt Disney – 5 Jahre: freigegeben"
@@ -3010,10 +3014,6 @@
     {
       "t": "2026-12-08T01:03:33+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-07T19:00:26+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: The person you promised yourself you'd become is still waiti"
     }
   ],
   "last_autoplan": "2026-12-12",
