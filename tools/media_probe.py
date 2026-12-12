@@ -52,8 +52,6 @@ def main(job):
         return
     if job == "breath_test":
         import wave
-        import numpy as np, soundfile as sf
-        from autopilot.obt import render as R
         d = OUT / "voices"
         d.mkdir(parents=True, exist_ok=True)
         lines = ["Again is not zero.", "You lost, yes. But you did not leave empty.", "Zero has no lessons. Again always does."]
@@ -61,9 +59,7 @@ def main(job):
             pcm, sr = genai.speech(line, "Charon", "", what="Atemtest")
             with wave.open(str(d / f"breath_raw_{i}.wav"), "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
-            v = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-            sf.write(d / f"breath_clean_{i}.wav", R._tame_breaths(v, sr), sr)
-            print("Atemtest", i, round(len(v) / sr, 1), "s")
+            print("Atemtest", i, round(len(pcm) / 2 / sr, 1), "s")
         return
     if job == "voices_test":
         import wave
