@@ -2652,7 +2652,7 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [
-        "ℹ️ Video-Clip fehlgeschlagen, nur Bilder: Video-Fehler 402: {\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your proje"
+        "ℹ️ Ohne Video-Clip: KI-Budget erreicht: 4.50 € von 4.50 € diesen Monat – Clip 20261211-0525-cbbcd5 übersprungen"
       ],
       "scheduled": "2026-12-18T19:00:00+01:00"
     },
@@ -2698,6 +2698,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:14:05+01:00",
+      "msg": "Neu gerendert: Reel: Starting again costs pride."
+    },
     {
       "t": "2026-12-12T13:12:52+01:00",
       "msg": "Neu gerendert: Reel: Intensity is not discipline."
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-05T19:00:45+01:00",
       "msg": "⚠️ @onebetterthought – Bild: Nothing built to last ever felt fast while you were building: Instagram-API-Fehler 403: (#4) Application request limit reached"
-    },
-    {
-      "t": "2026-12-05T18:51:48+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-12",
