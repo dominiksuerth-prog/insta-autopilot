@@ -2699,6 +2699,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-12T13:15:16+01:00",
+      "msg": "Neu gerendert: Reel: Again is not zero."
+    },
+    {
       "t": "2026-12-12T13:14:05+01:00",
       "msg": "Neu gerendert: Reel: Starting again costs pride."
     },
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-05T19:06:44+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
-    },
-    {
-      "t": "2026-12-05T19:00:45+01:00",
-      "msg": "⚠️ @onebetterthought – Bild: Nothing built to last ever felt fast while you were building: Instagram-API-Fehler 403: (#4) Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-12",
