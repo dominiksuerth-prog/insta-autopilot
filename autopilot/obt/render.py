@@ -80,16 +80,18 @@ def tts_gemini(text):
             raw.parent.mkdir(parents=True, exist_ok=True)
             with wave.open(str(raw), "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
-        sr_in = sf.info(raw).samplerate
-        tout = CACHE / "_v_out.wav"
-        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(raw), "-af",
+        raw_v, sr_in = sf.read(raw, dtype="float32")
+        tin, tout = CACHE / "_v_clean.wav", CACHE / "_v_out.wav"
+        sf.write(tin, _tame_breaths(raw_v, sr_in), sr_in)
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(tin), "-af",
                         f"asetrate={int(sr_in * 0.94)},aresample={SR},atempo={VOICE_TEMPO / 0.94 * 0.94:.3f}," + EPIC_FX,
                         "-ac", "1", str(tout)], check=True)
         v, _ = sf.read(tout, dtype="float32")
         v = _squeeze_silence(v, SR, keep=0.45)
         nz = np.where(np.abs(v) > 0.02 * np.abs(v).max())[0]
         if len(nz):
-            v = v[max(0, nz[0] - 600): nz[-1] + int(0.35 * SR)]
+            v = v[max(0, nz[0] - 600): nz[-1] + int(0.35 * SR)].copy()
+            fl = int(0.012 * SR); v[:fl] *= np.linspace(0, 1, fl); v[-fl:] *= np.linspace(1, 0, fl)
         dur = len(v) / SR
         if dur <= max_s:
             return v / (np.abs(v).max() + 1e-6) * 0.9
@@ -97,6 +99,34 @@ def tts_gemini(text):
         print("Gemini-Zeile zu lang:", last, "– neuer Versuch")
         raw.unlink(missing_ok=True)
     raise RuntimeError(f"Gemini-Stimme zu lang ({last})")
+
+
+def _tame_breaths(v, sr, keep_db=-14):
+    """Atmer/Zischen raus, bevor Kompressor und Höhen sie hochziehen.
+    Stimmlose Stellen (kaum Energie 150–1000 Hz) werden um 14 dB abgesenkt, das Einatmen
+    vor dem ersten Wort ganz entfernt. Echte s/t-Laute bleiben hörbar, nur leiser."""
+    from scipy.signal import stft, istft
+    if len(v) < sr // 5:
+        return v
+    nper = int(0.02 * sr)
+    f, t, Z = stft(v, sr, nperseg=nper, noverlap=nper // 2)
+    A = np.abs(Z)
+    low = A[(f > 150) & (f < 1000)].sum(0)
+    voiced = low > 0.08 * np.percentile(low, 95)
+    # Lücken < 60 ms in stimmhaften Passagen schließen (Konsonanten mitten im Wort)
+    idx = np.where(voiced)[0]
+    for a, b in zip(idx[:-1], idx[1:]):
+        if b - a <= 6:
+            voiced[a:b] = True
+    g = np.where(voiced, 1.0, 10 ** (keep_db / 20))
+    if len(idx):
+        g[: max(0, idx[0] - 2)] = 0.0            # Einatmen vor dem ersten Wort weg
+    g = np.convolve(g, np.ones(3) / 3, "same")   # weiche Übergänge (~30 ms)
+    _, y = istft(Z * g[None, :], sr, nperseg=nper, noverlap=nper // 2)
+    y = y[: len(v)].astype(np.float32)
+    fl = int(0.012 * sr)
+    y[:fl] *= np.linspace(0, 1, fl); y[-fl:] *= np.linspace(1, 0, fl)
+    return y
 
 
 def _squeeze_silence(v, sr, keep=0.45, thr=0.02):
