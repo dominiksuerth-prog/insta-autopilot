@@ -2699,6 +2699,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-12T13:24:19+01:00",
+      "msg": "Neu gerendert: Reel: Spectators don't know your route."
+    },
+    {
       "t": "2026-12-12T13:22:42+01:00",
       "msg": "Neu gerendert: Reel: Your race will be quiet."
     },
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-06T20:16:53+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: Visa vs. Mastercard – 5 Jahre"
-    },
-    {
-      "t": "2026-12-06T20:16:53+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-12",
