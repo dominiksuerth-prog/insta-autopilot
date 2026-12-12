@@ -2403,9 +2403,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "calm-2611301126-3.jpg",
-        "calm-2611301126-7.jpg",
-        "calm-2611301605-1.jpg"
+        "calm-2612102059-0.jpg",
+        "calm-2612102059-6.jpg",
+        "calm-2612102059-2.jpg",
+        "calm-2612102059-5.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2698,6 +2699,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T12:54:52+01:00",
+      "msg": "Neu gerendert: Reel: A boundary is not cruelty."
+    },
     {
       "t": "2026-12-12T12:53:36+01:00",
       "msg": "Neu gerendert: Reel: Won the wrong race."
@@ -3013,10 +3018,6 @@
     {
       "t": "2026-12-05T13:37:24+01:00",
       "msg": "Mythos: September-Effekt – Nasdaq 100: freigegeben"
-    },
-    {
-      "t": "2026-12-05T13:37:24+01:00",
-      "msg": "Paket beschädigt oder verloren: Wer haftet?: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-12",
