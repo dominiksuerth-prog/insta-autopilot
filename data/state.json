@@ -2365,9 +2365,9 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "alone-2612081050-5.jpg",
-        "alone-2611301126-4.jpg",
-        "anchor-regenfenster.jpg"
+        "anchor-bettkante.jpg",
+        "alone-2612041406-4.jpg",
+        "alone-2612041406-6.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2699,6 +2699,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-12T12:53:36+01:00",
+      "msg": "Neu gerendert: Reel: Won the wrong race."
+    },
+    {
       "t": "2026-12-12T12:30:42+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-05T13:37:24+01:00",
       "msg": "Paket beschädigt oder verloren: Wer haftet?: freigegeben"
-    },
-    {
-      "t": "2026-12-05T13:37:24+01:00",
-      "msg": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-12",
