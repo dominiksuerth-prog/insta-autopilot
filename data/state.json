@@ -2696,6 +2696,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-12T13:30:10+01:00",
+      "msg": "Neu gerendert: Reel: Again is not zero."
+    },
+    {
       "t": "2026-12-12T13:28:21+01:00",
       "msg": "Neu gerendert: Reel: Starting again costs pride."
     },
@@ -3010,10 +3014,6 @@
     {
       "t": "2026-12-07T02:34:40+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-07T02:34:00+01:00",
-      "msg": "@aktien_nachgerechnet: 2 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-12",
