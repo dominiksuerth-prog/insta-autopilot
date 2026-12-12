@@ -2401,12 +2401,11 @@
         "no_clip": true
       },
       "format": "reel_obt",
-      "clip": null,
+      "clip": "onebetterthought_clip_20261210-2141-c5826a.mp4",
       "stills": [
-        "calm-2612102059-0.jpg",
-        "calm-2612102059-6.jpg",
-        "calm-2612102059-2.jpg",
-        "calm-2612102059-5.jpg"
+        "calm-2612102059-4.jpg",
+        "calm-2612102059-3.jpg",
+        "calm-2612102059-1.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2699,6 +2698,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:07:57+01:00",
+      "msg": "Neu gerendert: Reel: A boundary is not cruelty."
+    },
     {
       "t": "2026-12-12T13:06:58+01:00",
       "msg": "Neu gerendert: Reel: Won the wrong race."
@@ -3014,10 +3017,6 @@
     {
       "t": "2026-12-05T18:37:07+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
-    },
-    {
-      "t": "2026-12-05T18:33:54+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-12",
