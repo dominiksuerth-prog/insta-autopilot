@@ -71,6 +71,7 @@ def _post(*a, **k):
     """requests.post mit Erkennung „Guthaben leer“ (402): einmal pro Tag Telegram-Hinweis, dann sauber abbrechen."""
     r = requests.post(*a, **k)
     if r.status_code == 402:
+        refund()   # nicht berechnet
         data = _load()
         day = datetime.now(timezone.utc).date().isoformat()
         if data.get("_credit_empty") != day:
@@ -83,16 +84,35 @@ def _post(*a, **k):
     return r
 
 
-def charge(usd, what):
-    """Vor jeder Erzeugung: prüfen, ob noch Budget da ist, dann mitzählen und ggf. warnen."""
+_LAST = {"usd": 0.0}
+
+
+def refund(usd=None):
+    """Nicht berechneten Aufruf (z. B. Guthaben leer) wieder abziehen."""
+    usd = _LAST["usd"] if usd is None else usd
+    if not usd:
+        return
+    data = _load()
+    m = data.setdefault(_month(), {"usd": 0.0, "warned": [], "items": 0})
+    m["usd"] = round(max(0.0, m["usd"] - usd), 4)
+    m["items"] = max(0, m["items"] - 1)
+    _LAST["usd"] = 0.0
+    SPEND.parent.mkdir(parents=True, exist_ok=True)
+    SPEND.write_text(json.dumps(data, indent=1))
+
+
+def charge(usd, what, hard=True):
+    """Vor jeder Erzeugung: prüfen, ob noch Budget da ist, dann mitzählen und ggf. warnen.
+    hard=False (Stimme, < 1 Cent): wird mitgezählt, aber nie blockiert."""
     data = _load()
     m = data.setdefault(_month(), {"usd": 0.0, "warned": [], "items": 0})
     before = m["usd"] * USD_TO_EUR
     after = (m["usd"] + usd) * USD_TO_EUR
-    if after > LIMIT_EUR:
+    if hard and after > LIMIT_EUR:
         raise GenAILimit(f"KI-Budget erreicht: {before:.2f} € von {LIMIT_EUR:.2f} € diesen Monat – {what} übersprungen")
     m["usd"] = round(m["usd"] + usd, 4)
     m["items"] += 1
+    _LAST["usd"] = usd
     for w in WARN_EUR:
         if after >= w and w not in m["warned"]:
             m["warned"].append(w)
@@ -271,7 +291,7 @@ TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.
 def speech(text, voice="Charon", style="", model=None, what="Stimme", system=""):
     """Gemini-Sprachausgabe -> (pcm16-Bytes, Samplerate). Sehr günstig (Bruchteil eines Cents pro Satz)."""
     import base64, re
-    charge(0.003, what)
+    charge(0.003, what, hard=False)
     prompt = f"{style.strip()}\n\n{text}" if style else text
     last = None
     for m in ([model] if model else TTS_MODELS):

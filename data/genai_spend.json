@@ -5,11 +5,12 @@
   "items": 15
  },
  "2026-12": {
-  "usd": 4.837,
+  "usd": 3.877,
   "warned": [
    3.0,
    4.0
   ],
-  "items": 160
+  "items": 160,
+  "note": "-0.96 $ Korrektur: Fehlversuche bei leerem Guthaben (11./12.12.) nicht berechnet"
  }
 }
