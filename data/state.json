@@ -2480,10 +2480,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "anchor-strasse.jpg",
-        "alone-2611301126-0.jpg",
-        "alone-2611301126-4.jpg",
-        "alone-2612041406-0.jpg"
+        "alone-2612081050-2.jpg",
+        "alone-2612081050-3.jpg",
+        "alone-2612081050-4.jpg",
+        "alone-2612081050-5.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2698,6 +2698,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:10:24+01:00",
+      "msg": "Neu gerendert: Reel: Your race will be quiet."
+    },
     {
       "t": "2026-12-12T13:09:11+01:00",
       "msg": "Neu gerendert: Reel: Waking up is not rising."
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-05T18:42:41+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
-    },
-    {
-      "t": "2026-12-05T18:41:43+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
     }
   ],
   "last_autoplan": "2026-12-12",
