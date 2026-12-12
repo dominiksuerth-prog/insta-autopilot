@@ -127,9 +127,15 @@ def add(name, mood, subject, jpg_bytes):
     save(idx)
 
 
+LIBRARY_FULL = 60   # ab so vielen Bildern kein automatischer Nachkauf mehr (spart ca. 1,30 $/Monat)
+
+
 def needs():
     """Welche Stimmungen brauchen Nachschub (weniger als 4 frische Bilder)?"""
     idx = load()
+    have = {m: sum(1 for v in idx.values() if v["mood"] == m) for m in MOODS}
+    if len(idx) >= LIBRARY_FULL:   # Archiv reicht: Bilder werden rotiert statt nachgekauft
+        return [m for m in MOODS if have[m] < 6]
     return [m for m in MOODS if len(fresh(idx, m)) < 4]
 
 
