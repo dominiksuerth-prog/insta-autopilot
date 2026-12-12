@@ -120,7 +120,8 @@ def build(cfg, ch, post_id, script):
             clip_path = Path(tempfile.gettempdir()) / script["clip"]
             clip_path.write_bytes(r.content)
         except Exception as e:
-            notes.append(f"ℹ️ Gespeicherter Clip nicht ladbar, nur Bilder: {str(e)[:120]}")
+            if not script.get("no_clip"):
+                notes.append(f"ℹ️ Gespeicherter Clip nicht ladbar, nur Bilder: {str(e)[:120]}")
             clip_path = None
     if script["format"] == "sermon" and script.get("clip"):
         stills = library.pick(script["mood"], 3, rng, avoid=script.get("avoid_stills"))
@@ -161,7 +162,7 @@ def build(cfg, ch, post_id, script):
     print(f"OBT-Reel gerendert in {time.time() - t0:.0f} s ({total:.1f} s lang): {name}")
     from ..aktien.pipeline import store_video, video_url
     store_video(tmp)
-    clip_name = script.get("clip")
+    clip_name = script.get("clip") if clip_path else None   # nicht ladbarer Clip -> nicht als gespeichert eintragen
     if clip_path and not clip_name:   # KI-Clip aufheben -> kann beim Recycling erneut genutzt werden
         try:
             store_video(clip_path)

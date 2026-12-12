@@ -101,6 +101,24 @@ def tts_gemini(text):
     raise RuntimeError(f"Gemini-Stimme zu lang ({last})")
 
 
+def _cut_end_click(v, sr):
+    """Gemini hängt an jede Aufnahme ein übersteuertes Rauschen (~0,15 s) nach kurzer Stille – das „Tsch“ zwischen
+    den Sätzen. Erkennung: in den letzten 0,35 s springt der Pegel aus fast Stille schlagartig auf Höchstpegel."""
+    fr = int(0.01 * sr)
+    n = len(v) // fr
+    if n < 40:
+        return v
+    e = np.sqrt((v[: n * fr].reshape(n, fr) ** 2).mean(axis=1))
+    top = e.max()
+    for j in range(max(1, n - 35), n):
+        if e[j] > 0.3 * top and e[j] > 20 * (e[j - 1] + 1e-6):
+            v = v[: (j - 1) * fr].copy()
+            fl = min(int(0.015 * sr), len(v))
+            v[-fl:] *= np.linspace(1, 0, fl)
+            break
+    return v
+
+
 def _tame_breaths(v, sr, keep_db=-14):
     """Atmer/Zischen raus, bevor Kompressor und Höhen sie hochziehen.
     Stimmlose Stellen (kaum Energie 150–1000 Hz) werden um 14 dB abgesenkt, das Einatmen
@@ -108,6 +126,9 @@ def _tame_breaths(v, sr, keep_db=-14):
     from scipy.signal import stft, istft
     if len(v) < sr // 5:
         return v
+    v = _cut_end_click(v, sr)
+    v = v.copy(); z = int(0.01 * sr); fl = int(0.015 * sr)   # Knacken in den ersten 10 ms
+    v[:z] = 0; v[z:z + fl] *= np.linspace(0, 1, fl)
     nper = int(0.02 * sr)
     f, t, Z = stft(v, sr, nperseg=nper, noverlap=nper // 2)
     A = np.abs(Z)

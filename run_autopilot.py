@@ -108,11 +108,13 @@ def handle_job(cfg, state, job):
         idea = p.get("idea") or {}
         script = {"format": idea.get("format", "short"), "theme": idea.get("theme", ""), "lines": list(p["script"]),
                   "mood": idea.get("mood", "struggle"), "clip_mood": idea.get("mood", "struggle"), "clip_motion": "",
-                  "clip": p.get("clip"), "caption": p.get("caption", "")}
+                  "no_clip": bool(idea.get("no_clip")), "caption": p.get("caption", ""),
+                  # gespeicherten Clip wiederverwenden (keine neuen Kosten); nur mit "new_clip" wird ein neuer erzeugt
+                  "clip": p.get("clip") or (None if job.get("new_clip") else f"{ch['id']}_clip_{pid}.mp4")}
         f = obt_pipeline.build(cfg, ch, pid, script)
         state = load_state()
         p = state["posts"][pid]
-        for k in ("video", "video_url", "cover", "urls", "stills"):
+        for k in ("video", "video_url", "cover", "urls", "stills", "clip", "check"):
             if k in f:
                 p[k] = f[k]
         p.pop("error", None); p.pop("attempts", None)
