@@ -2403,9 +2403,9 @@
       "format": "reel_obt",
       "clip": "onebetterthought_clip_20261210-2141-c5826a.mp4",
       "stills": [
-        "calm-2612102059-4.jpg",
-        "calm-2612102059-3.jpg",
-        "calm-2612102059-1.jpg"
+        "calm-2612102059-7.jpg",
+        "calm-2611301605-7.jpg",
+        "calm-2611301921-0.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2698,6 +2698,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:19:04+01:00",
+      "msg": "Neu gerendert: Reel: A boundary is not cruelty."
+    },
     {
       "t": "2026-12-12T13:17:46+01:00",
       "msg": "Neu gerendert: Reel: Won the wrong race."
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-06T03:17:32+01:00",
       "msg": "⚠️ @aktien_nachgerechnet: Vorproduktion fehlgeschlagen – Claude hat keine gültige Reel-Idee geliefert"
-    },
-    {
-      "t": "2026-12-05T19:06:45+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: Nothing built to last ever felt fast while you were building"
     }
   ],
   "last_autoplan": "2026-12-12",
