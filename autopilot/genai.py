@@ -67,6 +67,22 @@ def _notify(text):
         print("Telegram-Warnung nicht gesendet:", e)
 
 
+def _post(*a, **k):
+    """requests.post mit Erkennung „Guthaben leer“ (402): einmal pro Tag Telegram-Hinweis, dann sauber abbrechen."""
+    r = requests.post(*a, **k)
+    if r.status_code == 402:
+        data = _load()
+        day = datetime.now(timezone.utc).date().isoformat()
+        if data.get("_credit_empty") != day:
+            data["_credit_empty"] = day
+            SPEND.parent.mkdir(parents=True, exist_ok=True)
+            SPEND.write_text(json.dumps(data, indent=1))
+            _notify("⚠️ Gemini-Guthaben ist aufgebraucht. Stimme läuft bis zum Aufladen mit der Ersatzstimme, "
+                    "KI-Clips und -Bilder pausieren. Aufladen: aistudio.google.com → Billing.")
+        raise GenAILimit("Gemini-Guthaben aufgebraucht (402)")
+    return r
+
+
 def charge(usd, what):
     """Vor jeder Erzeugung: prüfen, ob noch Budget da ist, dann mitzählen und ggf. warnen."""
     data = _load()
@@ -121,7 +137,7 @@ def image(prompt, model, refs=(), aspect="9:16", size="1K", what="Bild"):
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect, "imageSize": size}}}
     for attempt in range(3):
-        r = requests.post(f"{BASE}/models/{model}:generateContent", headers=_hdr(), json=body, timeout=180)
+        r = _post(f"{BASE}/models/{model}:generateContent", headers=_hdr(), json=body, timeout=180)
         if r.status_code == 429 or r.status_code >= 500:
             time.sleep(10 * (attempt + 1)); continue
         if r.status_code != 200:
@@ -152,11 +168,11 @@ def video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolution=
         mt, b = first_frame
         inst["image"] = {"inlineData": {"mimeType": mt, "data": base64.b64encode(b).decode()}}
     body = {"instances": [inst], "parameters": {"aspectRatio": aspect, "durationSeconds": str(seconds), "resolution": resolution}}
-    r = requests.post(f"{BASE}/models/{model}:predictLongRunning", headers=_hdr(), json=body, timeout=120)
+    r = _post(f"{BASE}/models/{model}:predictLongRunning", headers=_hdr(), json=body, timeout=120)
     if r.status_code != 200 and first_frame:
         # manche Versionen erwarten das Vertex-Format für Bilder
         inst["image"] = {"bytesBase64Encoded": base64.b64encode(first_frame[1]).decode(), "mimeType": first_frame[0]}
-        r = requests.post(f"{BASE}/models/{model}:predictLongRunning", headers=_hdr(), json=body, timeout=120)
+        r = _post(f"{BASE}/models/{model}:predictLongRunning", headers=_hdr(), json=body, timeout=120)
     if r.status_code != 200:
         raise RuntimeError(f"Video-Fehler {r.status_code}: {r.text[:400]}")
     op = r.json()["name"]
@@ -186,7 +202,7 @@ def omni_video(prompt, model, first_frame=None, seconds=8, aspect="9:16", resolu
     inp.append({"type": "text", "text": f"{prompt} Duration: about {seconds} seconds. No dialogue."})
     body = {"model": model, "input": inp, "store": False, "background": False, "stream": False,
             "response_format": {"type": "video", "aspect_ratio": aspect, "resolution": resolution}}
-    r = requests.post(f"{BASE}/interactions", headers=_hdr(), json=body, timeout=900)
+    r = _post(f"{BASE}/interactions", headers=_hdr(), json=body, timeout=900)
     if r.status_code != 200:
         raise RuntimeError(f"Video-Fehler {r.status_code}: {r.text[:500]}")
     j = r.json()
@@ -212,7 +228,7 @@ def batch_images(items, model, aspect="9:16", size="1K"):
                                               "imageConfig": {"aspectRatio": aspect, "imageSize": size}}},
              "metadata": {"key": k}} for k, p in items]
     body = {"batch": {"display_name": f"obt-{int(time.time())}", "input_config": {"requests": {"requests": reqs}}}}
-    r = requests.post(f"{BASE}/models/{model}:batchGenerateContent", headers=_hdr(), json=body, timeout=120)
+    r = _post(f"{BASE}/models/{model}:batchGenerateContent", headers=_hdr(), json=body, timeout=120)
     if r.status_code != 200:
         raise RuntimeError(f"Batch-Fehler {r.status_code}: {r.text[:400]}")
     return r.json()["name"]
@@ -263,7 +279,7 @@ def speech(text, voice="Charon", style="", model=None, what="Stimme", system="")
                 **({"systemInstruction": {"parts": [{"text": system}]}} if system else {}),
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
-        r = requests.post(f"{BASE}/models/{m}:generateContent", headers=_hdr(), json=body, timeout=180)
+        r = _post(f"{BASE}/models/{m}:generateContent", headers=_hdr(), json=body, timeout=180)
         if r.status_code != 200:
             last = f"{m}: {r.status_code} {r.text[:200]}"
             continue
