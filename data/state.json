@@ -2441,10 +2441,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "anchor-grat.jpg",
-        "rise-2611301126-2.jpg",
-        "rise-2611301126-6.jpg",
-        "rise-2611301605-0.jpg"
+        "rise-2611301605-2.jpg",
+        "anchor-laeufer.jpg",
+        "rise-2611301605-4.jpg",
+        "rise-2611301605-6.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2698,6 +2698,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:09:11+01:00",
+      "msg": "Neu gerendert: Reel: Waking up is not rising."
+    },
     {
       "t": "2026-12-12T13:07:57+01:00",
       "msg": "Neu gerendert: Reel: A boundary is not cruelty."
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-05T18:41:43+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
-    },
-    {
-      "t": "2026-12-05T18:37:07+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: (#4) Application request limit reached"
     }
   ],
   "last_autoplan": "2026-12-12",
