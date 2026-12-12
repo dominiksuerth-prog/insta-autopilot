@@ -2655,10 +2655,53 @@
         "ℹ️ Video-Clip fehlgeschlagen, nur Bilder: Video-Fehler 402: {\"error\":{\"message\":\"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your proje"
       ],
       "scheduled": "2026-12-18T19:00:00+01:00"
+    },
+    "20261212-1229-b4ee68": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-12T12:30:42.730979+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261212-1229-b4ee68/cover.jpg"
+      ],
+      "video": "onebetterthought_20261212-1229-b4ee68.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261212-1229-b4ee68.mp4",
+      "caption": "The second attempt starts with a map the first never had.\nSend this to someone who needs it tonight.\n#startingagain #discipline #onebetterthought",
+      "topic": "Reel: Again is not zero.",
+      "script": [
+        "Again is not zero.",
+        "You lost, yes. But you did not leave empty.",
+        "You know which road ends at a wall.",
+        "You know which excuse you reach for first.",
+        "A beginner has none of that. You do.",
+        "Take the lesson. Leave the verdict behind.",
+        "Zero has no lessons. Again always does."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "starting again after failing",
+        "mood": "struggle",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "struggle-2611301126-1.jpg",
+        "struggle-2611301126-5.jpg",
+        "struggle-2611301943-0.jpg",
+        "struggle-2611301943-1.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-19T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T12:30:42+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-11T22:24:20+01:00",
       "msg": "🛡 @stehtdir.zu – Drittanbietersperre: Schutz vor versteckten Handykosten: Bereits online – nicht erneut veröffentlicht"
@@ -2974,10 +3017,6 @@
     {
       "t": "2026-12-05T13:37:24+01:00",
       "msg": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt: freigegeben"
-    },
-    {
-      "t": "2026-12-05T13:37:24+01:00",
-      "msg": "Duell: DAX vs. S&P 500 – 10 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-12",
