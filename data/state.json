@@ -2055,7 +2055,7 @@
     },
     "20261207-0230-2ffb25": {
       "channel": "aktien_nachgerechnet",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-07T02:32:13.246244+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261207-0230-2ffb25/cover.jpg"
@@ -2079,7 +2079,7 @@
     },
     "20261207-0232-9b10b8": {
       "channel": "aktien_nachgerechnet",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-07T02:34:00.082980+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261207-0232-9b10b8/cover.jpg"
@@ -2339,7 +2339,7 @@
     },
     "20261210-2139-c72636": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-10T21:41:03.968563+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2139-c72636/cover.jpg"
@@ -2377,7 +2377,7 @@
     },
     "20261210-2141-c5826a": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-10T21:42:14.231289+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2141-c5826a/cover.jpg"
@@ -2414,7 +2414,7 @@
     },
     "20261210-2159-293ce1": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-10T22:00:43.465075+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2159-293ce1/cover.jpg"
@@ -2453,7 +2453,7 @@
     },
     "20261210-2200-c4f8b5": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-10T22:02:14.261539+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2200-c4f8b5/cover.jpg"
@@ -2492,7 +2492,7 @@
     },
     "20261210-2206-afbc2f": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-10T22:07:36.553472+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2206-afbc2f/cover.jpg"
@@ -2531,7 +2531,7 @@
     },
     "20261210-2207-1c7df4": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-10T22:09:19.942690+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2207-1c7df4/cover.jpg"
@@ -2570,7 +2570,7 @@
     },
     "20261211-0521-7624ec": {
       "channel": "aktien_nachgerechnet",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-11T05:23:22.545335+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261211-0521-7624ec/cover.jpg"
@@ -2617,7 +2617,7 @@
     },
     "20261211-0525-cbbcd5": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-11T05:26:28.110363+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261211-0525-cbbcd5/cover.jpg"
@@ -2655,7 +2655,7 @@
     },
     "20261212-1229-b4ee68": {
       "channel": "onebetterthought",
-      "status": "draft",
+      "status": "approved",
       "created": "2026-12-12T12:30:42.730979+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261212-1229-b4ee68/cover.jpg"
@@ -2695,6 +2695,50 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Duell: Netflix vs. Walt Disney – 5 Jahre: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Mythos: Januar-Barometer – S&P 500: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Duell: Deutsche Bank vs. Commerzbank – 5 Jahre: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: Again is not zero.: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: Starting again costs pride.: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: Your race will be quiet.: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: Intensity is not discipline.: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: Waking up is not rising.: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: Spectators don't know your route.: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: A boundary is not cruelty.: freigegeben"
+    },
+    {
+      "t": "2026-12-12T13:33:15+01:00",
+      "msg": "Reel: Won the wrong race.: freigegeben"
+    },
     {
       "t": "2026-12-12T13:30:10+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
@@ -2970,50 +3014,6 @@
     {
       "t": "2026-12-07T19:00:26+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Bild: The person you promised yourself you'd become is still waiti"
-    },
-    {
-      "t": "2026-12-07T18:30:37+01:00",
-      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Sell in May – DAX"
-    },
-    {
-      "t": "2026-12-07T14:53:52+01:00",
-      "msg": "Gutschein abgelaufen? Meist 3 Jahre gültig: geändert"
-    },
-    {
-      "t": "2026-12-07T14:53:52+01:00",
-      "msg": "Paket beschädigt oder verloren: Wer haftet?: freigegeben"
-    },
-    {
-      "t": "2026-12-07T14:53:52+01:00",
-      "msg": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt: freigegeben"
-    },
-    {
-      "t": "2026-12-07T14:53:52+01:00",
-      "msg": "Online gekauft? Dein 14-Tage-Widerrufsrecht: freigegeben"
-    },
-    {
-      "t": "2026-12-07T14:53:52+01:00",
-      "msg": "Drittanbietersperre: Schutz vor versteckten Handykosten: freigegeben"
-    },
-    {
-      "t": "2026-12-07T11:44:58+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
-    },
-    {
-      "t": "2026-12-07T02:38:53+01:00",
-      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-07.md)"
-    },
-    {
-      "t": "2026-12-07T02:37:04+01:00",
-      "msg": "@aktien_nachgerechnet: Wettbewerbs-Analyse fertig (data/competitors/aktien_nachgerechnet/2026-12-07.md)"
-    },
-    {
-      "t": "2026-12-07T02:35:11+01:00",
-      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-07T02:34:40+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-12",
