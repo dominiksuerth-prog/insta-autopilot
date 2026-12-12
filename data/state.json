@@ -2442,10 +2442,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "rise-2612041406-5.jpg",
-        "rise-2612041406-3.jpg",
-        "rise-2612041406-1.jpg",
-        "anchor-laeufer.jpg"
+        "anchor-grat.jpg",
+        "rise-2611301126-2.jpg",
+        "rise-2611301126-6.jpg",
+        "rise-2611301605-0.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2699,6 +2699,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T12:56:21+01:00",
+      "msg": "Neu gerendert: Reel: Waking up is not rising."
+    },
     {
       "t": "2026-12-12T12:54:52+01:00",
       "msg": "Neu gerendert: Reel: A boundary is not cruelty."
@@ -3014,10 +3018,6 @@
     {
       "t": "2026-12-05T18:04:33+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
-    },
-    {
-      "t": "2026-12-05T13:37:24+01:00",
-      "msg": "Mythos: September-Effekt – Nasdaq 100: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-12",
