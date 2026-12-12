@@ -2441,10 +2441,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "rise-2611301605-2.jpg",
-        "anchor-laeufer.jpg",
-        "rise-2611301605-4.jpg",
-        "rise-2611301605-6.jpg"
+        "rise-2612041406-1.jpg",
+        "rise-2612041406-3.jpg",
+        "rise-2612041406-5.jpg",
+        "rise-2612041406-7.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2698,6 +2698,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:20:43+01:00",
+      "msg": "Neu gerendert: Reel: Waking up is not rising."
+    },
     {
       "t": "2026-12-12T13:19:04+01:00",
       "msg": "Neu gerendert: Reel: A boundary is not cruelty."
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-06T03:18:07+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-06T03:17:32+01:00",
-      "msg": "⚠️ @aktien_nachgerechnet: Vorproduktion fehlgeschlagen – Claude hat keine gültige Reel-Idee geliefert"
     }
   ],
   "last_autoplan": "2026-12-12",
