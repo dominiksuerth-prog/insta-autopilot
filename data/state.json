@@ -2480,10 +2480,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "alone-2612081050-2.jpg",
-        "alone-2612081050-3.jpg",
-        "alone-2612081050-4.jpg",
-        "alone-2612081050-5.jpg"
+        "anchor-regenfenster.jpg",
+        "anchor-strasse.jpg",
+        "anchor-bettkante.jpg",
+        "anchor-regenfenster.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2698,6 +2698,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-12T13:22:42+01:00",
+      "msg": "Neu gerendert: Reel: Your race will be quiet."
+    },
     {
       "t": "2026-12-12T13:20:43+01:00",
       "msg": "Neu gerendert: Reel: Waking up is not rising."
@@ -3013,10 +3017,6 @@
     {
       "t": "2026-12-06T20:16:53+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
-    },
-    {
-      "t": "2026-12-06T03:18:07+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-12",
