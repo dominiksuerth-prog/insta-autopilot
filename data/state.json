@@ -31,7 +31,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261116-1617-c4e5be": {
@@ -55,7 +55,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261116-1617-ed1fec": {
@@ -79,7 +79,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00",
+        "at": "2026-12-12T13:05:50+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -110,7 +110,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261117-1644-34fe87": {
@@ -135,7 +135,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00",
+        "at": "2026-12-12T13:05:50+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -164,7 +164,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261119-1630-122d99": {
@@ -187,7 +187,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00",
+        "at": "2026-12-12T13:05:50+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -224,7 +224,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00",
+        "at": "2026-12-12T13:05:50+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -259,7 +259,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-11T22:21:39+01:00",
+        "at": "2026-12-12T13:05:50+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -394,7 +394,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261120-1536-0a7b3b": {
@@ -420,7 +420,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261120-1536-2a4906": {
@@ -452,7 +452,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-11T22:21:39+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261120-1537-e188a7": {
@@ -733,7 +733,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-10T20:24:14+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261122-0930-4ddeff": {
@@ -871,7 +871,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-11T22:21:39+01:00"
+        "at": "2026-12-12T13:05:50+01:00"
       }
     },
     "20261122-1249-9329ff": {
@@ -2363,11 +2363,11 @@
         "no_clip": true
       },
       "format": "reel_obt",
-      "clip": null,
+      "clip": "onebetterthought_clip_20261210-2139-c72636.mp4",
       "stills": [
-        "anchor-bettkante.jpg",
-        "alone-2612041406-4.jpg",
-        "alone-2612041406-6.jpg"
+        "alone-2612041406-2.jpg",
+        "alone-2612081050-0.jpg",
+        "alone-2612081050-1.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2700,6 +2700,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-12T13:06:58+01:00",
+      "msg": "Neu gerendert: Reel: Won the wrong race."
+    },
+    {
       "t": "2026-12-12T13:04:03+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
     },
@@ -3014,10 +3018,6 @@
     {
       "t": "2026-12-05T18:33:54+01:00",
       "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 403: Application request limit reached"
-    },
-    {
-      "t": "2026-12-05T18:32:16+01:00",
-      "msg": "⚠️ @stehtdir.zu – Abo-Fallen erkennen und wieder rauskommen: Instagram-API-Fehler 400: User is performing too many actions"
     }
   ],
   "last_autoplan": "2026-12-12",
