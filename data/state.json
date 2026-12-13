@@ -2434,7 +2434,7 @@
       ],
       "video": "onebetterthought_20261210-2159-293ce1.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2159-293ce1.mp4",
-      "caption": "The morning you avoid is usually the one you needed most.\nWhat is the first thing you do before you've decided anything?\nSend this to someone who needs it tonight.\n#discipline #mornings #onebetterthought",
+      "caption": "Day 1/30 · one better thought a day.\n\nThe morning you avoid is usually the one you needed most.\nWhat is the first thing you do before you've decided anything?\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 2.\n\n#discipline #mornings #onebetterthought",
       "topic": "Reel: Waking up is not rising.",
       "script": [
         "Waking up is not rising.",
@@ -2454,10 +2454,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "rise-2612041406-1.jpg",
-        "rise-2612041406-3.jpg",
-        "rise-2612041406-5.jpg",
-        "rise-2612041406-7.jpg"
+        "anchor-laeufer.jpg",
+        "anchor-grat.jpg",
+        "rise-2611301126-2.jpg",
+        "rise-2611301126-6.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2771,6 +2771,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-13T12:41:05+01:00",
+      "msg": "Neu gerendert: Reel: Waking up is not rising."
+    },
     {
       "t": "2026-12-13T12:39:30+01:00",
       "msg": "Kommentar-Zettel gesendet: 2"
@@ -3086,10 +3090,6 @@
     {
       "t": "2026-12-10T11:50:44+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-10T11:47:16+01:00",
-      "msg": "⚠️ @aktien_nachgerechnet: Vorproduktion fehlgeschlagen – Claude hat keine gültige Reel-Idee geliefert"
     }
   ],
   "last_autoplan": "2026-12-13",
