@@ -328,7 +328,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -363,7 +363,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -485,7 +485,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261120-1537-b7da6e": {
@@ -515,7 +515,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261121-2013-8171b2": {
@@ -809,7 +809,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261122-1244-2dfe1a": {
@@ -841,7 +841,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261122-1246-eb1bf3": {
@@ -901,7 +901,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261123-0404-e54280": {
@@ -955,7 +955,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261124-0118-040898": {
@@ -985,7 +985,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1046,7 +1046,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261124-2034-11d33a": {
@@ -1101,7 +1101,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261126-0017-65462a": {
@@ -1156,7 +1156,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261127-0131-0cbd31": {
@@ -1260,7 +1260,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261128-0256-024270": {
@@ -1291,7 +1291,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261129-0058-49bd3d": {
@@ -1323,7 +1323,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261130-0508-3e3b11": {
@@ -1354,7 +1354,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261130-0510-f825d9": {
@@ -1410,7 +1410,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261130-1231-971a48": {
@@ -1448,12 +1448,13 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 92,
         "saved": 0,
         "shares": 0,
         "views": 101,
-        "total_interactions": 2
+        "total_interactions": 2,
+        "avg_watch_ms": 5781
       }
     },
     "20261130-2017-c238bd": {
@@ -1478,7 +1479,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1507,7 +1508,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1536,7 +1537,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1565,7 +1566,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1608,12 +1609,13 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 101,
         "saved": 0,
         "shares": 0,
         "views": 115,
-        "total_interactions": 2
+        "total_interactions": 2,
+        "avg_watch_ms": 5109
       }
     },
     "20261201-0747-f1cfd3": {
@@ -1669,12 +1671,13 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 23,
         "saved": 0,
         "shares": 0,
         "views": 25,
-        "total_interactions": 0
+        "total_interactions": 0,
+        "avg_watch_ms": 1824
       }
     },
     "20261201-0748-6818e9": {
@@ -1754,7 +1757,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1791,7 +1794,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261202-0521-e82e37": {
@@ -1831,12 +1834,13 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 7,
         "saved": 0,
         "shares": 0,
         "views": 7,
-        "total_interactions": 0
+        "total_interactions": 0,
+        "avg_watch_ms": 2969
       }
     },
     "20261203-0516-bb4bbe": {
@@ -1931,7 +1935,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00"
+        "at": "2026-12-13T19:23:06+01:00"
       }
     },
     "20261204-0635-aa8efb": {
@@ -1971,12 +1975,13 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 55,
         "saved": 0,
         "shares": 0,
         "views": 63,
-        "total_interactions": 1
+        "total_interactions": 1,
+        "avg_watch_ms": 3882
       }
     },
     "20261204-0639-0739a2": {
@@ -2055,7 +2060,7 @@
     },
     "20261207-0230-2ffb25": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-07T02:32:13.246244+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261207-0230-2ffb25/cover.jpg"
@@ -2075,7 +2080,9 @@
       "topic": "Duell: Deutsche Bank vs. Commerzbank – 5 Jahre",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-13T18:30:00+01:00"
+      "scheduled": "2026-12-13T18:30:00+01:00",
+      "media_id": "18115372355569532",
+      "published": "2026-12-13T19:23:52.235534+01:00"
     },
     "20261207-0232-9b10b8": {
       "channel": "aktien_nachgerechnet",
@@ -2380,17 +2387,18 @@
       "stats": {
         "likes": 4,
         "comments": 0,
-        "at": "2026-12-13T12:20:34+01:00",
+        "at": "2026-12-13T19:23:06+01:00",
         "reach": 103,
         "saved": 1,
         "shares": 0,
         "views": 112,
-        "total_interactions": 5
+        "total_interactions": 5,
+        "avg_watch_ms": 3975
       }
     },
     "20261210-2141-c5826a": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-10T21:42:14.231289+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2141-c5826a/cover.jpg"
@@ -2423,7 +2431,9 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-13T19:00:00+01:00"
+      "scheduled": "2026-12-13T19:00:00+01:00",
+      "media_id": "18086542889345867",
+      "published": "2026-12-13T19:24:30.787106+01:00"
     },
     "20261210-2159-293ce1": {
       "channel": "onebetterthought",
@@ -2772,6 +2782,14 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-13T19:24:31+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: A boundary is not cruelty."
+    },
+    {
+      "t": "2026-12-13T19:24:30+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: Deutsche Bank vs. Commerzbank – 5 Jahre"
+    },
+    {
       "t": "2026-12-13T12:48:28+01:00",
       "msg": "Neu gerendert: Reel: Their pace is not yours."
     },
@@ -3082,14 +3100,6 @@
     {
       "t": "2026-12-10T20:09:04+01:00",
       "msg": "⚠️ Fehler bei 'suggest_topics': Claude hat kein JSON geliefert"
-    },
-    {
-      "t": "2026-12-10T20:08:35+01:00",
-      "msg": "⚠️ Fehler bei 'suggest_topics': Claude hat kein JSON geliefert"
-    },
-    {
-      "t": "2026-12-10T20:08:08+01:00",
-      "msg": "Reel: Nobody sees the foundation.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-13",
