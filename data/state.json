@@ -2637,7 +2637,7 @@
       ],
       "video": "onebetterthought_20261211-0525-cbbcd5.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261211-0525-cbbcd5.mp4",
-      "caption": "The second attempt is always watched less than you fear.\nSend this to someone who needs it tonight.\n#startingagain #discipline #mindset",
+      "caption": "Day 4/30 · one better thought a day.\n\nThe second attempt is always watched less than you fear.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 5.\n\n#startingagain #discipline #mindset",
       "topic": "Reel: Starting again costs pride.",
       "script": [
         "Starting again costs pride.",
@@ -2657,9 +2657,9 @@
       "format": "reel_obt",
       "clip": "onebetterthought_clip_20261211-0525-cbbcd5.mp4",
       "stills": [
-        "anchor-boxer.jpg",
-        "anchor-haende.jpg",
-        "struggle-2611301126-1.jpg"
+        "struggle-2611301943-4.jpg",
+        "struggle-2611301943-5.jpg",
+        "struggle-2611301943-6.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2771,6 +2771,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-13T12:45:33+01:00",
+      "msg": "Neu gerendert: Reel: Starting again costs pride."
+    },
     {
       "t": "2026-12-13T12:44:06+01:00",
       "msg": "Neu gerendert: Reel: Intensity is not discipline."
@@ -3086,10 +3090,6 @@
     {
       "t": "2026-12-10T20:08:08+01:00",
       "msg": "Reel: You stopped believing yourself.: freigegeben"
-    },
-    {
-      "t": "2026-12-10T20:08:08+01:00",
-      "msg": "5 things you're grateful for, once a week: what changed: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-13",
