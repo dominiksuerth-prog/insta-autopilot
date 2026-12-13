@@ -282,7 +282,8 @@ def load_clip(path):
 MOVES = [((1.0, 1.07), (0, -1)), ((1.06, 1.0), (1, 0)), ((1.0, 1.08), (0, 0.5)), ((1.05, 1.0), (-1, 0))]
 
 
-def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", seed=1, cover_path=None, rain=False):
+def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", seed=1, cover_path=None, rain=False,
+           tag=None, outro=None):
     """lines: [{text, size?, gap?}] – stills: Bildpfade (eins pro Abschnitt) – clip: optional für den Schluss."""
     import soundfile as sf
     from scipy.signal import lfilter
@@ -353,6 +354,7 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
                          .resize((W, H), Image.BILINEAR), np.float32) - 128 for _ in range(6)]
     lut = np.clip(((np.arange(256) / 255) ** 1.12) * 255 * 1.04, 0, 255).astype(np.float32)
     f_hand = font("cinzel", 30, "Regular")
+    f_tag = font("cinzel", 38, "Regular")
     proc = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}",
                              "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast",
                              "-crf", "21", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
@@ -379,7 +381,12 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
                 phrase(layer, it["text"], -1.0 if first else it["t0"], 0.01 if first else it["dur"], tt,
                        font("serif", it.get("size", 90)),
                        color=int(245 * fade), y_center=0.28 if last else 0.30)
-        ImageDraw.Draw(layer).text((W / 2, H * 0.94), handle, font=f_hand, fill=120, anchor="mm")
+        dr = ImageDraw.Draw(layer)
+        dr.text((W / 2, H * 0.94), handle, font=f_hand, fill=120, anchor="mm")
+        if tag:     # Serien-Kennung ab dem ersten Bild (Grund zu folgen)
+            dr.text((W / 2, H * 0.09), tag, font=f_tag, fill=175, anchor="mm")
+        if outro and tt > total - 2.3:
+            dr.text((W / 2, H * 0.86), outro, font=f_tag, fill=int(215 * min(1.0, (tt - (total - 2.3)) / 0.4)), anchor="mm")
         small = layer.resize((W // 4, H // 4), Image.BILINEAR)
         shade = np.clip(np.asarray(small.filter(ImageFilter.GaussianBlur(12)).resize((W, H), Image.BILINEAR), np.float32) / 255 * 3, 0, 1)
         glow = np.asarray(small.filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BILINEAR), np.float32) * 0.25

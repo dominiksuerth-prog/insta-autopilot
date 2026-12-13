@@ -68,6 +68,11 @@ def notify(text):
 
 def handle_job(cfg, state, job):
     a = job.get("action")
+    if a == "engage_now":
+        from autopilot import engage
+        n = engage.daily(cfg, state, force=True)
+        log(state, f"Kommentar-Zettel gesendet: {n}")
+        return
     if a in ("approve", "unapprove", "reject", "edit"):
         msg = apply_decision(state, job)
         if msg:
@@ -111,10 +116,11 @@ def handle_job(cfg, state, job):
                   "no_clip": bool(idea.get("no_clip")), "caption": p.get("caption", ""),
                   # gespeicherten Clip wiederverwenden (keine neuen Kosten); nur mit "new_clip" wird ein neuer erzeugt
                   "clip": p.get("clip") or (None if job.get("new_clip") else f"{ch['id']}_clip_{pid}.mp4")}
-        f = obt_pipeline.build(cfg, ch, pid, script)
+        f = obt_pipeline.build(cfg, ch, pid, script,
+                               day=parse_dt(p["scheduled"]).date() if p.get("scheduled") else None)
         state = load_state()
         p = state["posts"][pid]
-        for k in ("video", "video_url", "cover", "urls", "stills", "clip", "check"):
+        for k in ("video", "video_url", "cover", "urls", "stills", "clip", "check", "caption"):
             if k in f:
                 p[k] = f[k]
         p.pop("error", None); p.pop("attempts", None)
@@ -295,8 +301,20 @@ def handle_message(cfg, msg):
                 when = parse_dt(p.get("scheduled"))
                 rows.append(f"{icon} {when.strftime('%d.%m. %H:%M') if when else '?'} {p['channel']}: {p['topic']}")
         tg_text("Geplant (✅ frei, 📝 Entwurf):\n" + ("\n".join(rows[:30]) if rows else "nichts geplant"))
+    elif text.startswith("/wunsch"):
+        rest = text[len("/wunsch"):].strip()
+        by = " ".join(w for w in rest.split() if w.startswith("@"))
+        what = " ".join(w for w in rest.split() if not w.startswith("@"))
+        if not what:
+            tg_text("So geht's: /wunsch Rheinmetall @name  (oder ohne @name)")
+            return
+        ch_id = next((c["id"] for c in cfg["channels"] if core.is_reel_channel(c)), None)
+        n = core.add_wish(load_state(), ch_id, what, by.split()[0] if by else "")
+        tg_text(f"Vorgemerkt: {what}{' (Wunsch von ' + by.split()[0] + ')' if by else ''}. "
+                f"Kommt ins nächste neu geplante Reel ({n} Wunsch/Wünsche in der Warteschlange).\n"
+                "Tipp: Antworte dem Kommentar kurz mit „Kommt im nächsten Reel!“ – dann folgt die Person eher.")
     elif text.startswith("/"):
-        tg_text("Planen, freigeben und Kanäle anlegen geht jetzt im Cockpit. Hier: /status")
+        tg_text("Planen, freigeben und Kanäle anlegen geht im Cockpit. Hier: /status, /wunsch <Aktie> @name")
 
 
 def poll_telegram(cfg, wait=0):
@@ -413,6 +431,11 @@ def tick(cfg, first):
         log(load_state(), m)
         notify(m)
     remind_drafts(cfg, load_state(), hours=int(cfg.get("remind_hours", 20)))
+    try:
+        from autopilot import engage
+        engage.daily(cfg, load_state())
+    except Exception as e:
+        print("Kommentar-Zettel fehlgeschlagen:", e)
     sync("autopilot: Status")
 
 

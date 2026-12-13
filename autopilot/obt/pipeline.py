@@ -1,3 +1,4 @@
+import re
 """@onebetterthought-Reels: Text von Claude, Bilder aus dem Archiv, Clip von Google, Stimme/Musik/Schnitt lokal."""
 import json, random, tempfile, time
 from pathlib import Path
@@ -104,7 +105,41 @@ def plan(cfg, ch, state, wish="", fmt=None):
             "caption": data.get("caption", "").strip(), "no_clip": no_clip}
 
 
-def build(cfg, ch, post_id, script):
+def series_info(ch, day):
+    """Serie „Day X / 30“ ab ch['series_start'] – jeder Tag eine Folge, danach nächste Staffel."""
+    import datetime as _dt
+    st = ch.get("series_start")
+    if not st or day is None:
+        return None
+    d = (day - _dt.date.fromisoformat(st)).days
+    if d < 0:
+        return None
+    n, season = d % 30 + 1, d // 30 + 1
+    return {"n": n, "season": season,
+            "tag": f"DAY {n} / 30" + (f"  ·  S{season}" if season > 1 else ""),
+            "outro": f"Day {n + 1} tomorrow." if n < 30 else "Season complete. New one tomorrow."}
+
+
+SHARE_LINE = "📩 Send this to someone who needs to hear it today."
+
+
+def series_caption(caption, si):
+    """Caption um Serien-Zeile, Folge-Grund und Teilen-Aufruf ergänzen (idempotent)."""
+    lines = [l for l in (caption or "").splitlines()
+             if not re.match(r"^Day \d+/30", l) and not l.startswith("Follow so you don't miss")
+             and not l.startswith("📩 Send this") and l.strip() != "Send this to someone who needs it tonight."]
+    tags = [l for l in lines if l.strip().startswith("#")]
+    body = [l for l in lines if not l.strip().startswith("#")]
+    while body and not body[-1].strip():
+        body.pop()
+    while body and not body[0].strip():
+        body.pop(0)
+    head = [f"Day {si['n']}/30 · one better thought a day.", ""] if si else []
+    foot = ["", SHARE_LINE] + ([f"Follow so you don't miss day {si['n'] + 1}."] if si and si["n"] < 30 else [])
+    return "\n".join(head + body + foot + ([""] + tags if tags else []))
+
+
+def build(cfg, ch, post_id, script, day=None):
     rng = random.Random(post_id)
     notes = []
     sizes = lambda i, n: 116 if i == n - 1 else (104 if i == 0 else 90)
@@ -157,8 +192,10 @@ def build(cfg, ch, post_id, script):
     name = f"{ch['id']}_{post_id}.mp4"
     tmp = Path(tempfile.gettempdir()) / name
     t0 = time.time()
+    si = series_info(ch, day)
     total = render.render(lines, stills, tmp, clip_path=clip_path, handle=ch["handle"], seed=rng.randint(1, 999),
-                          cover_path=out_dir / "cover.jpg", rain=script["mood"] == "alone")
+                          cover_path=out_dir / "cover.jpg", rain=script["mood"] == "alone",
+                          tag=si and si["tag"], outro=si and si["outro"])
     print(f"OBT-Reel gerendert in {time.time() - t0:.0f} s ({total:.1f} s lang): {name}")
     from ..aktien.pipeline import store_video, video_url
     store_video(tmp)
@@ -170,7 +207,7 @@ def build(cfg, ch, post_id, script):
         except Exception as e:
             print("Clip nicht gespeichert:", e)
     base = cfg["public_base_url"].rstrip("/")
-    caption = script["caption"] or "Send this to someone who needs it tonight."
+    caption = series_caption(script["caption"] or "", si)
     return {"urls": [f"{base}/{ch['id']}/{post_id}/cover.jpg"], "video": name, "video_url": video_url(name),
             "caption": caption, "topic": "Reel: " + script["lines"][0][:60], "script": script["lines"],
             "idea": dict({k: script[k] for k in ("format", "theme", "mood")}, no_clip=bool(script.get("no_clip"))),

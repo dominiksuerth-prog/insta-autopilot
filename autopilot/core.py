@@ -76,6 +76,16 @@ def get_token(ch):
 
 # ---------------------------------------------------------------- Themen
 
+def add_wish(state, ch_id, text, by=""):
+    """Zuschauer-Wunsch (z. B. Aktie aus einem Kommentar) vormerken – kommt ins nächste geplante Reel."""
+    by = by.strip()
+    if by and not by.startswith("@"):
+        by = "@" + by
+    state.setdefault("wishes", {}).setdefault(ch_id, []).append({"text": text.strip(), "by": by})
+    save_state(state)
+    return len(state["wishes"][ch_id])
+
+
 def next_topic(state, ch):
     topics_file = ROOT / "channels" / ch["id"] / "topics.txt"
     topics = [t.strip() for t in topics_file.read_text(encoding="utf-8").splitlines()
@@ -413,7 +423,7 @@ def obt_refill(cfg, log=print):
     library.refill(obt_pipeline._models()["image"], log=log)
 
 
-def build_post(cfg, ch, topic, hint="", state=None, kind=None):
+def build_post(cfg, ch, topic, hint="", state=None, kind=None, day=None):
     """Text mit Claude schreiben und Slides rendern (bzw. Aktien-Reel). Gibt (post_id, Datensatz) zurück."""
     post_id = now().strftime("%Y%m%d-%H%M") + "-" + uuid.uuid4().hex[:6]
     if kind in ("reel", "short") and is_obt(ch):
@@ -427,7 +437,7 @@ def build_post(cfg, ch, topic, hint="", state=None, kind=None):
             fields = obt_pipeline.remix(cfg, ch, st, rc[0], rc[1], post_id)
         else:
             script = obt_pipeline.plan(cfg, ch, st, wish, fmt=fmt)
-            fields = obt_pipeline.build(cfg, ch, post_id, script)
+            fields = obt_pipeline.build(cfg, ch, post_id, script, day=day)
         return post_id, {"channel": ch["id"], "status": "draft", "created": now().isoformat(), **fields}
     if kind == "quote" and is_obt(ch):
         from .obt import quote
@@ -473,7 +483,11 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
         kind = None
         if is_obt(ch):   # Reel-Tag: KI-Reel; sonst Foto mit Spruch aus der Bildbibliothek
             kind = "reel" if obt_reel_slot(ch, slot) else "short"   # jeden Tag ein Reel; Clip nur am Reel-Tag
-        if is_reel_channel(ch) or kind:
+        wish = None
+        if is_reel_channel(ch) and state.get("wishes", {}).get(ch["id"]):
+            wish = state["wishes"][ch["id"]].pop(0)          # Zuschauer-Wunsch aus den Kommentaren hat Vorrang
+            topic = wish["text"]
+        elif is_reel_channel(ch) or kind:
             try:
                 topic = next_topic(state, ch) if is_reel_channel(ch) else ""   # optionale Wunschliste in topics.txt
             except RuntimeError:
@@ -481,13 +495,16 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
         else:
             topic = next_topic(state, ch)
         try:
-            post_id, post = build_post(cfg, ch, topic, state=state, kind=kind)
+            post_id, post = build_post(cfg, ch, topic, state=state, kind=kind, day=slot.date())
         except Exception as e:
             if not kind:
                 raise
             print(f"{kind} nicht möglich, stattdessen Karussell:", e)
             post_id, post = build_post(cfg, ch, next_topic(state, ch), state=state)
             post.setdefault("check", []).insert(0, f"ℹ️ Geplant war {'ein KI-Reel' if kind == 'reel' else 'ein Kurz-Reel'}: {str(e)[:150]}")
+        if wish and wish.get("by"):
+            post["requested_by"] = wish["by"]
+            post["caption"] = f"🙋 Auf Wunsch von {wish['by']} – danke fürs Mitmachen!\n\n" + post.get("caption", "")
         post["scheduled"] = slot.isoformat()
         state["posts"][post_id] = post
         save_state(state)  # das Thema gilt erst jetzt als verbraucht
@@ -505,7 +522,8 @@ def regenerate_post(cfg, state, post_id, topic=None, hint=""):
         new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state)
     elif is_obt(ch):   # Sermon bleibt Sermon; Kurz-Reels, alte Fotos und Karussells werden zu Kurz-Reels
         k = "reel" if old.get("format") == "reel_obt" and (old.get("idea") or {}).get("format") == "sermon" else "short"
-        new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind=k)
+        new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind=k,
+                                 day=parse_dt(old["scheduled"]).date() if old.get("scheduled") else None)
     else:
         new_id, post = build_post(cfg, ch, topic or old["topic"], hint)
     post["scheduled"] = old.get("scheduled")
@@ -740,6 +758,15 @@ def refresh_stats(cfg, state, max_posts=30, every_hours=6, max_age_days=60):
             continue
         st = {"likes": info.get("like_count"), "comments": info.get("comments_count"),
               "at": t_now.isoformat(timespec="seconds")}
+        old_c = (p.get("stats") or {}).get("comments") or 0
+        if (st["comments"] or 0) > old_c:      # neue Kommentare -> schnell antworten (zählt für den Algorithmus)
+            try:
+                hint = ("\nAktien-Wunsch dabei? Antworte hier mit: /wunsch <Aktie> @name"
+                        if is_reel_channel(ch) else "")
+                tg_text(f"💬 {st['comments'] - old_c} neue(r) Kommentar(e) bei {ch['handle']}: {p.get('topic', '')}\n"
+                        f"{info.get('permalink') or p.get('permalink', '')}\nAm besten gleich antworten.{hint}")
+            except Exception as e:
+                print("Kommentar-Hinweis nicht gesendet:", e)
         if info.get("permalink"):
             p["permalink"] = info["permalink"]
         off = state.get("insights_off")
@@ -752,6 +779,14 @@ def refresh_stats(cfg, state, max_posts=30, every_hours=6, max_age_days=60):
                 for m in ins.get("data", []):
                     vals = m.get("values") or [{}]
                     st[m["name"]] = vals[0].get("value")
+                if p.get("video"):           # Reels: durchschnittliche Wiedergabezeit (zeigt, wo Leute abspringen)
+                    try:
+                        w = _ig_call("GET", _graph(cfg, f"/{p['media_id']}/insights"), metric="ig_reels_avg_watch_time",
+                                     access_token=token)
+                        for m in w.get("data", []):
+                            st["avg_watch_ms"] = (m.get("values") or [{}])[0].get("value")
+                    except Exception as e:
+                        print("Wiedergabezeit nicht verfügbar:", str(e)[:120])
             except Exception as e:
                 # z. B. fehlende Berechtigung instagram_manage_insights – dann nur Likes/Kommentare
                 print("Insights nicht verfügbar:", e)

@@ -138,23 +138,15 @@ def _params(idea):
 
 
 def comment_question(fmt, d, key):
-    """Eine Frage, die man in Sekunden beantworten kann – Kommentare zählen für Instagram am meisten."""
-    import hashlib
-    if fmt == "jahre":
-        name = reel.short_name(d["name"])
-        opts = [f"Hättest du {name} {d['years'][-1]} durchgehalten? Ja oder nein? 👇",
-                f"Überrascht dich das bei {name}? 👇",
-                "Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare 👇"]
-    elif fmt == "duell":
-        names = [l["name"] for l in d["lines"]]
-        best = max(d["lines"], key=lambda l: l["final"])["name"]
-        opts = [f"Team {' oder Team '.join(names)}? 👇",
-                f"Hättest du vorher auf {best} getippt? 👇",
-                "Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare 👇"]
-    else:
-        opts = ["Hast du an diese Börsenregel geglaubt? Ja oder nein? 👇",
-                "Welche Börsenweisheit soll ich als Nächstes prüfen? 👇"]
-    return opts[int(hashlib.sha1(key.encode()).hexdigest()[:6], 16) % len(opts)]
+    """Folge-Grund: Zuschauer wünschen sich die nächste Aktie – die wird wirklich nachgerechnet (Wunsch-Format)."""
+    if fmt == "duell":
+        return ("💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – "
+                "Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.")
+    if fmt == "mythos":
+        return ("💬 Welche Börsenregel soll ich als Nächstes prüfen? Schreib sie in die Kommentare – "
+                "Wünsche kommen ins nächste Reel. Folg mir, damit du das Ergebnis nicht verpasst.")
+    return ("💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – "
+            "Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.")
 
 
 def send_line(fmt, d):

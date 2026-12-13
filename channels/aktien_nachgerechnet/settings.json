@@ -16,5 +16,8 @@
   "autoplan_days": 7,
   "logos": true,
   "cta_hint": "",
-  "competitors_weekly": true
+  "competitors_weekly": true,
+  "engage_daily": true,
+  "engage_hour": 8,
+  "engage_count": 5
 }
