@@ -2738,7 +2738,7 @@
       ],
       "video": "onebetterthought_20261213-0418-d64a60.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261213-0418-d64a60.mp4",
-      "caption": "The person ahead of you started with things you cannot see.\nWhose pace have you been running lately?\nSend this to someone who needs it tonight.\n#runyourownrace #quietdiscipline #onebetterthought",
+      "caption": "Day 6/30 · one better thought a day.\n\nThe person ahead of you started with things you cannot see.\nWhose pace have you been running lately?\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 7.\n\n#runyourownrace #quietdiscipline #onebetterthought",
       "topic": "Reel: Their pace is not yours.",
       "script": [
         "Their pace is not yours.",
@@ -2761,7 +2761,7 @@
         "anchor-boxer.jpg",
         "anchor-haende.jpg",
         "struggle-2611301126-1.jpg",
-        "struggle-2611301126-5.jpg"
+        "anchor-boxer.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2771,6 +2771,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-13T12:48:28+01:00",
+      "msg": "Neu gerendert: Reel: Their pace is not yours."
+    },
     {
       "t": "2026-12-13T12:47:04+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
@@ -3086,10 +3090,6 @@
     {
       "t": "2026-12-10T20:08:08+01:00",
       "msg": "Reel: Nobody sees the foundation.: freigegeben"
-    },
-    {
-      "t": "2026-12-10T20:08:08+01:00",
-      "msg": "Writing down gratitude, then exercising more? The study.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-13",
