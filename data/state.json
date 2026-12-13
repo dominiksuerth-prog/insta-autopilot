@@ -2551,7 +2551,7 @@
       ],
       "video": "onebetterthought_20261210-2207-1c7df4.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261210-2207-1c7df4.mp4",
-      "caption": "Small and daily weighs more than large and rare.\nWhat could you repeat tomorrow without waiting to feel ready?\nSend this to someone who needs it tonight.\n#consistency #discipline #onebetterthought",
+      "caption": "Day 2/30 · one better thought a day.\n\nSmall and daily weighs more than large and rare.\nWhat could you repeat tomorrow without waiting to feel ready?\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 3.\n\n#consistency #discipline #onebetterthought",
       "topic": "Reel: Intensity is not discipline.",
       "script": [
         "Intensity is not discipline.",
@@ -2571,10 +2571,10 @@
       "format": "reel_obt",
       "clip": null,
       "stills": [
-        "anchor-boxer.jpg",
-        "anchor-haende.jpg",
-        "struggle-2611301126-1.jpg",
-        "anchor-boxer.jpg"
+        "struggle-2611301943-0.jpg",
+        "struggle-2611301943-1.jpg",
+        "struggle-2611301943-2.jpg",
+        "struggle-2611301943-3.jpg"
       ],
       "recycled_from": null,
       "ai_generated": true,
@@ -2771,6 +2771,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-13T12:44:06+01:00",
+      "msg": "Neu gerendert: Reel: Intensity is not discipline."
+    },
     {
       "t": "2026-12-13T12:42:36+01:00",
       "msg": "Neu gerendert: Reel: Your race will be quiet."
@@ -3086,10 +3090,6 @@
     {
       "t": "2026-12-10T20:08:08+01:00",
       "msg": "5 things you're grateful for, once a week: what changed: freigegeben"
-    },
-    {
-      "t": "2026-12-10T20:08:08+01:00",
-      "msg": "Stress isn't always the enemy: the GRE study: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-13",
