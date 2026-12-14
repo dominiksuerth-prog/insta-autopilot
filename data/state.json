@@ -2818,10 +2818,53 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-21T18:30:00+01:00"
+    },
+    "20261214-0917-4501a9": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-14T09:19:00.353658+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261214-0917-4501a9/cover.jpg"
+      ],
+      "video": "onebetterthought_20261214-0917-4501a9.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261214-0917-4501a9.mp4",
+      "caption": "Day 7/30 · one better thought a day.\n\nThe smallest promise you break is the one you remember longest.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 8.\n\n#selfdiscipline #keepyourword #onebetterthought",
+      "topic": "Reel: You don't trust yourself.",
+      "script": [
+        "You don't trust yourself.",
+        "Not because you're weak. Because you keep breaking your word.",
+        "Small promises, quietly broken. Nobody saw. You did.",
+        "Each one teaches you: my word is just noise.",
+        "So make a promise small enough to keep.",
+        "Then keep it, even when nobody checks.",
+        "Trust is not a feeling. It is a record."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "keeping promises to yourself",
+        "mood": "struggle",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "anchor-boxer.jpg",
+        "anchor-haende.jpg",
+        "struggle-2611301126-1.jpg",
+        "struggle-2611301126-5.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-21T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-14T09:19:00+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-14T09:17:12+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -3137,10 +3180,6 @@
     {
       "t": "2026-12-10T20:13:25+01:00",
       "msg": "Neu geschrieben: Reel: Anger always wants an audience."
-    },
-    {
-      "t": "2026-12-10T20:09:53+01:00",
-      "msg": "⚠️ @onebetterthought – Reel: Their pace is not yours.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     }
   ],
   "last_autoplan": "2026-12-14",
