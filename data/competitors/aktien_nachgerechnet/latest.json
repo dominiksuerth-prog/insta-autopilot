@@ -1,86 +1,86 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-14",
  "profiles": [
   {
    "username": "finanzfluss",
    "name": "finanzfluss",
    "bio": "🤝 Wir helfen dir, mehr aus deinem Geld zu machen\n👥 +1,6 Mio. YouTube, Spiegel Bestseller #1\n⬇️ Finde die richtigen Finanzprodukte: Konto, Depot uvm.",
-   "followers": 725549,
-   "media_count": 4373,
-   "posts_per_week": 25.5,
+   "followers": 727229,
+   "media_count": 4406,
+   "posts_per_week": 28.0,
    "format_mix": {
-    "Bild": 5,
-    "Reel": 31,
-    "Karussell": 4
+    "Reel": 33,
+    "Bild": 2,
+    "Karussell": 5
    },
    "er_by_format": {
-    "Bild": 0.22,
     "Reel": 0.22,
-    "Karussell": 0.6
+    "Bild": 0.21,
+    "Karussell": 0.16
    },
-   "er_median": 0.15,
-   "avg_caption_len": 416,
-   "avg_hashtags": 2.6,
+   "er_median": 0.18,
+   "avg_caption_len": 494,
+   "avg_hashtags": 2.3,
    "top": [
     {
-     "format": "Karussell",
-     "likes": 12913,
-     "comments": 42,
-     "er": 1.79,
-     "date": "2026-12-02",
-     "permalink": "https://www.instagram.com/p/Dgcj-FaJUUS/",
-     "caption": "🤍 Warren Buffett ist im Alter von 96 Jahren verstorben. Mit ihm verliert die Finanzwelt einen der erfolgreichsten Investoren aller Zeiten.\n\nEr hat gezeigt, dass erfolgreiches Investieren vor allem Geduld, Disziplin und einen langfristigen Blick erfordert. Trotz seines enormen Erfolgs blieb er stets bescheiden und freundlich.\n\nIn diesem Beitrag erinnern wir an zehn seiner schönsten Zitate, deren Botschaften weit über die Börse hinausgehen.",
-     "caption_len": 442,
+     "format": "Reel",
+     "likes": 5735,
+     "comments": 77,
+     "er": 0.8,
+     "date": "2026-12-12",
+     "permalink": "https://www.instagram.com/reel/Dg2JoMNBThI/",
+     "caption": "Marktgeflüster ist ein wöchentlicher Finanz- und Wirtschaftspodcast von Thomas Kehl und dem Finanzprofessor Dr. Holger Graf. In den Folgen besprechen sie Themen wie Börsenentwicklungen, ETFs, Krypto und Zinsen auf unterhaltsame und lehrreiche Weise. Neue Folgen erscheinen samstags. Sie können die aktuelle Folge überall hören, wo es Podcasts gibt.",
+     "caption_len": 348,
      "hashtags": 0,
-     "rel": 12.34
+     "rel": 4.44
     },
     {
      "format": "Reel",
-     "likes": 6778,
-     "comments": 34,
-     "er": 0.94,
-     "date": "2026-12-02",
-     "permalink": "https://www.instagram.com/reel/Dgc_dxJzClY/",
-     "caption": "Warren Buffett ist verstorben.\n\nMit 11 kaufte er seine erste Aktie, mit Anfang 30 war er Millionär. Aus einer maroden Textilfabrik machte er Berkshire Hathaway, eine der wertvollsten Firmen der Welt. Über 95 % seines Vermögens entstand erst nach seinem 65. Geburtstag, dank Geduld und Zinseszins. Trotzdem blieb er bescheiden, wohnte bis zuletzt im selben Haus in Omaha und gibt den Großteil seines Vermögens für gute Zwecke weiter.\n\nWas nimmst du aus seinem Leben mit?\n\n#warrenbuffett #berkshirehathaway #investieren #aktien #börse #geldanlage #zinseszins #finanzfluss",
-     "caption_len": 569,
-     "hashtags": 8,
-     "rel": 6.48
-    },
-    {
-     "format": "Reel",
-     "likes": 4732,
-     "comments": 34,
-     "er": 0.66,
-     "date": "2026-11-28",
-     "permalink": "https://www.instagram.com/reel/DgR47nSh8CB/",
-     "caption": "30er Hebel, 180er Puls\n\n 🎙️ Zwei Ex-Investmentbanker, der eine Finanzprofessor, der andere Unternehmer, sprechen jede Woche über Finanzen, Börse, Wirtschaft und Karriere. Anekdotisch, humorvoll und lehrreich.",
-     "caption_len": 208,
+     "likes": 3840,
+     "comments": 252,
+     "er": 0.56,
+     "date": "2026-12-04",
+     "permalink": "https://www.instagram.com/reel/DgiNOzzheuk/",
+     "caption": "Goldgräberstimmung bei den Versicherern?\n\n 🎙️ Zwei Ex-Investmentbanker, der eine Finanzprofessor, der andere Unternehmer, sprechen jede Woche über Finanzen, Börse, Wirtschaft und Karriere. Anekdotisch, humorvoll und lehrreich.",
+     "caption_len": 226,
      "hashtags": 0,
-     "rel": 4.55
+     "rel": 3.11
     },
     {
      "format": "Reel",
-     "likes": 2167,
-     "comments": 2194,
-     "er": 0.6,
-     "date": "2026-12-01",
-     "permalink": "https://www.instagram.com/reel/DgZnpIrSue3/",
-     "caption": "🎄 Adventskalender Türchen 1 🎄\n\n🎁 Hinter jedem Türchen wartet ein Amazon-Gutschein auf euch. Heute habt ihr die Chance auf einen Amazon-Gutschein im Wert von 10 €! ✨\n\n🎄 So nimmst du teil:\n❤️ Like diesen Beitrag.\n⭐ Folge unserem Instagram-Account finanzfluss.\n🪙 Schätze, wie viel Geld sich im Glas befindet, und schreibe deinen Tipp in die Kommentare.\n👯 Markiere einen Freund oder eine Freundin in den Kommentaren.\n\n🏆 Wer den genauen Betrag errät, gewinnt!\n\n🎅🏼 Der Gewinner oder die Gewinnerin wird in unserer Instagram-Story bekannt gegeben.\n\nWir wünschen viel Glück beim Schätzen! 🍀\n\nTeilnahme ab 18 ",
-     "caption_len": 900,
+     "likes": 1603,
+     "comments": 2246,
+     "er": 0.53,
+     "date": "2026-12-06",
+     "permalink": "https://www.instagram.com/reel/Dgmf5UyPGJS/",
+     "caption": "🎄 Türchen 6: Schätz das Geld im Glas & gewinn 60 €! So machst du mit 👇\n\n❤️ Like diesen Beitrag.\n⭐ Folge unserem Instagram-Account finanzfluss.\n🪙 Schätze, wie viel Geld sich im Glas befindet, und schreibe deinen Tipp in die Kommentare.\n👯 Markiere einen Freund oder eine Freundin in den Kommentaren.\n\n🏆 Wer den genauen Betrag errät, gewinnt einen 60-€-Amazon-Gutschein!\n\n🎅🏼 Der Gewinner oder die Gewinnerin wird in unserer Instagram-Story bekannt gegeben.\n\nWir wünschen viel Glück beim Schätzen! 🍀\n\nTeilnahme ab 18 Jahren mit Wohnsitz in Deutschland. Das Türchen bleibt offen, bis jemand den Betrag err",
+     "caption_len": 813,
      "hashtags": 0,
-     "rel": 4.14
+     "rel": 2.94
     },
     {
      "format": "Reel",
-     "likes": 1585,
-     "comments": 1789,
-     "er": 0.47,
+     "likes": 1636,
+     "comments": 1838,
+     "er": 0.48,
      "date": "2026-12-04",
      "permalink": "https://www.instagram.com/reel/DghWDeXT972/",
      "caption": "🎄 Türchen 4: Schätz das Geld im Glas & gewinn 40 €! So machst du mit 👇\n\n❤️ Like diesen Beitrag.\n⭐ Folge unserem Instagram-Account finanzfluss.\n🪙 Schätze, wie viel Geld sich im Glas befindet, und schreibe deinen Tipp in die Kommentare.\n👯 Markiere einen Freund oder eine Freundin in den Kommentaren.\n\n🏆 Wer den genauen Betrag errät, gewinnt einen 40-€-Amazon-Gutschein!\n\n🎅🏼 Der Gewinner oder die Gewinnerin wird in unserer Instagram-Story bekannt gegeben.\n\nWir wünschen viel Glück beim Schätzen! 🍀\n\nTeilnahme ab 18 Jahren mit Wohnsitz in Deutschland. Das Türchen bleibt offen, bis jemand den Betrag err",
      "caption_len": 813,
      "hashtags": 0,
-     "rel": 3.24
+     "rel": 2.67
+    },
+    {
+     "format": "Reel",
+     "likes": 1409,
+     "comments": 1447,
+     "er": 0.39,
+     "date": "2026-12-07",
+     "permalink": "https://www.instagram.com/reel/DgpESdvz4jV/",
+     "caption": "🎄 Türchen 7: Schätz das Geld im Glas & gewinn 70 €! So machst du mit 👇\n\n❤️ Like diesen Beitrag.\n⭐ Folge unserem Instagram-Account finanzfluss.\n🪙 Schätze, wie viel Geld sich im Glas befindet, und schreibe deinen Tipp in die Kommentare.\n👯 Markiere einen Freund oder eine Freundin in den Kommentaren.\n\n🏆 Wer den genauen Betrag errät, gewinnt einen 70-€-Amazon-Gutschein!\n\n🎅🏼 Der Gewinner oder die Gewinnerin wird in unserer Instagram-Story bekannt gegeben.\n\nWir wünschen viel Glück beim Schätzen! 🍀\n\nTeilnahme ab 18 Jahren mit Wohnsitz in Deutschland. Das Türchen bleibt offen, bis jemand den Betrag err",
+     "caption_len": 813,
+     "hashtags": 0,
+     "rel": 2.17
     }
    ]
   },
@@ -88,38 +88,38 @@
    "username": "professorfinanzen",
    "name": "Ibo Ahmiane",
    "bio": "Ich bring dir bei, was dir die Schule nie beigebracht hat: Investieren & Struktur, Schritt für Schritt.\n↓ Mein neues Buch",
-   "followers": 674396,
-   "media_count": 2367,
-   "posts_per_week": 16.5,
+   "followers": 674908,
+   "media_count": 2372,
+   "posts_per_week": 13.3,
    "format_mix": {
     "Reel": 34,
     "Karussell": 3,
     "Bild": 3
    },
    "er_by_format": {
-    "Reel": 0.04,
-    "Karussell": 0.11,
+    "Reel": 0.07,
+    "Karussell": 0.12,
     "Bild": 0.14
    },
    "er_median": 0.04,
-   "avg_caption_len": 564,
+   "avg_caption_len": 530,
    "avg_hashtags": 1.6,
    "top": [
     {
      "format": "Reel",
-     "likes": 2051,
-     "comments": 112,
-     "er": 0.32,
+     "likes": 4184,
+     "comments": 193,
+     "er": 0.65,
      "date": "2026-12-06",
      "permalink": "https://www.instagram.com/reel/DgnXQYsCx9y/",
      "caption": "Wie viele Sprachen sprichst du? 🌍\n\nIch finde, Sprachen zu lernen ist eine der besten Investitionen, die du in dich selbst tätigen kannst.\n\nSie öffnen dir Türen, schaffen neue Möglichkeiten und verbinden dich mit Menschen und Kulturen auf der ganzen Welt.\n\nNicht jede Investition muss finanziell sein. Manche machen dich auf eine ganz andere Art reicher. ❤️\n\nSchreib in die Kommentare, welche Sprachen du sprichst!",
      "caption_len": 413,
      "hashtags": 0,
-     "rel": 8.0
+     "rel": 16.25
     },
     {
      "format": "Bild",
-     "likes": 1591,
+     "likes": 1609,
      "comments": 36,
      "er": 0.24,
      "date": "2026-11-24",
@@ -130,20 +130,32 @@
      "rel": 6.0
     },
     {
+     "format": "Reel",
+     "likes": 1381,
+     "comments": 48,
+     "er": 0.21,
+     "date": "2026-12-07",
+     "permalink": "https://www.instagram.com/reel/DgqFbh-inrQ/",
+     "caption": "Marrakesch ist längst mehr als nur ein Urlaubsziel! 🇲🇦📈\n\nWer heute durch die Stadt läuft, merkt schnell, wie viel sich hier verändert. Neue Immobilienprojekte, moderne Infrastruktur, internationale Investoren und eine wachsende Tourismusbranche.\n\nWährend viele Marrakesch noch ausschließlich mit Urlaub verbinden, entstehen hier zunehmend wirtschaftliche Chancen.\n\nIch finde es unglaublich spannend, diese Entwicklung vor Ort mitzuerleben.\n\nWie seht ihr die wirtschaftliche Zukunft Marokkos? 🇲🇦\n\n#Marokko #Marrakesch",
+     "caption_len": 516,
+     "hashtags": 2,
+     "rel": 5.25
+    },
+    {
      "format": "Karussell",
-     "likes": 1288,
+     "likes": 1387,
      "comments": 7,
-     "er": 0.19,
+     "er": 0.21,
      "date": "2026-11-28",
      "permalink": "https://www.instagram.com/p/DgTBtq-DhZp/",
      "caption": "Etwas zu kritisieren ist leichter, als selbst etwas aufzubauen.\n\nÜber Risiken zu sprechen ist einfacher, als selbst welche einzugehen. Über Probleme zu diskutieren ist bequemer, als sie zu lösen.\n\nWer etwas aufbaut, trägt Verantwortung, macht Fehler, erlebt Rückschläge und muss trotzdem weitermachen.\n\nNicht jeder, der eine Meinung hat, hat auch die Erfahrung, auf der diese Meinung beruhen sollte.\n\nHör auf Menschen, die selbst etwas aufgebaut haben. Sei offen für konstruktive Kritik, aber lass dich niemals von der Angst anderer Menschen in deinen Möglichkeiten begrenzen.\n\nAm Ende verändern nich",
      "caption_len": 676,
      "hashtags": 0,
-     "rel": 4.75
+     "rel": 5.25
     },
     {
      "format": "Bild",
-     "likes": 1078,
+     "likes": 1084,
      "comments": 58,
      "er": 0.17,
      "date": "2026-11-23",
@@ -152,18 +164,6 @@
      "caption_len": 403,
      "hashtags": 1,
      "rel": 4.25
-    },
-    {
-     "format": "Karussell",
-     "likes": 639,
-     "comments": 27,
-     "er": 0.1,
-     "date": "2026-11-30",
-     "permalink": "https://www.instagram.com/p/DgXPVlxDj3r/",
-     "caption": "",
-     "caption_len": 0,
-     "hashtags": 0,
-     "rel": 2.5
     }
    ]
   },
@@ -171,82 +171,82 @@
    "username": "deraktionaer",
    "name": "DER AKTIONÄR | Aktien | Börse | News",
    "bio": "🇩🇪 Deutschlands führendes Börsenmagazin seit 1996\n🚀 Experten für Aktien, Börse & Trends\n💡 Starke Empfehlungen & Investmentideen ⤵️",
-   "followers": 334000,
-   "media_count": 8325,
-   "posts_per_week": 23.3,
+   "followers": 334051,
+   "media_count": 8377,
+   "posts_per_week": 25.5,
    "format_mix": {
-    "Reel": 11,
-    "Karussell": 21,
-    "Bild": 8
+    "Karussell": 19,
+    "Reel": 12,
+    "Bild": 9
    },
    "er_by_format": {
-    "Reel": 0.21,
-    "Karussell": 0.23,
-    "Bild": 0.38
+    "Karussell": 0.26,
+    "Reel": 0.12,
+    "Bild": 0.19
    },
-   "er_median": 0.2,
-   "avg_caption_len": 1257,
-   "avg_hashtags": 0.2,
+   "er_median": 0.17,
+   "avg_caption_len": 1198,
+   "avg_hashtags": 0.1,
    "top": [
     {
-     "format": "Reel",
-     "likes": 2901,
-     "comments": 525,
-     "er": 1.03,
-     "date": "2026-11-26",
-     "permalink": "https://www.instagram.com/reel/DgMgT5io4Sk/",
-     "caption": "XPeng hat am 25. November auf seinem AI Day in Guangzhou seine Pläne für Physical AI vorgestellt, also KI, die sich in der echten Welt bewegt und handelt. Im Mittelpunkt stand der humanoide Roboter IRON, der im Vorjahr schon einmal zu sehen war. Diesmal zeigte XPeng die aktuelle Version, die ohne Fernsteuerung auf die Bühne kam und einen Vortrag auf Englisch und Chinesisch hielt. Anschließend nahm IRON ein Mikrofon und beantwortete Fragen aus dem Publikum. Der Auftritt lief nicht immer glatt: Laut Berichten wirkte der Roboter bei manchen Antworten unsicher und fiel den Fragenden gelegentlich i",
-     "caption_len": 1629,
-     "hashtags": 0,
-     "rel": 5.15
-    },
-    {
      "format": "Karussell",
-     "likes": 2564,
-     "comments": 198,
-     "er": 0.83,
-     "date": "2026-12-01",
-     "permalink": "https://www.instagram.com/p/DgZqGVBoGYy/",
-     "caption": "Das Werk, in dem früher der Smart gebaut wurde, gehört derzeit noch dem britischen Hersteller Ineos Automotive, mit dem sich BYD aktuell in exklusiven Kaufverhandlungen befindet. Ziel von BYD ist es, den Standort mit Investitionen in Höhe mehrerer Hundert Millionen Euro zu einem zentralen europäischen Produktionshub auszubauen. Laut Berichten der französischen Wirtschaftszeitung Les Echos soll dort ab 2027 ein völlig neues Plug-in-Hybrid-SUV vom Band laufen, das speziell für Europa entwickelt wurde und bisher nirgendwo sonst auf der Welt gefertigt wird. Bereits im ersten Jahr sollen rund 20.00",
-     "caption_len": 2156,
+     "likes": 1917,
+     "comments": 255,
+     "er": 0.65,
+     "date": "2026-12-09",
+     "permalink": "https://www.instagram.com/p/DgumIt4CPL2/",
+     "caption": "Bitcoin hat in der vergangenen Woche massiv an Wert verloren: Innerhalb weniger Tage ging es um 20.000 US-Dollar nach unten – von 61.000 auf 41.000 US-Dollar. Der Kryptomarkt ist volatil, doch ein Rücksetzer dieser Größenordnung hat viele auf dem falschen Fuß erwischt. Jetzt wird es spannend: Wie ist der Absturz einzuordnen? Wie wahrscheinlich ist eine weitere Korrektur – und könnten sich bereits Kaufkurse ergeben? \n\nChefkorrespondentin Johanna Krämer und Krypto-Experte Oliver Michel von der tokentus investment AG ordnen die Lage im neuen Interview auf YouTube ein.",
+     "caption_len": 571,
      "hashtags": 0,
-     "rel": 4.15
+     "rel": 3.94
     },
     {
      "format": "Bild",
-     "likes": 2448,
-     "comments": 139,
-     "er": 0.77,
-     "date": "2026-11-26",
-     "permalink": "https://www.instagram.com/p/DgMoF9ul3qH/",
-     "caption": "SpaceX verschenkt eigene Aktien an Amerikas Kinder: Der Raumfahrt- und KI-Konzern will jedem derzeit aktiven Trump Account eine neu ausgegebene Stammaktie der Klasse A zuteilen, Firmenchef Elon Musk legt aus seinem Bestand dieselbe Zahl obendrauf. Je Konto wären das zwei Aktien.\n\nTrump Accounts sind steuerbegünstigte Anlagekonten für amerikanische Kinder, gestartet am 4. Juli. Kinder der Jahrgänge 2025 bis 2028 erhalten 1.000 Dollar Startgeld vom US-Finanzministerium, Familie, Freunde und Arbeitgeber dürfen zusammen bis zu 5.000 Dollar im Jahr einzahlen. Laut Weißem Haus sind knapp 70 Millione",
-     "caption_len": 1959,
-     "hashtags": 0,
-     "rel": 3.85
-    },
-    {
-     "format": "Bild",
-     "likes": 2365,
-     "comments": 41,
-     "er": 0.72,
-     "date": "2026-12-02",
-     "permalink": "https://www.instagram.com/p/DgcAS43jHZl/",
-     "caption": "Warren Buffett war als das „Orakel von Omaha“ nicht nur eine Ikone der Wall Street, sondern prägte mit seinem Value-Investing-Ansatz ganze Generationen von Anlegern. Nun ist der Börsenstar im Alter von 96 Jahren verstorben, wie seine Investmentholding Berkshire Hathaway mitteilte. \n\nÜber Jahrzehnte hinweg gehörte Buffett zu den erfolgreichsten Investoren der Welt. Sein Gespür für unterbewertete Unternehmen, seine langfristige Anlagestrategie und seine oft pointierten Börsenweisheiten machten ihn zu einer Legende an den Finanzmärkten.\n\nSeine Bilanz sucht ihresgleichen: In rund sechs Jahrzehnten",
-     "caption_len": 1424,
-     "hashtags": 0,
-     "rel": 3.6
-    },
-    {
-     "format": "Bild",
-     "likes": 1487,
-     "comments": 1,
-     "er": 0.45,
+     "likes": 1669,
+     "comments": 3,
+     "er": 0.5,
      "date": "2026-12-04",
      "permalink": "https://www.instagram.com/p/Dghmc9wDVUo/",
      "caption": "R.I.P. #WarrenBuffett",
      "caption_len": 21,
      "hashtags": 1,
-     "rel": 2.25
+     "rel": 3.03
+    },
+    {
+     "format": "Karussell",
+     "likes": 1474,
+     "comments": 42,
+     "er": 0.45,
+     "date": "2026-12-10",
+     "permalink": "https://www.instagram.com/p/DgwnsyCEZs9/",
+     "caption": "Im Nervenspiel um den verspäteten Quartalsbericht zieht Nvidia fast in letzter Minute den Kopf aus der Schlinge. \n\nDas Finanzteam von Nvidia arbeitete bis tief in die Nacht, um den ersten Bilanzverzug seit zwanzig Jahren abzuwenden. Das Pflichtdokument liegt nun offiziell vor. Die Erleichterung an der Wall Street ist greifbar: Im nachbörslichen Handel legte die Aktie um über zwei Prozent zu.\n\nDie nachträglichen Korrekturen an den Geschäftszahlen bleiben zwar aus, doch der Prüfbericht liest sich wie ein Scherbenhaufen. Nvidia räumt gravierende Mängel bei den internen Kontrollen ein. Die Führung",
+     "caption_len": 2021,
+     "hashtags": 0,
+     "rel": 2.73
+    },
+    {
+     "format": "Karussell",
+     "likes": 1463,
+     "comments": 46,
+     "er": 0.45,
+     "date": "2026-12-07",
+     "permalink": "https://www.instagram.com/p/DgpEP6tF1G_/",
+     "caption": "Nach dem steilen Ausverkauf der vergangenen Tage fasst der Kryptomarkt wieder Tritt. Eine Klarstellung aus der KI-Branche nimmt den Anlegern die Angst vor einem sofortigen Sicherheitskollaps.\n\nBitcoin legt am Montagmorgen um vier Prozent zu und handelt wieder bei rund 48.250 Dollar. Nach sieben verlustreichen Tagen ist das ein erstes Lebenszeichen. In der Vorwoche war der Kurs um rund 23 Prozent auf 46.300 Dollar gefallen, im Tief lag er bei 40.844 Dollar. Es war der schärfste Wochenverlust seit dem Zusammenbruch des Krypto-Hedgefonds Three Arrows Capital im Juni 2022.\n\nAuslöser war die Sorge ",
+     "caption_len": 1844,
+     "hashtags": 0,
+     "rel": 2.73
+    },
+    {
+     "format": "Reel",
+     "likes": 1253,
+     "comments": 113,
+     "er": 0.41,
+     "date": "2026-12-04",
+     "permalink": "https://www.instagram.com/reel/DghJTr9IgDM/",
+     "caption": "Elon Musk bleibt trotz Bitcoin-Crash optimistisch!\n\nAuf der gestrigen Tesla-Hauptversammlung wurde Elon Musk aus dem Publikum auf den jüngsten Bitcoin-Crash angesprochen und gefragt, ob er die aktuellen Kurse zum Nachkauf nutzen würde.\n\n„Ich muss wohl vorsichtig sein, wenn es darum geht, Anlageempfehlungen zu geben. Aber ich denke, dass Bitcoin langfristig eine gute Zukunft hat“, so Musk.\n\nZudem hob der Tesla-Chef die bewusst konzipierte Knappheit der Kryptowährung hervor: „Bitcoin ist ein extrem gutes Beispiel für technologisch geschaffene Knappheit.“\n\nIn den vergangenen zwei Tagen geriet Bit",
+     "caption_len": 796,
+     "hashtags": 0,
+     "rel": 2.48
     }
    ]
   },
@@ -254,82 +254,82 @@
    "username": "aktienmitkopf",
    "name": "Nicolas Barghoorn",
    "bio": "Ich liebe Aktien  🗽",
-   "followers": 136159,
-   "media_count": 2640,
-   "posts_per_week": 2.9,
+   "followers": 134445,
+   "media_count": 2643,
+   "posts_per_week": 3.0,
    "format_mix": {
     "Reel": 25,
-    "Karussell": 4,
-    "Bild": 11
+    "Bild": 11,
+    "Karussell": 4
    },
    "er_by_format": {
-    "Reel": 1.39,
-    "Karussell": 0.7,
-    "Bild": 1.24
+    "Reel": 1.44,
+    "Bild": 2.34,
+    "Karussell": 0.74
    },
-   "er_median": 0.6,
-   "avg_caption_len": 252,
+   "er_median": 0.64,
+   "avg_caption_len": 258,
    "avg_hashtags": 0.2,
    "top": [
     {
      "format": "Reel",
-     "likes": 26558,
-     "comments": 1460,
-     "er": 20.58,
+     "likes": 26714,
+     "comments": 1461,
+     "er": 20.96,
      "date": "2026-10-21",
      "permalink": "https://www.instagram.com/reel/Dev3klgMmBT/",
      "caption": "Linke müssen die Mieten erhöhen 🤣🤣🤣",
      "caption_len": 35,
      "hashtags": 0,
-     "rel": 34.02
+     "rel": 32.75
     },
     {
      "format": "Bild",
-     "likes": 4701,
-     "comments": 357,
-     "er": 3.71,
+     "likes": 17372,
+     "comments": 510,
+     "er": 13.3,
+     "date": "2026-12-10",
+     "permalink": "https://www.instagram.com/p/DgxxtN1ouIG/",
+     "caption": "Immer schön langfristig denken 🤩🚀 erstes Ministerium wurde gestrichen! Nun folgte heute die Haushaltssperre durch den neuen Finanzminister Peter Kurth! Denn Sachsen-Anhalt ist leider chronisch überschuldet durch Vorgänger-Regierungen! Habt ihr die Wahl am Dienstag verfolgt? Herzlichen Glückwunsch an ulrich_siegmund",
+     "caption_len": 316,
+     "hashtags": 0,
+     "rel": 20.78
+    },
+    {
+     "format": "Bild",
+     "likes": 4698,
+     "comments": 356,
+     "er": 3.76,
      "date": "2026-10-12",
      "permalink": "https://www.instagram.com/p/DeZZ2c8M9c6/",
      "caption": "Schon krass! Wenn 50 Jahre sparen für 16 Monate Pflegeheim reichen. Darum ist es umso wichtiger, nicht einfach nur zu sparen, sondern zu investieren! Aber natürlich ist es auch ein politisches Problem! Immer wenn etwas sündhaft teuer ist, es gleichzeitig einen Mangel gibt, und die Qualität des Angebotes auch noch zu wünschen übrig lasst, dann weißt du, dass der Staat zu stark interveniert!",
      "caption_len": 392,
      "hashtags": 0,
-     "rel": 6.13
+     "rel": 5.87
     },
     {
      "format": "Bild",
-     "likes": 3469,
-     "comments": 244,
-     "er": 2.73,
+     "likes": 3468,
+     "comments": 245,
+     "er": 2.76,
      "date": "2026-09-09",
      "permalink": "https://www.instagram.com/p/DdD0MVqsC6m/",
      "caption": "Was würde ich als Finanzminister von Sachsen-Anhalt machen?\n\n📊 1. Kameralistik raus doppelte Buchführung rein.\n\nEin Bundesland mit einem Haushalt von rund 15 Milliarden Euro sollte finanziell mindestens so professionell geführt werden wie ein mittelständisches Unternehmen.\n\nIch will eine vollständige Bilanz des Landes: Welche Vermögenswerte besitzen wir? Welche Schulden und Verpflichtungen haben wir? Wie ist der Zustand unserer Straßen, Gebäude und Brücken? Welche Rückstellungen müssen gebildet werden? Wie hoch sind Abschreibungen und tatsächlicher Werteverzehr?\n\nKurz gesagt: Ich will wissen, ",
      "caption_len": 1699,
      "hashtags": 0,
-     "rel": 4.51
+     "rel": 4.31
     },
     {
      "format": "Bild",
-     "likes": 1706,
-     "comments": 167,
-     "er": 1.38,
-     "date": "2026-09-03",
-     "permalink": "https://www.instagram.com/p/Dc0KvoBM534/",
-     "caption": "Ist das echt? 😭",
-     "caption_len": 15,
-     "hashtags": 0,
-     "rel": 2.28
-    },
-    {
-     "format": "Bild",
-     "likes": 1781,
+     "likes": 1789,
      "comments": 63,
-     "er": 1.35,
+     "er": 1.38,
      "date": "2026-11-13",
      "permalink": "https://www.instagram.com/p/DfsAbQlIfoV/",
      "caption": "Clickety-clank clickety-clank",
      "caption_len": 29,
      "hashtags": 0,
-     "rel": 2.23
+     "rel": 2.16
     }
    ]
   },
@@ -337,9 +337,9 @@
    "username": "kapitalmarktfreunde",
    "name": "Finanzen📊 Aktien📈 Dividenden💰",
    "bio": "📈| Hier teile ich, warum ich was mache\n📊| Warum jeder Aktien haben sollte\n🙋🏼‍♂️| Jonas (29), 3 Depots, 1 Ziel\n🚫| Keine Anlageempfehlung❗️",
-   "followers": 12564,
-   "media_count": 1394,
-   "posts_per_week": 1.8,
+   "followers": 12551,
+   "media_count": 1395,
+   "posts_per_week": 2.0,
    "format_mix": {
     "Karussell": 39,
     "Reel": 1
@@ -349,7 +349,7 @@
     "Reel": 0.47
    },
    "er_median": 0.9,
-   "avg_caption_len": 631,
+   "avg_caption_len": 651,
    "avg_hashtags": 5.9,
    "top": [
     {
@@ -362,13 +362,13 @@
      "caption": "Wie werdet Ihr das neue Altervorsorgedepot nutzen?🤔\n\nFOLGE kapitalmarktfreunde für mehr!🙋🏼‍♂️\n\nGünstige Kurse wünscht\n\nEuer Jonas🙋🏼‍♂️\n\n🙋🏼‍♂️Meine persönliche Meinung\n🚫Unbezahlte Werbung durch Markennennung\n🚫Keine Anlageempfehlung/Garantie\n🚫Interessenskonflike gegeben\n\n#finanzen #geld #dividende #immobilien #investieren aktien",
      "caption_len": 328,
      "hashtags": 5,
-     "rel": 2.1
+     "rel": 2.11
     },
     {
      "format": "Karussell",
-     "likes": 170,
+     "likes": 169,
      "comments": 12,
-     "er": 1.45,
+     "er": 1.44,
      "date": "2026-08-05",
      "permalink": "https://www.instagram.com/p/Dbp2LIrgsvK/",
      "caption": "FOLGE kapitalmarktfreunde für mehr!🙋🏼‍♂️\n\nDie Frage als Überschrift für diese Watchlist lautet: Wenn ich jetzt Geld zur Verfügung hätte, würde ich diese Aktien mit einer Tranche kaufen.🫡\n\nNur weil ich eine Aktie auf einem bestimmten Niveau kaufenswert finde, heißt das nicht, dass sie nicht noch um 80% fallen kann. Gleichzeitig beziehen sich meine Investitionsideen auf einen langfristigen Anlagehorizont. Ich kaufe Aktien, sobald ich sie fair oder unterbewertet finde. Diese Watchlist bezieht sich auf Tranchenkäufe und „spannender Bereich“ bedeutet nicht, dass ich auf den Euro genau kaufen würde!",
@@ -378,7 +378,7 @@
     },
     {
      "format": "Karussell",
-     "likes": 158,
+     "likes": 157,
      "comments": 22,
      "er": 1.43,
      "date": "2026-08-31",
@@ -386,7 +386,7 @@
      "caption": "FOLGE kapitalmarktfreunde für mehr!🙋🏼‍♂️\n\nDie Frage als Überschrift für diese Watchlist lautet: Wenn ich jetzt Geld zur Verfügung hätte, würde ich diese Aktien mit einer Tranche kaufen.🫡\n\nNur weil ich eine Aktie auf einem bestimmten Niveau kaufenswert finde, heißt das nicht, dass sie nicht noch um 80% fallen kann. Gleichzeitig beziehen sich meine Investitionsideen auf einen langfristigen Anlagehorizont. Ich kaufe Aktien, sobald ich sie fair oder unterbewertet finde. Diese Watchlist bezieht sich auf Tranchenkäufe und „spannender Bereich“ bedeutet nicht, dass ich auf den Euro genau kaufen würde!",
      "caption_len": 1124,
      "hashtags": 5,
-     "rel": 1.59
+     "rel": 1.6
     },
     {
      "format": "Karussell",
@@ -398,7 +398,7 @@
      "caption": "FOLGE kapitalmarktfreunde für mehr!🙋🏼‍♂️\n\nDie Frage als Überschrift für diese Watchlist lautet: Wenn ich jetzt Geld zur Verfügung hätte, würde ich diese Aktien mit einer Tranche kaufen.🫡\n\nNur weil ich eine Aktie auf einem bestimmten Niveau kaufenswert finde, heißt das nicht, dass sie nicht noch um 80% fallen kann. Gleichzeitig beziehen sich meine Investitionsideen auf einen langfristigen Anlagehorizont. Ich kaufe Aktien, sobald ich sie fair oder unterbewertet finde. Diese Watchlist bezieht sich auf Tranchenkäufe und „spannender Bereich“ bedeutet nicht, dass ich auf den Euro genau kaufen würde!",
      "caption_len": 1089,
      "hashtags": 5,
-     "rel": 1.5
+     "rel": 1.51
     },
     {
      "format": "Karussell",
@@ -410,7 +410,7 @@
      "caption": "Wie seht Ihr das Ganze?🤔\n\nFOLGE kapitalmarktfreunde für mehr!🙋🏼‍♂️\n\nGünstige Kurse wünscht\n\nEuer Jonas🙋🏼‍♂️\n\n🙋🏼‍♂️Meine persönliche Meinung\n🚫Unbezahlte Werbung durch Markennennung\n🚫Keine Anlageempfehlung/Garantie\n🚫Interessenskonflike gegeben\n\n#finanzen #geld #dividende #immobilien #investieren aktien bitcoin",
      "caption_len": 309,
      "hashtags": 5,
-     "rel": 1.41
+     "rel": 1.42
     }
    ]
   },
@@ -418,21 +418,21 @@
    "username": "getquin",
    "name": "Wealth Management Platform",
    "bio": "Your entire wealth. One platform. 📲",
-   "followers": 61979,
-   "media_count": 397,
-   "posts_per_week": 4.1,
+   "followers": 61977,
+   "media_count": 404,
+   "posts_per_week": 4.7,
    "format_mix": {
     "Reel": 6,
-    "Bild": 26,
-    "Karussell": 8
+    "Bild": 25,
+    "Karussell": 9
    },
    "er_by_format": {
-    "Reel": 0.1,
-    "Bild": 0.23,
-    "Karussell": 0.12
+    "Reel": 0.06,
+    "Bild": 0.18,
+    "Karussell": 0.08
    },
-   "er_median": 0.11,
-   "avg_caption_len": 361,
+   "er_median": 0.08,
+   "avg_caption_len": 382,
    "avg_hashtags": 4.2,
    "top": [
     {
@@ -445,19 +445,7 @@
      "caption": "These are the dividend favorites of the getquin community.\n\nHow many of them do you have in your portfolio?\n\n#stockmarket #dividends #investing #stocks",
      "caption_len": 151,
      "hashtags": 4,
-     "rel": 6.09
-    },
-    {
-     "format": "Bild",
-     "likes": 378,
-     "comments": 7,
-     "er": 0.62,
-     "date": "2026-09-29",
-     "permalink": "https://www.instagram.com/p/Dd37_TKo8Y0/",
-     "caption": "Here is how far these stocks have plummeted from their all-time highs 📉\n\nMany major market leaders have taken a hit, largely driven by a significant consumer slump in the US. Meanwhile, for stocks like Adobe, investors are bracing for potential AI disruption. 📉\n\nWhich of these stocks do you think has the biggest turnaround potential? Let us know in the comments!\n\n#stockmarket #dividends #investing #stocks",
-     "caption_len": 408,
-     "hashtags": 4,
-     "rel": 5.39
+     "rel": 8.75
     },
     {
      "format": "Bild",
@@ -469,23 +457,11 @@
      "caption": "What do you prefer - stocks that grow their dividends significantly but offer lower dividend yields, or stocks with higher dividend yields that no longer grow their payouts as strongly?\n\n#stockmarket #dividends #investing #stocks",
      "caption_len": 229,
      "hashtags": 4,
-     "rel": 5.22
+     "rel": 7.5
     },
     {
      "format": "Bild",
-     "likes": 285,
-     "comments": 1,
-     "er": 0.46,
-     "date": "2026-10-07",
-     "permalink": "https://www.instagram.com/p/DeMLFuxIiGY/",
-     "caption": "This is Bill Gates’ stock portfolio. In case you’re wondering why Microsoft is no longer in it: In Q1 2026, all Microsoft shares were sold. The total value of the portfolio is approximately $34 billion.\n\nWhat do you think of Bill Gates’ portfolio? 📊\n\n#stockmarket #dividends #investing #stocks",
-     "caption_len": 293,
-     "hashtags": 4,
-     "rel": 4.0
-    },
-    {
-     "format": "Bild",
-     "likes": 244,
+     "likes": 245,
      "comments": 1,
      "er": 0.4,
      "date": "2026-10-18",
@@ -493,7 +469,31 @@
      "caption": "Nancy Pelosi - The queen of congressional trading 👑📈\nEver wondered what standard portfolio allocation looks like for one of the most talked-about traders in Congress? 🤔 Here’s a breakdown of Nancy Pelosi’s reported portfolio holding.\n\nTech heavy with strong positions in AI, semiconductors, and green energy - what do you think of this portfolio strategy? Do you hold any of these stocks in your own portfolio? 💬 👇\n\n#stockmarket #dividends #investing #stocks",
      "caption_len": 458,
      "hashtags": 4,
-     "rel": 3.48
+     "rel": 5.0
+    },
+    {
+     "format": "Bild",
+     "likes": 209,
+     "comments": 5,
+     "er": 0.35,
+     "date": "2026-11-10",
+     "permalink": "https://www.instagram.com/p/DfkJXn7I-s0/",
+     "caption": "These are the ten largest dividend payers from the USA. You can see the distributions over the last 4 quarters here. Microsoft is by far the largest dividend payer - and has distributed around 27 billion $ in dividends over the past twelve months.\n\nWhich of these stocks do you have in your portfolio?\n\n#stockmarket #dividends #investing #stocks",
+     "caption_len": 345,
+     "hashtags": 4,
+     "rel": 4.38
+    },
+    {
+     "format": "Bild",
+     "likes": 210,
+     "comments": 4,
+     "er": 0.35,
+     "date": "2026-11-05",
+     "permalink": "https://www.instagram.com/p/DfWR0e_oVUI/",
+     "caption": "Here are the eleven dividend stocks from all eleven GICS sectors. \n\nWhich sector is your favorite for cashflow? 🤑\n\n#stockmarket #dividends #investing #stocks",
+     "caption_len": 157,
+     "hashtags": 4,
+     "rel": 4.38
     }
    ]
   },
@@ -501,7 +501,7 @@
    "username": "finanzrocker",
    "name": "Daniel Korth",
    "bio": "Seit 11 Jahren ehrliche Einblicke in mein Depot. ETFs, Aktien, Vermögensaufbau – ohne Hype. 🎧 270+ Podcast-Folgen gratis unter 👇",
-   "followers": 9608,
+   "followers": 9610,
    "media_count": 609,
    "posts_per_week": 0.5,
    "format_mix": {
@@ -533,26 +533,26 @@
     {
      "format": "Karussell",
      "likes": 346,
-     "comments": 40,
-     "er": 4.02,
+     "comments": 39,
+     "er": 4.01,
      "date": "2025-06-28",
      "permalink": "https://www.instagram.com/p/DLcEmG-s8Ut/",
      "caption": "🎉 10 Jahre Finanzrocker – was für eine unglaubliche Reise! 🎉\n\nIch erinnere mich noch genau an meinen Aha-Moment im Juni 2013, an meinem zweiten Arbeitstag in Hamburg: Auf dem Weg nach Köln entdecke ich im Flieger das Wirtschaftsmagazin „Euro“. Zu dem Zeitpunkt konnte ich mit Themen wie Wirtschaft oder Geldanlage so gar nichts anfangen. Aber es gab damals keine andere Lektüre am Gate, so dass ich aus Langeweile in den sauren Apfel biss.\n\nDieses kleine Erlebnis war der Startschuss für meine Leidenschaft für Finanzen und Geldanlage – nur 2 Monate später kaufte ich meine ersten Einzelaktien und be",
      "caption_len": 2140,
      "hashtags": 4,
-     "rel": 7.44
+     "rel": 7.43
     },
     {
      "format": "Karussell",
      "likes": 376,
      "comments": 4,
-     "er": 3.96,
+     "er": 3.95,
      "date": "2026-09-27",
      "permalink": "https://www.instagram.com/p/DdyKKaRDc52/",
      "caption": "Von außen war alles da. Ein Job an der Schule, ein gemietetes Haus an der Ostsee, drei Kinder.\n\nWiebke Jahn von arctic_for_beginners war trotzdem nicht glücklich. Und dann kam ein Brief, der alles verändert hat.\n\nHeute lebt sie mit ihrer Familie in Schwedisch Lappland, in einem Dorf mit zwölf Einwohnern. Über den Weg dorthin hat sie ein Buch geschrieben: Schneesturmtage.\n\nMich hat an unserem Gespräch beeindruckt, wie offen sie auch über die Seiten spricht, die man auf Instagram selten sieht. Den Großvater, dessen Beerdigung sie verpasst hat. Die Autopanne im Winter, bei der niemand zum Anrufen",
      "caption_len": 1018,
      "hashtags": 15,
-     "rel": 7.33
+     "rel": 7.31
     },
     {
      "format": "Karussell",
@@ -584,7 +584,7 @@
    "username": "finance.charts",
    "name": "Finance explained simply",
    "bio": "📊 Historical market data animated.\n🏦 Stocks, ETFs, and savings compared over time.\n💸 Make better decisions based on real data.",
-   "followers": 285,
+   "followers": 284,
    "media_count": 36,
    "posts_per_week": 3.5,
    "format_mix": {
@@ -593,31 +593,31 @@
     "Karussell": 3
    },
    "er_by_format": {
-    "Reel": 9.01,
-    "Bild": 1.75,
-    "Karussell": 1.99
+    "Reel": 9.03,
+    "Bild": 1.76,
+    "Karussell": 2.0
    },
-   "er_median": 6.14,
+   "er_median": 6.17,
    "avg_caption_len": 1370,
    "avg_hashtags": 0.1,
    "top": [
     {
      "format": "Reel",
-     "likes": 91,
+     "likes": 90,
      "comments": 0,
-     "er": 31.93,
+     "er": 31.69,
      "date": "2026-09-09",
      "permalink": "https://www.instagram.com/reel/DdFNkLgubbO/",
      "caption": "$500 a month into AIG — starting before the company nearly collapsed. 🏦\n\nAmerican International Group (AIG) is a major global insurance company. Its history is inseparable from the 2008 financial crisis, when enormous losses tied to credit-default swaps pushed the company to the brink and resulted in a massive U.S. government rescue.\n\nYet this simulation tells an interesting story.\n\nStarting in August 2006 and continuing to invest $500 every month, the historical simulation shown here ends at approximately:\n\nAIG: $228,265\nSavings: $85,950\n\nThat’s about 2.7× the savings balance.\n\nBut there’s an",
      "caption_len": 1603,
      "hashtags": 0,
-     "rel": 5.2
+     "rel": 5.14
     },
     {
      "format": "Reel",
      "likes": 55,
      "comments": 0,
-     "er": 19.3,
+     "er": 19.37,
      "date": "2026-09-29",
      "permalink": "https://www.instagram.com/reel/Dd3VLT4OkvI/",
      "caption": "👕 What if you had invested $500 every month into Under Armour for the last 10 years?\n\nUnder Armour (UA) is an American sportswear company selling athletic apparel, footwear and accessories, competing in a brutally competitive market dominated by much larger global brands.\n\nIn this simulation, the Under Armour portfolio finishes at only $31,084 by August 2026, compared with $50,551 in the savings comparison.\n\nThat’s roughly $19,500 less.\n\nAnd this is despite continuously investing throughout the entire period.\n\nThe simulated portfolio initially climbed strongly, reaching roughly $44K, but repea",
@@ -629,7 +629,7 @@
      "format": "Reel",
      "likes": 48,
      "comments": 0,
-     "er": 16.84,
+     "er": 16.9,
      "date": "2026-09-13",
      "permalink": "https://www.instagram.com/reel/DdPWBeyOPrm/",
      "caption": "🎨 What if you had invested $500 every month into Adobe for the last 20 years?\n\nAdobe (ADBE) built one of the most powerful ecosystems in creative software, with products such as Photoshop, Illustrator, Premiere Pro and Acrobat becoming industry standards for designers, creators and businesses.\n\nIn this historical simulation, the portfolio would be worth around $469,413 by August 2026, versus roughly $85,950 in the savings comparison shown.\n\nBut the final number hides a dramatic reversal. At its peak, the strategy had climbed above $1 million before Adobe entered a major drawdown as the creativ",
@@ -641,25 +641,25 @@
      "format": "Reel",
      "likes": 40,
      "comments": 7,
-     "er": 16.49,
+     "er": 16.55,
      "date": "2026-10-22",
      "permalink": "https://www.instagram.com/reel/DeyNB7kI6Tn/",
      "caption": "🥫 What if you had invested $500/month in Campbell’s for 10 years?\n\nCampbell’s (CPB) is behind iconic brands like Goldfish, Pepperidge Farm, Prego and V8.\n\nBut even household names aren’t guaranteed to deliver strong returns.\n\n📉 August 2016–2026:\n\n* Campbell’s: $41,171\n* Savings benchmark: $50,551\n* Difference: −$9,380\n\nDespite reaching highs above $60,000, the portfolio eventually fell below the savings benchmark.\n\nThe lesson? A defensive business doesn’t always mean a defensive investment.\n\nWould you still invest in Campbell’s?\n\nHistorical simulation. Dividends, fees and taxes may be excluded",
      "caption_len": 788,
      "hashtags": 0,
-     "rel": 2.69
+     "rel": 2.68
     },
     {
      "format": "Reel",
      "likes": 47,
      "comments": 0,
-     "er": 16.49,
+     "er": 16.55,
      "date": "2026-09-04",
      "permalink": "https://www.instagram.com/reel/Dc4nmn9Izkp/",
      "caption": "What if you had invested $500 every month into Goldman Sachs since 2006? 🏦\n\nYou would have started just before one of the most destructive financial crises in modern history.\n\nThen came 2008.\n\nGoldman Sachs survived the crisis, converted into a bank holding company, navigated years of tighter financial regulation, the European debt crisis, COVID, inflation and multiple market sell-offs.\n\nYet according to this historical simulation:\n\n$85,950 saved → $776,570 invested\n\nThat’s roughly $690,620 more than accumulating the same contributions as cash.\n\nThe interesting part? Starting before a historic",
      "caption_len": 1214,
      "hashtags": 0,
-     "rel": 2.69
+     "rel": 2.68
     }
    ]
   }
@@ -669,38 +669,38 @@
   "weekday": [
    [
     "Mo",
-    0.87,
-    37
+    0.86,
+    43
    ],
    [
     "Di",
-    0.91,
-    43
+    0.85,
+    42
    ],
    [
     "Mi",
     1.0,
-    56
+    51
    ],
    [
     "Do",
-    1.24,
-    43
+    1.21,
+    40
    ],
    [
     "Fr",
-    0.92,
-    38
+    0.94,
+    40
    ],
    [
     "Sa",
-    1.02,
+    1.0,
     47
    ],
    [
     "So",
     1.02,
-    56
+    57
    ]
   ],
   "time": [
@@ -711,38 +711,38 @@
    ],
    [
     "03–06 Uhr",
-    1.57,
+    2.25,
     1
    ],
    [
     "06–09 Uhr",
-    1.0,
+    1.88,
     15
    ],
    [
     "09–12 Uhr",
-    1.21,
-    75
+    1.22,
+    77
    ],
    [
     "12–15 Uhr",
-    0.97,
-    68
+    0.88,
+    65
    ],
    [
     "15–18 Uhr",
-    0.89,
-    68
+    0.86,
+    63
    ],
    [
     "18–21 Uhr",
-    1.0,
-    71
+    0.98,
+    74
    ],
    [
     "21–24 Uhr",
-    1.12,
-    12
+    1.0,
+    15
    ]
   ]
  }
