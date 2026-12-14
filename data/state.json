@@ -2795,10 +2795,37 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-20T19:00:00+01:00"
+    },
+    "20261214-0915-b60ea3": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-14T09:17:12.463264+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261214-0915-b60ea3/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261214-0915-b60ea3.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261214-0915-b60ea3.mp4",
+      "caption": "Stimmt die Börsenregel – oder nicht? Tipp ab, bevor du schaust. 🤔\n\n„Erholung nach Minus-Jahr“ – nachgerechnet 🔎\n\nBehauptung: Das Jahr nach einem Minus-Jahr endet im Plus.\nGeprüft mit dem DAX, 1991–2023: stimmte in 8 von 10 Jahren (80 %).\nUrteil: Stimmt meistens.\n\nØ Rendite im Folgejahr +14,0% · 10 Minus-Jahre seit 1990.\nGrundlage: Monatsschlusskurse.\nEine Regel, die in der Vergangenheit oft stimmte, muss es in Zukunft nicht.\n\n💬 Welche Börsenregel soll ich als Nächstes prüfen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel. Folg mir, damit du das Ergebnis nicht verpasst.\n📩 Schick das jemandem, der nicht an „Erholung nach Minus-Jahr“ glaubt.\n\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "mythos",
+        "tickers": [
+          "^GDAXI"
+        ],
+        "myth": "nachminus",
+        "question": "NACH MINUS KOMMT PLUS?"
+      },
+      "topic": "Mythos: Erholung nach Minus-Jahr – DAX",
+      "check": [],
+      "format": "reel",
+      "scheduled": "2026-12-21T18:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-14T09:17:12+01:00",
+      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-13T19:24:31+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: A boundary is not cruelty."
@@ -3114,13 +3141,9 @@
     {
       "t": "2026-12-10T20:09:53+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Their pace is not yours.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
-    },
-    {
-      "t": "2026-12-10T20:09:04+01:00",
-      "msg": "⚠️ Fehler bei 'suggest_topics': Claude hat kein JSON geliefert"
     }
   ],
-  "last_autoplan": "2026-12-13",
+  "last_autoplan": "2026-12-14",
   "last_run": "2026-12-13T19:24:33+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-07",
