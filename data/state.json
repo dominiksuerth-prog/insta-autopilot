@@ -32,7 +32,9 @@
         "likes": 0,
         "comments": 0,
         "at": "2026-12-13T12:22:02+01:00"
-      }
+      },
+      "thumb": "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261114-1947-075f86/thumb.jpg",
+      "pruned": true
     },
     "20261116-1617-c4e5be": {
       "channel": "stehtdirzu",
@@ -328,7 +330,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -363,7 +365,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -515,7 +517,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261121-2013-8171b2": {
@@ -809,7 +811,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261122-1244-2dfe1a": {
@@ -841,7 +843,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261122-1246-eb1bf3": {
@@ -955,7 +957,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261124-0118-040898": {
@@ -985,7 +987,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1046,7 +1048,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261124-2034-11d33a": {
@@ -1101,7 +1103,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261126-0017-65462a": {
@@ -1156,7 +1158,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261127-0131-0cbd31": {
@@ -1260,7 +1262,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261128-0256-024270": {
@@ -1291,7 +1293,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261129-0058-49bd3d": {
@@ -1323,7 +1325,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261130-0508-3e3b11": {
@@ -1354,7 +1356,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261130-0510-f825d9": {
@@ -1410,7 +1412,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261130-1231-971a48": {
@@ -1448,7 +1450,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 92,
         "saved": 0,
         "shares": 0,
@@ -1479,7 +1481,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1508,7 +1510,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1537,7 +1539,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1566,7 +1568,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1609,7 +1611,7 @@
       "stats": {
         "likes": 2,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 101,
         "saved": 0,
         "shares": 0,
@@ -1671,7 +1673,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 23,
         "saved": 0,
         "shares": 0,
@@ -1757,7 +1759,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1794,7 +1796,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261202-0521-e82e37": {
@@ -1834,7 +1836,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 7,
         "saved": 0,
         "shares": 0,
@@ -1935,7 +1937,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261204-0635-aa8efb": {
@@ -1975,7 +1977,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 55,
         "saved": 0,
         "shares": 0,
@@ -2087,12 +2089,12 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00"
+        "at": "2026-12-15T06:37:43+01:00"
       }
     },
     "20261207-0232-9b10b8": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-07T02:34:00.082980+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261207-0232-9b10b8/cover.jpg"
@@ -2111,7 +2113,9 @@
       "topic": "Mythos: Januar-Barometer – S&P 500",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-14T18:30:00+01:00"
+      "scheduled": "2026-12-14T18:30:00+01:00",
+      "media_id": "18028618148925773",
+      "published": "2026-12-15T06:38:38.393631+01:00"
     },
     "20261207-0234-a3ee79": {
       "channel": "onebetterthought",
@@ -2393,7 +2397,7 @@
       "stats": {
         "likes": 4,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
+        "at": "2026-12-15T06:37:43+01:00",
         "reach": 103,
         "saved": 1,
         "shares": 0,
@@ -2442,15 +2446,15 @@
       "published": "2026-12-13T19:24:30.787106+01:00",
       "permalink": "https://www.instagram.com/reel/Dg5g87buu-9/",
       "stats": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "at": "2026-12-14T09:14:41+01:00",
-        "reach": 15,
+        "at": "2026-12-15T06:37:43+01:00",
+        "reach": 102,
         "saved": 0,
         "shares": 0,
-        "views": 15,
-        "total_interactions": 0,
-        "avg_watch_ms": 3708
+        "views": 106,
+        "total_interactions": 1,
+        "avg_watch_ms": 5255
       }
     },
     "20261210-2159-293ce1": {
@@ -2533,7 +2537,7 @@
     },
     "20261210-2206-afbc2f": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-10T22:07:36.553472+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2206-afbc2f/cover.jpg"
@@ -2568,7 +2572,9 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-14T19:00:00+01:00"
+      "scheduled": "2026-12-14T19:00:00+01:00",
+      "media_id": "17958177294305613",
+      "published": "2026-12-15T06:39:18.094123+01:00"
     },
     "20261210-2207-1c7df4": {
       "channel": "onebetterthought",
@@ -2861,6 +2867,14 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-15T06:39:18+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Spectators don't know your route."
+    },
+    {
+      "t": "2026-12-15T06:39:18+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Januar-Barometer – S&P 500"
+    },
     {
       "t": "2026-12-14T09:23:09+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-14.md)"
@@ -3172,14 +3186,6 @@
     {
       "t": "2026-12-10T20:22:06+01:00",
       "msg": "⛔ @onebetterthought – Reel: Their pace is not yours.: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    },
-    {
-      "t": "2026-12-10T20:20:40+01:00",
-      "msg": "⚠️ Fehler bei 'regenerate': Claude hat kein JSON geliefert"
-    },
-    {
-      "t": "2026-12-10T20:20:29+01:00",
-      "msg": "Neu geschrieben: Reel: Self-respect will cost you."
     }
   ],
   "last_autoplan": "2026-12-14",
