@@ -3188,7 +3188,7 @@
       "msg": "⛔ @onebetterthought – Reel: Their pace is not yours.: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     }
   ],
-  "last_autoplan": "2026-12-14",
+  "last_autoplan": "2026-12-15",
   "last_run": "2026-12-14T09:23:12+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-14",
