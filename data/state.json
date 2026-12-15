@@ -2863,10 +2863,53 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-21T19:00:00+01:00"
+    },
+    "20261215-0639-3743da": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-15T06:41:00.256055+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261215-0639-3743da/cover.jpg"
+      ],
+      "video": "onebetterthought_20261215-0639-3743da.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261215-0639-3743da.mp4",
+      "caption": "Day 8/30 · one better thought a day.\n\nThe people who benefit most from your yes will protest your no.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 9.\n\n#boundaries #selfrespect #quietstrength",
+      "topic": "Reel: Always available. Never valued.",
+      "script": [
+        "Always available. Never valued.",
+        "People rarely respect what costs them nothing.",
+        "You answer at midnight. You move your own plans.",
+        "You call it kindness.",
+        "But kindness chooses. Availability only obeys.",
+        "Say no once. Watch who stays.",
+        "Kind people choose. Fearful people stay available."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "boundaries",
+        "mood": "calm",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "calm-2611301921-1.jpg",
+        "calm-2611301921-2.jpg",
+        "calm-2611301921-5.jpg",
+        "calm-2611301605-3.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-22T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-15T06:41:00+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-15T06:39:18+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Spectators don't know your route."
@@ -3182,10 +3225,6 @@
     {
       "t": "2026-12-10T20:22:09+01:00",
       "msg": "Unbekannter Auftrag: rerender"
-    },
-    {
-      "t": "2026-12-10T20:22:06+01:00",
-      "msg": "⛔ @onebetterthought – Reel: Their pace is not yours.: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     }
   ],
   "last_autoplan": "2026-12-15",
