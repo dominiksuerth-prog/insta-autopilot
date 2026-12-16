@@ -2658,7 +2658,7 @@
     },
     "20261211-0521-7624ec": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "failed",
       "created": "2026-12-11T05:23:22.545335+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261211-0521-7624ec/cover.jpg"
@@ -2679,7 +2679,7 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-16T18:30:00+01:00",
-      "attempts": 1,
+      "attempts": 2,
       "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
     "20261211-0523-b8cd44": {
@@ -3013,6 +3013,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-16T18:32:00+01:00",
+      "msg": "⛔ @aktien_nachgerechnet – Duell: Netflix vs. Walt Disney – 5 Jahre: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    },
+    {
       "t": "2026-12-16T18:31:00+01:00",
       "msg": "⚠️ @aktien_nachgerechnet – Duell: Netflix vs. Walt Disney – 5 Jahre: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     },
@@ -3327,10 +3331,6 @@
     {
       "t": "2026-12-10T21:42:14+01:00",
       "msg": "Neu geschrieben: Reel: A boundary is not cruelty."
-    },
-    {
-      "t": "2026-12-10T21:41:03+01:00",
-      "msg": "Neu geschrieben: Reel: Won the wrong race."
     }
   ],
   "last_autoplan": "2026-12-16",
