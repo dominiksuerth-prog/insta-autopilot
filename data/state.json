@@ -2619,7 +2619,7 @@
     },
     "20261210-2207-1c7df4": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-10T22:09:19.942690+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2207-1c7df4/cover.jpg"
@@ -2654,7 +2654,9 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-16T19:00:00+01:00"
+      "scheduled": "2026-12-16T19:00:00+01:00",
+      "media_id": "18127674644470624",
+      "published": "2026-12-16T19:01:09.691502+01:00"
     },
     "20261211-0521-7624ec": {
       "channel": "aktien_nachgerechnet",
@@ -3013,6 +3015,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-16T19:01:09+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Intensity is not discipline."
+    },
+    {
       "t": "2026-12-16T18:32:00+01:00",
       "msg": "⛔ @aktien_nachgerechnet – Duell: Netflix vs. Walt Disney – 5 Jahre: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
@@ -3327,10 +3333,6 @@
     {
       "t": "2026-12-10T22:00:43+01:00",
       "msg": "Neu geschrieben: Reel: Waking up is not rising."
-    },
-    {
-      "t": "2026-12-10T21:42:14+01:00",
-      "msg": "Neu geschrieben: Reel: A boundary is not cruelty."
     }
   ],
   "last_autoplan": "2026-12-16",
