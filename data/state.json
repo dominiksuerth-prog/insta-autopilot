@@ -2948,10 +2948,53 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-23T18:30:00+01:00"
+    },
+    "20261216-0236-b4f41f": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-16T02:38:24.134613+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261216-0236-b4f41f/cover.jpg"
+      ],
+      "video": "onebetterthought_20261216-0236-b4f41f.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261216-0236-b4f41f.mp4",
+      "caption": "Day 9/30 · one better thought a day.\n\nA finish line you never chose will never feel like arrival.\nWhat would finished actually look like for you?\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 10.\n\n#ownrace #clarity #discipline",
+      "topic": "Reel: Their finish line isn't yours.",
+      "script": [
+        "Their finish line isn't yours.",
+        "Different start. Different hills. Different distance.",
+        "Yet you keep sprinting toward their tape.",
+        "Reach it, and it still won't feel like arriving.",
+        "So decide what finished looks like. Be specific.",
+        "Until you do, every road looks right.",
+        "Without your own finish line, you will run to theirs."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "running your own race",
+        "mood": "rise",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "rise-2611301605-0.jpg",
+        "rise-2611301605-2.jpg",
+        "rise-2611301605-4.jpg",
+        "rise-2611301605-6.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "scheduled": "2026-12-23T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-16T02:38:24+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-16T02:36:56+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -3266,10 +3309,6 @@
     },
     {
       "t": "2026-12-10T20:22:15+01:00",
-      "msg": "Unbekannter Auftrag: rerender"
-    },
-    {
-      "t": "2026-12-10T20:22:13+01:00",
       "msg": "Unbekannter Auftrag: rerender"
     }
   ],
