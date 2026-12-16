@@ -2678,7 +2678,9 @@
       "topic": "Duell: Netflix vs. Walt Disney – 5 Jahre",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-16T18:30:00+01:00"
+      "scheduled": "2026-12-16T18:30:00+01:00",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
     "20261211-0523-b8cd44": {
       "channel": "aktien_nachgerechnet",
@@ -3011,6 +3013,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-16T18:31:00+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet – Duell: Netflix vs. Walt Disney – 5 Jahre: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
+    },
+    {
       "t": "2026-12-16T02:39:34+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Waking up is not rising."
     },
@@ -3325,10 +3331,6 @@
     {
       "t": "2026-12-10T21:41:03+01:00",
       "msg": "Neu geschrieben: Reel: Won the wrong race."
-    },
-    {
-      "t": "2026-12-10T20:22:17+01:00",
-      "msg": "Unbekannter Auftrag: rerender"
     }
   ],
   "last_autoplan": "2026-12-16",
