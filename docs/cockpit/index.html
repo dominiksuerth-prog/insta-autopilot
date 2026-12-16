@@ -65,6 +65,28 @@ h2 .more{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;f
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cdot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
 .muted{color:var(--muted)} .small{font-size:13px}
+/* Ablauf / Prozesslandkarte */
+.lane-du{--lc:#B7791F;--lb:#FDF3E1} .lane-gh{--lc:#16181D;--lb:#ECEDEF} .lane-ki{--lc:#2F6FCC;--lb:#E6F0FD}
+.lane-ig{--lc:#8A3FD1;--lb:#F2E9FC} .lane-tg{--lc:#1F7A4D;--lb:#E3F4EA}
+.lt{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--lc);background:var(--lb);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lc)}
+.flowmap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.fm{display:flex;align-items:center;gap:6px;font-weight:650;font-size:13px;border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:10px;padding:6px 10px;background:var(--panel);cursor:pointer;text-decoration:none;color:var(--ink)}
+.fm b{color:var(--lc);font-variant-numeric:tabular-nums}
+.fa{color:var(--muted);font-size:14px}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.live div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.live small{display:block;color:var(--muted);font-size:12px} .live strong{font-size:15px}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--lc);border-radius:var(--r);padding:14px 16px 12px;box-shadow:var(--shadow);margin:0 0 6px 18px}
+.step .no{position:absolute;left:-19px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--lc);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.step h3{margin:0 0 6px;font-size:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step ul{margin:6px 0 0;padding-left:18px} .step li{margin:3px 0}
+.step .where{margin-top:8px;font-size:12px;color:var(--muted)} .step code,.flowtab code{background:var(--soft);border-radius:5px;padding:1px 5px;font-size:12px}
+.down{margin:0 0 6px 30px;color:var(--muted);font-size:13px}
+.flowtab{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+.flowtab td{border-top:1px solid var(--line);padding:9px 12px;vertical-align:top} .flowtab tr:first-child td{border-top:0}
+.flowtab td:first-child{font-weight:650;width:34%}
+.warnbox{background:var(--draft-bg);border:1px solid #f0d9ad;border-radius:var(--r);padding:12px 14px;font-size:14px}
 .empty{background:var(--panel);border:1px dashed #d4cfc5;border-radius:var(--r);padding:22px;text-align:center;color:var(--muted)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
 .badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
@@ -252,6 +274,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:13px}
       <button class="tab" data-v="comp"><span class="ic">⌕</span><span>Analyse</span></button>
       <button class="tab" data-v="channels"><span class="ic">⚙︎</span><span>Kanäle</span></button>
       <button class="tab" data-v="log"><span class="ic">≡</span><span>Protokoll</span></button>
+      <button class="tab" data-v="flow"><span class="ic">⇄</span><span>Ablauf</span></button>
     </nav>
   </div>
   <div class="chanbar" id="chanbar"></div>
@@ -472,7 +495,7 @@ function render(){
   $("#chanbar").style.display = showBar ? "" : "none";
   $("#chanbar").innerHTML = showBar ? `<button class="chip ${S.filter==="all"?"on":""}" data-filter="all">Alle Kanäle</button>` +
     S.channels.map(c=>`<button class="chip ${S.filter===c.id?"on":""}" data-filter="${c.id}"><span class="cdot" style="background:${c._color}"></span>${esc(c.handle)}${c.active?"":" <span style='opacity:.6'>(pausiert)</span>"}</button>`).join("") : "";
-  app.innerHTML = {today:todayView, week:weekView, posts:postsView, comp:compView, channels:channelsView, log:logView}[S.view]();
+  app.innerHTML = {today:todayView, week:weekView, posts:postsView, comp:compView, channels:channelsView, log:logView, flow:flowView}[S.view]();
   setStatus();
 }
 
@@ -778,6 +801,107 @@ function compView(){
       <button class="btn sm" data-edit="competitors" data-id="${c.id}">Wettbewerber bearbeiten</button>
       <button class="btn sm" data-comp-reload="${c.id}">Aktualisieren</button></div>
     ${body}`;
+}
+
+
+/* ------------------------------------------------------------ Ablauf / Prozesslandkarte */
+function flowView(){
+  const st = S.state || {};
+  const nowT = Date.now();
+  const next = allPosts().filter(p=>p.status==="approved" && p.scheduled && new Date(p.scheduled) > nowT)
+                         .sort((a,b)=>a.scheduled.localeCompare(b.scheduled))[0];
+  const lastRun = st.last_run ? new Date(st.last_run) : null;
+  const ago = lastRun ? Math.round((nowT - lastRun) / 6e4) : null;
+  const agoTxt = ago==null ? "unbekannt" : ago < 60 ? `vor ${ago} Min.` : ago < 1440 ? `vor ${Math.round(ago/60)} Std.` : `vor ${Math.round(ago/1440)} Tagen`;
+  const active = S.channels.filter(c=>c.active).map(c=>esc(c.handle)).join(", ") || "–";
+  const L = {du:'<span class="lt lane-du">Du</span>', gh:'<span class="lt lane-gh">GitHub</span>', ki:'<span class="lt lane-ki">KI-Dienste</span>',
+             ig:'<span class="lt lane-ig">Instagram</span>', tg:'<span class="lt lane-tg">Telegram</span>'};
+  const steps = [
+    {lane:"gh", t:"Takt: ein Lauf startet", tags:["gh","du"], items:[
+      "GitHub startet den Autopiloten laut Plan alle 30 Min. – <b>in der Praxis nur 1–3× am Tag</b> (GitHub hält das nicht ein).",
+      "Sofort startet er, wenn du hier im Cockpit etwas tust (Freigeben, Ändern, Analyse laden …).",
+      "Steht in den nächsten 5,5 Std. ein freigegebener Post an, bleibt der Lauf wach und postet pünktlich."],
+      where:"Zeitplan: <code>.github/workflows/run.yml</code> · Programm: <code>run_autopilot.py</code>"},
+    {lane:"tg", t:"Aufträge abholen", tags:["du","tg","gh"], items:[
+      "Deine Klicks im Cockpit werden als kleine Auftragsdatei abgelegt und beim nächsten Lauf ausgeführt.",
+      "Telegram wird abgefragt: Freigabe-Knöpfe, <code>/status</code>, <code>/wunsch Aktie @name</code>."],
+      where:"Aufträge: <code>data/inbox/</code> · Telegram-Bot (Zugang als Geheimnis in GitHub)"},
+    {lane:"gh", t:"Planen (1× pro Tag)", tags:["gh"], items:[
+      "Für jeden aktiven Kanal werden freie Termine der nächsten 7 Tage mit Entwürfen gefüllt.",
+      "Tage, Uhrzeit und Pausen kommen aus den Kanal-Einstellungen; Themen aus der Themenliste bzw. Zuschauer-Wünschen.",
+      "Gehen Themen aus, schlägt Claude automatisch neue vor."],
+      where:"<code>channels/&lt;kanal&gt;/settings.json</code> · <code>topics.txt</code> · Tab „Kanäle“"},
+    {lane:"ki", t:"Erstellen", tags:["ki","gh"], items:[
+      "<b>Claude</b> schreibt Skript, Hook und Caption (ca. 1–2 Cent pro Post).",
+      "<b>@aktien_nachgerechnet:</b> echte Kursdaten (Yahoo Finance) → Chart-Animation + Musik, komplett per Code.",
+      "<b>@onebetterthought:</b> Gemini-Stimme „Charon“, Bilder aus dem eigenen Archiv, an Clip-Tagen ein KI-Clip (max. 9/Monat). Serie „Day X / 30“.",
+      "Gerendert wird auf dem GitHub-Rechner. Kostenbremse: Warnung bei 3 € und 4 €, Stopp bei 4,50 € pro Monat."],
+      where:"Videos: GitHub-Releases „reels“ · Titelbilder: <code>docs/insta/</code> · Kosten: <code>data/genai_spend.json</code>"},
+    {lane:"du", t:"Freigeben", tags:["du","tg"], items:[
+      "Neue Entwürfe erscheinen hier unter „Heute“ (plus Telegram-Erinnerung).",
+      "Du kannst freigeben, Text ändern, neu schreiben lassen oder verwerfen.",
+      "<b>Ohne Freigabe geht nichts online.</b>"],
+      where:"Tab „Heute“ / „Woche“ · Status jedes Posts in <code>data/state.json</code>"},
+    {lane:"ig", t:"Veröffentlichen", tags:["gh","ig"], items:[
+      "Nur im <b>Posting-Fenster 18:00–20:30 Uhr</b> – nie nachts.",
+      "Vorher Doppel-Check: Ist der Post schon online? Dann wird nicht erneut gepostet.",
+      "Upload über die Meta-Schnittstelle (System-User „Insta Autopilot“). Max. 2 Versuche; bremst Instagram, 24 Std. Pause.",
+      "Fenster verpasst (kein Lauf am Abend) → alle geplanten Posts des Kanals rücken 1 Tag nach hinten (Telegram-Hinweis)."],
+      where:"Meta Business-Portfolio · Zugang: Geheimnis <code>IG_TOKEN_…</code> in GitHub (nur du siehst es)"},
+    {lane:"tg", t:"Messen & melden", tags:["ig","tg"], items:[
+      "Alle 6 Std. Likes und Kommentare; bei OBT zusätzlich Aufrufe, Reichweite, Wiedergabezeit (braucht verknüpfte Facebook-Seite).",
+      "Neue Kommentare → Telegram, damit du schnell antwortest. Aktien-Wunsch? <code>/wunsch</code>."],
+      where:"Zahlen im Tab „Beiträge“ · Rohdaten in <code>data/state.json</code>"},
+    {lane:"du", t:"Wachsen", tags:["tg","du","ki"], items:[
+      "Täglicher Kommentar-Spickzettel per Telegram: 5 frische Posts großer Accounts + Vorschlag (Aktien ab 8 Uhr, OBT ab 17 Uhr). <b>Kommentieren machst du selbst.</b>",
+      "Montags Wettbewerbs-Analyse (Tab „Analyse“).",
+      "Ab 15.01.2027: OBT recycelt Top-Reels mit neuen Bildern und Caption."],
+      where:"Ziel-Accounts: <code>channels/&lt;kanal&gt;/competitors.txt</code>"}
+  ];
+  const map = steps.map((x,i)=>`<a class="fm lane-${x.lane}" href="#step${i+1}"><b>${i+1}</b>${esc(x.t.split(":")[0].split(" (")[0])}</a>`).join('<span class="fa">→</span>');
+  const cards = steps.map((x,i)=>`
+    <div class="step lane-${x.lane}" id="step${i+1}"><span class="no">${i+1}</span>
+      <h3>${esc(x.t)} ${x.tags.map(t=>L[t]).join(" ")}</h3>
+      <ul>${x.items.map(li=>`<li>${li}</li>`).join("")}</ul>
+      <div class="where">📍 ${x.where}</div>
+    </div>${i<steps.length-1?'<div class="down">↓</div>':''}`).join("");
+  return `
+  <h2>So funktioniert der Autopilot</h2>
+  <div class="flowmap">${map}</div>
+  <div class="live">
+    <div><small>Letzter Lauf</small><strong>${agoTxt}</strong></div>
+    <div><small>Nächster freigegebener Post</small><strong>${next ? esc(chan(next.channel).handle) + " · " + when(next.scheduled) : "keiner"}</strong></div>
+    <div><small>Posting-Fenster</small><strong>18:00 – 20:30 Uhr</strong></div>
+    <div><small>Aktive Kanäle</small><strong>${active}</strong></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">Beteiligte: ${L.du} ${L.gh} ${L.ki} ${L.ig} ${L.tg}</p>
+
+  <h2>Der Ablauf Schritt für Schritt</h2>
+  ${cards}
+
+  <h2>Wo liegt was?</h2>
+  <table class="flowtab">
+    <tr><td>Cockpit (diese Seite)</td><td>GitHub Pages – liest und schreibt direkt im Repo <code>insta-autopilot</code></td></tr>
+    <tr><td>Programm &amp; Zeitplan</td><td>GitHub-Repo: <code>autopilot/</code>, <code>run_autopilot.py</code>, <code>.github/workflows/</code></td></tr>
+    <tr><td>Alle Posts &amp; Status</td><td><code>data/state.json</code> (Entwurf → freigegeben → veröffentlicht)</td></tr>
+    <tr><td>Kanal-Einstellungen</td><td><code>channels/&lt;kanal&gt;/</code> – Zeiten, Tage, Stil, Themen, Konkurrenten</td></tr>
+    <tr><td>Fertige Videos</td><td>GitHub-Releases „reels“ (Instagram holt sie sich dort ab)</td></tr>
+    <tr><td>Zugangsschlüssel</td><td>GitHub → Settings → Secrets (Instagram, Claude, Gemini, Telegram) – nur du trägst sie ein</td></tr>
+    <tr><td>KI-Kosten</td><td><code>data/genai_spend.json</code> · Gemini-Guthaben: aistudio.google.com</td></tr>
+  </table>
+
+  <h2>Bekannte Schwachstelle</h2>
+  <div class="warnbox">⚠️ <b>GitHub startet die Läufe unzuverlässig</b> (oft nur 1–3× am Tag). Folge: An Tagen ohne Lauf am Nachmittag/Abend fällt der Post aus und die Warteschlange rückt einen Tag weiter.<br>
+  <b>Abhilfe:</b> gegen 18:30 Uhr das Cockpit öffnen und irgendetwas anklicken – dann startet sofort ein Lauf. Dauerhafte Lösung wäre ein externer Taktgeber (z. B. cron-job.org).</div>
+
+  <h2>Was tun, wenn …</h2>
+  <table class="flowtab">
+    <tr><td>… ein Post nicht online ist</td><td>Tab „Protokoll“ prüfen: verschoben (⏭), Fehler (⚠️) oder angehalten (⛔)?</td></tr>
+    <tr><td>… „Angehalten – prüfen“ steht</td><td>Im Instagram-Profil nachsehen, ob er doch online ist. Wenn nicht: Beitrag öffnen und erneut freigeben.</td></tr>
+    <tr><td>… Telegram „Guthaben leer“ meldet</td><td>Gemini-Guthaben auf aistudio.google.com aufladen. Bis dahin läuft die Ersatzstimme, keine Clips.</td></tr>
+    <tr><td>… ein Zuschauer eine Aktie wünscht</td><td>Dem Bot schreiben: <code>/wunsch Rheinmetall @name</code> – kommt ins nächste geplante Reel.</td></tr>
+  </table>
+  <p class="small muted" style="margin:18px 0 40px">Stand: Dezember 2026</p>`;
 }
 
 function logView(){
