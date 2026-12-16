@@ -2924,10 +2924,38 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-22T19:00:00+01:00"
+    },
+    "20261216-0235-19ae77": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-16T02:36:56.270097+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261216-0235-19ae77/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261216-0235-19ae77.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261216-0235-19ae77.mp4",
+      "caption": "Tipp vorher: Wer liegt nach 5 Jahren vorn? 🤔\n\nAdidas vs. Nike – 5 Jahre im direkten Vergleich ⚔️\n\nAdidas: -31,8% → aus 10.000 € wurden 6.821 €\nNike: -75,1% → aus 10.000 € wurden 2.488 €\n\nZeitraum: 12/2021 bis 12/2026, Kursentwicklung ohne Dividenden, in Euro.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.\n📩 Schick das jemandem aus Team Nike.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "duell",
+        "tickers": [
+          "ADS.DE",
+          "NKE"
+        ],
+        "period": "5",
+        "question": "ADIDAS ODER NIKE?"
+      },
+      "topic": "Duell: Adidas vs. Nike – 5 Jahre",
+      "check": [],
+      "format": "reel",
+      "scheduled": "2026-12-23T18:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-16T02:36:56+01:00",
+      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-16T02:35:02+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Waking up is not rising.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
@@ -3243,13 +3271,9 @@
     {
       "t": "2026-12-10T20:22:13+01:00",
       "msg": "Unbekannter Auftrag: rerender"
-    },
-    {
-      "t": "2026-12-10T20:22:12+01:00",
-      "msg": "Unbekannter Auftrag: rerender"
     }
   ],
-  "last_autoplan": "2026-12-15",
+  "last_autoplan": "2026-12-16",
   "last_run": "2026-12-15T06:41:03+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-14",
