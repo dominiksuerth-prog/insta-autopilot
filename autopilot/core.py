@@ -495,7 +495,9 @@ def plan_channel(cfg, state, ch, days_ahead=14, limit=None):
         else:
             topic = next_topic(state, ch)
         try:
-            post_id, post = build_post(cfg, ch, topic, state=state, kind=kind, day=slot.date())
+            sday = slot.date() - timedelta(days=int(state.get("series_shift", {}).get(ch["id"], 0)))
+            post_id, post = build_post(cfg, ch, topic, state=state, kind=kind, day=sday)
+            post["series_date"] = sday.isoformat()
         except Exception as e:
             if not kind:
                 raise
@@ -523,7 +525,10 @@ def regenerate_post(cfg, state, post_id, topic=None, hint=""):
     elif is_obt(ch):   # Sermon bleibt Sermon; Kurz-Reels, alte Fotos und Karussells werden zu Kurz-Reels
         k = "reel" if old.get("format") == "reel_obt" and (old.get("idea") or {}).get("format") == "sermon" else "short"
         new_id, post = build_post(cfg, ch, topic if topic and topic != old["topic"] else "", hint, state=state, kind=k,
-                                 day=parse_dt(old["scheduled"]).date() if old.get("scheduled") else None)
+                                 day=(datetime.fromisoformat(old["series_date"]).date() if old.get("series_date") else
+                                      parse_dt(old["scheduled"]).date() if old.get("scheduled") else None))
+        if old.get("series_date"):
+            post["series_date"] = old["series_date"]
     else:
         new_id, post = build_post(cfg, ch, topic or old["topic"], hint)
     post["scheduled"] = old.get("scheduled")
@@ -606,6 +611,31 @@ def already_on_instagram(cfg, ch, post):
 MAX_PUBLISH_ATTEMPTS = 2
 
 
+def _hm(s_):
+    h, m = s_.split(":"); return int(h) * 60 + int(m)
+
+
+def shift_queue(cfg, state, ch, from_iso, days):
+    """Alle offenen Posts eines Kanals ab einem Termin um `days` Tage nach hinten schieben (Reihenfolge bleibt)."""
+    n = 0
+    for q in state["posts"].values():
+        if q.get("channel") == ch["id"] and q.get("status") in ("approved", "draft") and q.get("scheduled") \
+                and q["scheduled"] >= from_iso:
+            q["scheduled"] = (parse_dt(q["scheduled"]) + timedelta(days=days)).isoformat()
+            n += 1
+    sh = state.setdefault("series_shift", {})
+    sh[ch["id"]] = int(sh.get(ch["id"], 0)) + days
+    save_state(state)
+    return n
+
+
+def in_window(ch, t=None):
+    """Posting-Fenster je Kanal (Standard 18:00–20:30) – außerhalb wird nie veröffentlicht."""
+    t = t or now()
+    m = t.hour * 60 + t.minute
+    return _hm(ch.get("window_start", "18:00")) <= m <= _hm(ch.get("window_end", "20:30"))
+
+
 def publish_due(cfg, state):
     """Veröffentlicht alle freigegebenen Posts, deren Termin erreicht ist.
     Sicherung (seit 12/2026): vor jedem erneuten Versuch wird geprüft, ob der Post schon online ist;
@@ -618,6 +648,17 @@ def publish_due(cfg, state):
         if not ch or not ch.get("active"):
             continue
         if state.get("publish_pause", {}).get(ch["id"], "") > now().isoformat():
+            continue
+        if not in_window(ch):
+            # Fenster verpasst (z. B. kein Lauf am Abend) -> nicht nachts posten, sondern die ganze Warteschlange
+            # dieses Kanals auf den nächsten Abend schieben. Davor (morgens/nachmittags) einfach warten.
+            today = now().date()
+            target = today if now().hour * 60 + now().minute < _hm(ch.get("window_start", "18:00")) else today + timedelta(days=1)
+            days = (target - parse_dt(p["scheduled"]).date()).days
+            if days > 0:
+                n = shift_queue(cfg, state, ch, p["scheduled"], days)
+                msgs.append(f"⏭ {ch['handle']}: Posting-Fenster verpasst – {n} geplante Posts um {days} Tag(e) verschoben. "
+                            f"„{p['topic']}“ kommt jetzt am {target.strftime('%d.%m.')}")
             continue
         try:
             mid = already_on_instagram(cfg, ch, p)

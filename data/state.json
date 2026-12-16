@@ -2562,7 +2562,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-17T19:00:00+01:00"
+      "scheduled": "2026-12-17T19:00:00+01:00",
+      "series_date": "2026-12-17"
     },
     "20261210-2206-afbc2f": {
       "channel": "onebetterthought",
@@ -2743,7 +2744,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-18T19:00:00+01:00"
+      "scheduled": "2026-12-18T19:00:00+01:00",
+      "series_date": "2026-12-18"
     },
     "20261212-1229-b4ee68": {
       "channel": "onebetterthought",
@@ -2782,7 +2784,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-19T19:00:00+01:00"
+      "scheduled": "2026-12-19T19:00:00+01:00",
+      "series_date": "2026-12-19"
     },
     "20261213-0416-5f22ab": {
       "channel": "aktien_nachgerechnet",
@@ -2845,7 +2848,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-20T19:00:00+01:00"
+      "scheduled": "2026-12-20T19:00:00+01:00",
+      "series_date": "2026-12-20"
     },
     "20261214-0915-b60ea3": {
       "channel": "aktien_nachgerechnet",
@@ -2907,7 +2911,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-21T19:00:00+01:00"
+      "scheduled": "2026-12-21T19:00:00+01:00",
+      "series_date": "2026-12-21"
     },
     "20261215-0639-3743da": {
       "channel": "onebetterthought",
@@ -2946,7 +2951,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-22T19:00:00+01:00"
+      "scheduled": "2026-12-22T19:00:00+01:00",
+      "series_date": "2026-12-22"
     },
     "20261216-0235-19ae77": {
       "channel": "aktien_nachgerechnet",
@@ -3009,7 +3015,8 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-23T19:00:00+01:00"
+      "scheduled": "2026-12-23T19:00:00+01:00",
+      "series_date": "2026-12-23"
     }
   },
   "tg_offset": 69273751,

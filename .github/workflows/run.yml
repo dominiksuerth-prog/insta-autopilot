@@ -41,4 +41,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
       - name: Autopilot
-        run: python run_autopilot.py --minutes 25 --wait-for-posts 300
+        run: python run_autopilot.py --minutes 25 --wait-for-posts 330

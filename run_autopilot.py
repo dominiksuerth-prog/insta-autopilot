@@ -14,6 +14,7 @@ Solange in den nächsten Minuten etwas ansteht (Erinnerung offen, Termin naht), 
     python run_autopilot.py --minutes 50
 """
 import argparse
+from datetime import datetime
 import json
 import os
 import subprocess
@@ -117,7 +118,8 @@ def handle_job(cfg, state, job):
                   # gespeicherten Clip wiederverwenden (keine neuen Kosten); nur mit "new_clip" wird ein neuer erzeugt
                   "clip": p.get("clip") or (None if job.get("new_clip") else f"{ch['id']}_clip_{pid}.mp4")}
         f = obt_pipeline.build(cfg, ch, pid, script,
-                               day=parse_dt(p["scheduled"]).date() if p.get("scheduled") else None)
+                               day=(datetime.fromisoformat(p["series_date"]).date() if p.get("series_date") else
+                                    parse_dt(p["scheduled"]).date() if p.get("scheduled") else None))
         state = load_state()
         p = state["posts"][pid]
         for k in ("video", "video_url", "cover", "urls", "stills", "clip", "check", "caption"):
