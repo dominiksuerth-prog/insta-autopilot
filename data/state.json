@@ -2566,7 +2566,9 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-17T19:00:00+01:00",
-      "series_date": "2026-12-17"
+      "series_date": "2026-12-17",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
     "20261210-2206-afbc2f": {
       "channel": "onebetterthought",
@@ -3077,6 +3079,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-17T19:00:38+01:00",
+      "msg": "⚠️ @onebetterthought – Reel: Your race will be quiet.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
+    },
+    {
       "t": "2026-12-17T13:55:53+01:00",
       "msg": "Abo-Fallen erkennen und wieder rauskommen: verworfen"
     },
@@ -3391,10 +3397,6 @@
     {
       "t": "2026-12-11T22:23:50+01:00",
       "msg": "⚠️ @stehtdir.zu – Drittanbietersperre: Schutz vor versteckten Handykosten: Instagram-API-Fehler 403: Application request limit reached (neuer Versuch beim nächsten Lauf)"
-    },
-    {
-      "t": "2026-12-11T05:26:28+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-17",
