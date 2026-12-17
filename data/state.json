@@ -3033,10 +3033,54 @@
       "check": [],
       "scheduled": "2026-12-23T19:00:00+01:00",
       "series_date": "2026-12-23"
+    },
+    "20261217-0317-6e0965": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-17T03:19:17.979927+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261217-0317-6e0965/cover.jpg"
+      ],
+      "video": "onebetterthought_20261217-0317-6e0965.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261217-0317-6e0965.mp4",
+      "caption": "Day 10/30 · one better thought a day.\n\nWrite the plan for the tired version of you, not the inspired one.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 11.\n\n#selfdiscipline #keepyourword #onebetterthought",
+      "topic": "Reel: You promise for a stranger.",
+      "script": [
+        "You promise for a stranger.",
+        "Tonight, you write the plan. Tomorrow, someone else pays.",
+        "Tonight's you is rested, hopeful, and generous with effort.",
+        "Tomorrow's you is tired, busy, and never consulted.",
+        "So the promise breaks. And you call it weakness.",
+        "It was bad planning. You wrote it for a stranger.",
+        "A promise is only worth what tomorrow's you can pay."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "keeping promises to yourself",
+        "mood": "struggle",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "struggle-2611301943-0.jpg",
+        "struggle-2611301943-1.jpg",
+        "struggle-2611301943-2.jpg",
+        "struggle-2611301943-3.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2026-12-24",
+      "scheduled": "2026-12-24T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-17T03:19:17+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-16T19:01:09+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Intensity is not discipline."
@@ -3352,10 +3396,6 @@
     {
       "t": "2026-12-10T22:02:14+01:00",
       "msg": "Neu geschrieben: Reel: Your race will be quiet."
-    },
-    {
-      "t": "2026-12-10T22:00:43+01:00",
-      "msg": "Neu geschrieben: Reel: Waking up is not rising."
     }
   ],
   "last_autoplan": "2026-12-17",
