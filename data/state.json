@@ -3114,10 +3114,54 @@
       "format": "reel",
       "series_date": "2026-12-25",
       "scheduled": "2026-12-25T18:30:00+01:00"
+    },
+    "20261218-0054-8ce679": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-18T00:56:04.657349+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261218-0054-8ce679/cover.jpg"
+      ],
+      "video": "onebetterthought_20261218-0054-8ce679.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261218-0054-8ce679.mp4",
+      "caption": "Day 11/30 · one better thought a day.\n\nThe second attempt rarely feels brave. It feels ordinary, and that is fine.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 12.\n\n#startingagain #discipline #onebetterthought",
+      "topic": "Reel: The first start was easy.",
+      "script": [
+        "The first start was easy.",
+        "You had hope, and no record of failing.",
+        "The second start has no music.",
+        "Excitement won't carry you. A decision will.",
+        "It feels heavy because it is honest.",
+        "You know the cost now. Begin anyway.",
+        "Hope makes the first start. Decision makes the one that lasts."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "starting again after failing",
+        "mood": "struggle",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "struggle-2611301943-4.jpg",
+        "struggle-2611301943-5.jpg",
+        "struggle-2611301943-6.jpg",
+        "struggle-2611301943-7.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2026-12-25",
+      "scheduled": "2026-12-25T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-18T00:56:04+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-18T00:54:34+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -3433,10 +3477,6 @@
     {
       "t": "2026-12-11T22:24:20+01:00",
       "msg": "🛡 @stehtdir.zu – Drittanbietersperre: Schutz vor versteckten Handykosten: Bereits online – nicht erneut veröffentlicht"
-    },
-    {
-      "t": "2026-12-11T22:23:51+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Silence is not weakness."
     }
   ],
   "last_autoplan": "2026-12-18",
