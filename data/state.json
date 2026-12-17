@@ -2530,7 +2530,7 @@
     },
     "20261210-2200-c4f8b5": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-10T22:02:14.261539+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261210-2200-c4f8b5/cover.jpg"
@@ -2568,7 +2568,8 @@
       "scheduled": "2026-12-17T19:00:00+01:00",
       "series_date": "2026-12-17",
       "attempts": 1,
-      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+      "media_id": "17981177337171059",
+      "published": "2026-12-17T19:01:47.764114+01:00"
     },
     "20261210-2206-afbc2f": {
       "channel": "onebetterthought",
@@ -3079,6 +3080,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-17T19:01:47+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Your race will be quiet."
+    },
+    {
       "t": "2026-12-17T19:00:38+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Your race will be quiet.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     },
@@ -3393,10 +3398,6 @@
     {
       "t": "2026-12-11T22:23:51+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: September-Effekt – Nasdaq 100"
-    },
-    {
-      "t": "2026-12-11T22:23:50+01:00",
-      "msg": "⚠️ @stehtdir.zu – Drittanbietersperre: Schutz vor versteckten Handykosten: Instagram-API-Fehler 403: Application request limit reached (neuer Versuch beim nächsten Lauf)"
     }
   ],
   "last_autoplan": "2026-12-17",
