@@ -2784,7 +2784,9 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-18T19:00:00+01:00",
-      "series_date": "2026-12-18"
+      "series_date": "2026-12-18",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
     "20261212-1229-b4ee68": {
       "channel": "onebetterthought",
@@ -3164,6 +3166,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-18T19:00:49+01:00",
+      "msg": "⚠️ @onebetterthought – Reel: Starting again costs pride.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
+    },
+    {
       "t": "2026-12-18T18:31:46+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: 10 Jahre halten – DAX"
     },
@@ -3478,10 +3484,6 @@
     {
       "t": "2026-12-12T12:56:21+01:00",
       "msg": "Neu gerendert: Reel: Waking up is not rising."
-    },
-    {
-      "t": "2026-12-12T12:54:52+01:00",
-      "msg": "Neu gerendert: Reel: A boundary is not cruelty."
     }
   ],
   "last_autoplan": "2026-12-18",
