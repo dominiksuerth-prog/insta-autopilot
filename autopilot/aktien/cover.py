@@ -15,6 +15,7 @@ STYLE = {
     "jahre": ("5 JAHRE", "#ffd60a"),
     "duell": ("DUELL", "#00e5ff"),
     "mythos": ("MYTHOS-CHECK", "#ff4ecd"),
+    "sparplan": ("SPARPLAN", "#00f5a0"),
 }
 # sichtbarer Bereich im Raster (3:4 aus 9:16): y = 0.125 … 0.875 der Bildhöhe
 SAFE_TOP, SAFE_BOTTOM = 0.84, 0.16
@@ -108,7 +109,7 @@ def render(fmt: str, d: dict, opts=None) -> bytes:
     """Titelbild als JPEG (1080x1920)."""
     opts = opts or {}
     label, col = STYLE[fmt]
-    S = Stage()
+    S = Stage(safe=False)
     try:
         S.begin(col, 1.6)
         _tag(S, label, col)
@@ -153,7 +154,7 @@ def _block_text(S, rows, top, bottom, color=INK, max_size=230):
 def render_block(fmt: str, d: dict, opts=None) -> bytes:
     opts = opts or {}
     label, col = STYLE[fmt]
-    S = Stage()
+    S = Stage(safe=False)
     try:
         S.begin(col, 0.5)
         y0, y1 = 0.47, SAFE_TOP + 0.005               # Farbblock: obere Hälfte des sichtbaren Bereichs
@@ -205,7 +206,7 @@ def render_block(fmt: str, d: dict, opts=None) -> bytes:
 
 # ======================================================================= Variante C: Bühne (großes Logo, Balken, Schlagzeile)
 
-C_LABEL = {"jahre": "5 JAHRE NACHGERECHNET", "duell": "AKTIEN-DUELL", "mythos": "MYTHOS-CHECK"}
+C_LABEL = {"jahre": "5 JAHRE NACHGERECHNET", "duell": "AKTIEN-DUELL", "mythos": "MYTHOS-CHECK", "sparplan": "SPARPLAN NACHGERECHNET"}
 
 
 def _particles(S, col, seed):
@@ -262,7 +263,7 @@ def render_stage(fmt: str, d: dict, opts=None) -> bytes:
     opts = opts or {}
     _, col = STYLE[fmt]
     use_logo = opts.get("use_logo", True)
-    S = Stage()
+    S = Stage(safe=False)
     try:
         S.begin(col, 1.2)
         _particles(S, col, hash(str(d.get("symbol") or d.get("shown"))) % 2**32)
@@ -274,7 +275,7 @@ def render_stage(fmt: str, d: dict, opts=None) -> bytes:
                 if img is not None:
                     _white_tile(S, img, [x, 0.585, 0.26, 0.26 * W / H])
             S.text(0.5, 0.66, "VS", S.ANTON, 80, col, ha="center", va="center")
-        elif fmt == "jahre":
+        elif fmt in ("jahre", "sparplan"):
             img = S.logo(d["symbol"]) if use_logo else None
             if img is not None:
                 _white_tile(S, img, [0.32, 0.565, 0.36, 0.36 * W / H])
@@ -282,7 +283,9 @@ def render_stage(fmt: str, d: dict, opts=None) -> bytes:
             S.text(0.5, 0.66, "?!", S.ANTON, 330, col, ha="center", va="center", alpha=0.95)
         _bar(S, C_LABEL[fmt], col, 0.515)
         # Schlagzeile: kleine Zeile + riesiger Name
-        if fmt == "jahre":
+        if fmt == "sparplan":
+            small, big = f"{int(d['rate'])} € IM MONAT SEIT {d['start']} IN", short_name(d["name"]).upper() + "?!"
+        elif fmt == "jahre":
             small, big = f"WIE LIEF {d['years'][-1]} WIRKLICH BEI", short_name(d["name"]).upper() + "?!"
         elif fmt == "duell":
             names = [short_name(l["name"]).upper() for l in d["lines"][:2]]

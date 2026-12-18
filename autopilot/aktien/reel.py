@@ -120,10 +120,21 @@ def disclosure(shown: list) -> str:
 
 # ======================================================================= Zeichenflaeche
 
+# Instagram legt unten Caption/Name/Ton und rechts die Knöpfe über das Video. Alles Wichtige muss darüber liegen.
+# Ursprüngliches Layout (y von unten) -> neues Layout: Ergebnisblock und Grafik rücken nach oben, Titel bleibt.
+SAFE_X = [0.0, 0.022, 0.09, 0.15, 0.185, 0.295, 0.375, 0.725, 0.78, 1.0]
+SAFE_Y = [0.19, 0.20, 0.232, 0.283, 0.315, 0.415, 0.485, 0.735, 0.785, 1.0]
+
+
+def safe_y(y):
+    return float(np.interp(y, SAFE_X, SAFE_Y))
+
+
 class Stage:
     """Eine Figure fuer alle Bilder eines Videos; Hintergrund je Akzentfarbe nur einmal gerechnet."""
 
-    def __init__(self):
+    def __init__(self, safe=True):
+        self.safe = safe            # False für Titelbilder (Raster): dort legt Instagram nichts darüber
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
@@ -142,6 +153,14 @@ class Stage:
         self.base = BG * (0.55 + 0.45 * vign) + glow_top * self.rgb("#5b3dff") * 0.10 + grain
         self.bg_cache, self.logo_cache, self.font_cache = {}, {}, {}
         self.fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
+        _add = self.fig.add_axes
+
+        def add_axes(rect, *a, **k):          # Achsen (Grafik, Logos) in die sichtbare Zone verschieben
+            if self.safe and isinstance(rect, (list, tuple)) and len(rect) == 4:
+                y0, y1 = safe_y(rect[1]), safe_y(rect[1] + rect[3])
+                rect = [rect[0], y0, rect[2], y1 - y0]
+            return _add(rect, *a, **k)
+        self.fig.add_axes = add_axes
 
     @staticmethod
     def rgb(h):
@@ -154,10 +173,33 @@ class Stage:
             self.bg_cache[key] = (np.clip(self.base + self.glow_map * self.rgb(accent) * 0.20 * strength, 0, 1) * 255).astype(np.uint8)
         self.fig.figimage(self.bg_cache[key], 0, 0, zorder=-10)
 
+    @staticmethod
+    def safe_x(x, y, ha):
+        """Rechts unten liegen Instagrams Knöpfe (Like, Kommentar, Teilen) – rechtsbündiges dort etwas nach innen."""
+        return min(x, 0.85) if ha == "right" and y < 0.56 else x
+
     def text(self, x, y, s, fp, size, color=WHITE, **kw):
-        return self.fig.text(x, y, s, fontproperties=fp, fontsize=size, color=color, **kw)
+        if not self.safe:
+            return self.fig.text(x, y, s, fontproperties=fp, fontsize=size, color=color, **kw)
+        y = safe_y(y)
+        return self.fig.text(self.safe_x(x, y, kw.get("ha")), y, s, fontproperties=fp, fontsize=size, color=color, **kw)
+
+    def countdown(self, tt, t0, t1, label="SCHÄTZ MAL!"):
+        """Schätz-Pause: 3 – 2 – 1 groß in der Grafik-Fläche, bevor die Daten laufen (hält Zuschauer, bringt Kommentare)."""
+        if not (t0 <= tt < t1):
+            return
+        step = (t1 - t0) / 3
+        k = int((tt - t0) / step)
+        u = (tt - t0 - k * step) / step
+        a = clamp(min(u / 0.15, (1 - u) / 0.2, 1.0))
+        self.pill(0.5, 0.60, f" {label} ", INK, CUR_COL, 40, fp=self.ANTON, ha="center", alpha=clamp((tt - t0) / 0.2), pad=0.3)
+        self.text(0.5, 0.445, str(3 - k), self.ANTON, 240 * (0.85 + 0.25 * back(min(1, u / 0.35))), CUR_COL,
+                  ha="center", va="center", alpha=a)
 
     def pill(self, x, y, s, fg, bg, size, fp=None, alpha=1.0, ha="left", pad=0.45, va="center"):
+        if self.safe:
+            y = safe_y(y)
+            x = self.safe_x(x, y, ha)
         self.fig.text(x, y, s, color=fg, fontproperties=fp or self.MONO, fontsize=size, ha=ha, va=va, alpha=alpha,
                       bbox=dict(boxstyle=f"round,pad={pad},rounding_size=0.8", fc=bg, ec="none", alpha=alpha))
 
@@ -227,16 +269,16 @@ class Stage:
         for ln, y in zip(title_lines[:3], ys):
             self.text(x0, y, ln, self.ANTON, size)
         if question:
-            a = back((tt - 0.25) / 0.45)
+            a = back((tt + 0.1) / 0.35)
             if a > 0:
                 y = qy
                 self.pill(0.07, y, f" {question} ", INK, CUR_COL, 54 * max(a, 0.01), fp=self.ANTON,
-                          alpha=min(1, clamp((tt - 0.25) / 0.2)), pad=0.25)
+                          alpha=min(1, clamp((tt + 0.1) / 0.15)), pad=0.25)
 
     def footer(self, handle, source="Daten: Yahoo Finance"):
         if handle:
             self.text(0.065, 0.022, handle, self.GROT, 26, alpha=0.85)
-        self.text(0.935, 0.045, f"{source} · keine Anlageberatung", self.GROT_M, 17, DIM, ha="right", alpha=0.8)
+        self.text(0.935, 0.0, f"{source} · keine Anlageberatung", self.GROT_M, 17, DIM, ha="right", alpha=0.8)
 
     def chart_axes(self, rect=(0.14, 0.375, 0.73, 0.35)):
         ax = self.fig.add_axes(list(rect))
@@ -348,7 +390,7 @@ def build_data(symbol: str, years: list, eur: bool = False) -> dict:
 class Jahre:
     key, label = "jahre", "📅 Jahre übereinander"
     hint = "Die Jahre einer Aktie bauen sich nacheinander auf, das letzte zuletzt in Gelb – mit Pointe am Ende."
-    HOOK, PER, LAST, END = 1.5, 2.1, 2.8, 4.0
+    HOOK, PER, LAST, END = 2.4, 2.1, 2.8, 4.0
 
     def prepare(self, p):
         d = build_data(p["ticker"], p["years"], p.get("eur", False))
@@ -449,6 +491,7 @@ class Jahre:
                     hot = y == cur
                     S.pill(0.07 + k * step, 0.09, f"{y}\n{pct(final[y], 0)}", INK if hot else WHITE,
                            CUR_COL if hot else "#262a36", fs, alpha=g, pad=0.55)
+        S.countdown(tt, 0.3, self.HOOK)
         S.footer(st.get("handle"))
 
     def caption(self, d):
@@ -476,7 +519,7 @@ PERIODS = [("1", "1 Jahr", 12), ("3", "3 Jahre", 36), ("5", "5 Jahre", 60), ("10
 class Duell:
     key, label = "duell", "⚔️ Duell"
     hint = "2–3 Aktien oder Indizes laufen gegeneinander, alle starten bei 0 %. Am Ende: Was aus 10.000 € wurde."
-    HOOK, RUN, END = 1.5, 8.0, 4.2
+    HOOK, RUN, END = 2.4, 8.0, 4.2
 
     def prepare(self, p):
         import pandas as pd
@@ -596,6 +639,7 @@ class Duell:
         note = "ohne Dividenden" if d["price_only"] else "mit Dividenden"
         S.text(0.935, 0.065, f"Kursentwicklung {note}{', in Euro' if d['eur'] else ''}", S.GROT_M, 17, DIM,
                ha="right", alpha=0.8)
+        S.countdown(tt, 0.3, self.HOOK)
         S.footer(st.get("handle"))
 
     def _row(self, S, l, y, value, vcol, st, alpha=1.0, size=56):
@@ -728,7 +772,7 @@ def verdict(hits, n):
 class Mythos:
     key, label = "mythos", "🔎 Mythos-Check"
     hint = "Eine Börsenweisheit, Jahr für Jahr mit echten Kursen geprüft. Balken grün = stimmte, rot = stimmte nicht."
-    HOOK, RUN, END = 2.0, 7.0, 4.2
+    HOOK, RUN, END = 2.4, 7.0, 4.2
 
     def prepare(self, p):
         from . import indices
@@ -814,6 +858,7 @@ class Mythos:
         S.text(0.935, 0.065, f"{d['name']} {first}–{last}, Monatsschlusskurse"
                f"{', ohne Dividenden' if not d['tr'] else ''}{', in Euro' if d['eur'] else ''}",
                S.GROT_M, 17, DIM, ha="right", alpha=0.8)
+        S.countdown(tt, 0.3, self.HOOK)
         S.footer(st.get("handle"))
 
     def _fact(self, d):
@@ -864,7 +909,7 @@ def _funds_line(funds, max_len=44):
 class Fonds:
     key, label = "fonds", "🏦 Hedgefonds-Käufe"
     hint = "Die größten Neukäufe der Hedgefonds aus deiner 13F-Liste im letzten Quartal, mit Logos."
-    HOOK, ROW, HOLD, END = 1.8, 1.0, 0.8, 4.0
+    HOOK, ROW, HOLD, END = 2.4, 1.0, 0.8, 4.0
 
     def prepare(self, p):
         from . import f13
@@ -934,6 +979,7 @@ class Fonds:
                    S.GROT, 32, WHITE, alpha=g2, linespacing=1.25, va="top")
         S.text(0.935, 0.065, f"Quelle: SEC-13F-Meldungen{', zuletzt ' + d['filed'].strftime('%d.%m.%Y') if d['filed'] else ''}",
                S.GROT_M, 17, DIM, ha="right", alpha=0.8)
+        S.countdown(tt, 0.3, self.HOOK)
         S.footer(st.get("handle"), "Daten: SEC")
 
     def caption(self, d):
@@ -946,7 +992,133 @@ class Fonds:
         return out
 
 
-FORMATS = {f.key: f for f in (Jahre(), Duell(), Mythos(), Fonds())}
+# ======================================================================= Format: Sparplan
+
+class Sparplan:
+    key, label = "sparplan", "💶 Sparplan"
+    hint = "Fester Betrag jeden Monat seit einem Startjahr: eingezahlt gegen Depotwert. Am Ende: Was daraus wurde."
+    HOOK, RUN, END = 2.4, 8.0, 4.4
+
+    def prepare(self, p):
+        import pandas as pd
+        from . import indices
+        sym = p.get("ticker")
+        if not sym:
+            raise ValueError("Bitte einen Kurs wählen")
+        rate = float(p.get("monthly") or 100)
+        eur = p.get("eur", True)
+        s = indices.close(sym, eur).dropna()
+        if s.empty:
+            raise ValueError(f"Keine Kurse für {sym}")
+        start_year = int(p.get("start") or (s.index[-1].year - int(p.get("years") or 10)))
+        start_year = max(start_year, s.index[0].year + (0 if s.index[0].month == 1 else 1))
+        s = s[s.index >= pd.Timestamp(start_year, 1, 1)]
+        if len(s) < 250:
+            raise ValueError(f"Zu wenig Kurse für {sym}")
+        # Kauf jeweils am ersten Handelstag des Monats (ohne Kosten, ohne Steuern)
+        buy = s.groupby(s.index.to_period("M")).head(1)
+        units = (rate / buy).cumsum()
+        paid = pd.Series(rate * np.arange(1, len(buy) + 1), index=buy.index)
+        wk = s.resample("W-FRI").last().dropna()
+        u = units.reindex(wk.index.union(units.index)).ffill().reindex(wk.index).fillna(0)
+        pd_ = paid.reindex(wk.index.union(paid.index)).ffill().reindex(wk.index).fillna(0)
+        val = (u * wk).values
+        t0, t1 = wk.index[0], s.index[-1]
+        span = (t1 - t0).days or 1
+        x = np.array([(t - t0).days / span for t in wk.index])
+        final, invested = float(units.iloc[-1] * s.iloc[-1]), float(paid.iloc[-1])
+        name = short_name(indices.name_of(sym))
+        title = p.get("title") or f"{int(rate)} € IM MONAT IN {name.upper()}"
+        q = p.get("question") or "WAS IST DARAUS GEWORDEN?"
+        return {"format": "sparplan", "symbol": sym, "name": name, "rate": rate, "start": start_year,
+                "dates": wk.index, "x": x, "val": val, "paid": pd_.values, "t0": t0, "t1": t1,
+                "final": final, "invested": invested, "months": len(buy), "eur": eur,
+                "title_lines": wrap(title.upper(), 16, 3), "question": q.upper(), "shown": [sym]}
+
+    def total(self, d):
+        return self.HOOK + self.RUN + 0.2 + self.END
+
+    def preview_times(self, d):
+        return [self.HOOK + self.RUN * 0.6, self.total(d) - 0.2]
+
+    def draw(self, S, d, tt, st, snap=False):
+        import pandas as pd
+        prog = ease((tt - self.HOOK) / self.RUN) if tt >= self.HOOK else 0.0
+        end_start = self.HOOK + self.RUN + 0.2
+        in_end = tt >= end_start
+        n = max(1, int(np.searchsorted(d["x"], prog, side="right")))
+        v, pdv = d["val"][n - 1], d["paid"][n - 1]
+        good = v >= pdv
+        col = UP if good else DOWN
+        S.begin(col if prog > 0 else CUR_COL, 1.0 if prog > 0 else 0.4)
+        S.story([(self.HOOK, self.RUN, col), (end_start, self.END, CUR_COL)], tt)
+        S.header(f"SPARPLAN  ·  SEIT {d['start']}{'  ·  IN €' if d['eur'] else ''}", d["title_lines"], tt,
+                 d["question"])
+
+        ax = S.chart_axes((0.14, 0.40, 0.73, 0.30))
+        thi = max(d["rate"] * 12, float(np.max(d["val"][:n])), float(np.max(d["paid"][:n]))) if prog > 0 \
+            else d["rate"] * 12
+        lo, hi = st["lim"].to(0.0, thi * 1.12, snap)
+        ax.set_xlim(-0.01, 1.04); ax.set_ylim(lo, hi)
+        mpl = S.mpl
+        ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4))
+        ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(
+            lambda y, _: (f"{y / 1000:.0f}k €" if y >= 1000 else f"{y:.0f} €")))
+        span = (d["t1"] - d["t0"]).days or 1
+        yrs = list(range(d["t0"].year + 1, d["t1"].year + 1))
+        step = max(1, math.ceil(len(yrs) / 5))
+        ax.set_xticks([(pd.Timestamp(y, 1, 1) - d["t0"]).days / span for y in yrs[::step]])
+        ax.set_xticklabels([str(y) for y in yrs[::step]])
+        S.style_ticks(ax)
+        if prog > 0:
+            xs = d["x"][:n]
+            ax.fill_between(xs, 0, d["paid"][:n], color="#ffffff", alpha=0.10, lw=0, zorder=3)
+            ax.plot(xs, d["paid"][:n], color="#ffffff", alpha=0.55, lw=3, ls=(0, (4, 3)), zorder=4)
+            ax.fill_between(xs, d["paid"][:n], d["val"][:n], where=d["val"][:n] >= d["paid"][:n],
+                            color=UP, alpha=0.16, lw=0, zorder=3, interpolate=True)
+            ax.fill_between(xs, d["paid"][:n], d["val"][:n], where=d["val"][:n] < d["paid"][:n],
+                            color=DOWN, alpha=0.16, lw=0, zorder=3, interpolate=True)
+            ax.plot(xs, d["val"][:n], color=col, lw=5, solid_capstyle="round", zorder=6,
+                    path_effects=S.glow(col, 4))
+            ax.scatter([xs[-1]], [v], s=150, color="#ffffff", zorder=8, edgecolor=col, linewidth=5)
+
+        if not in_end:
+            if prog > 0:
+                S.text(0.07, 0.315, "EINGEZAHLT", S.MONO_M, 24, DIM)
+                S.text(0.07, 0.265, euro(pdv), S.ANTON, 60, WHITE, va="center")
+                S.text(0.93, 0.315, "DEPOTWERT", S.MONO_M, 24, DIM, ha="right")
+                S.text(0.93, 0.265, euro(v), S.ANTON, 60, col, va="center", ha="right")
+                cur_t = d["t0"] + pd.Timedelta(days=prog * span)
+                S.text(0.07, 0.215, f"STAND {cur_t:%m/%Y}", S.MONO_M, 22, DIM)
+        else:
+            u = tt - end_start
+            a = ease(u / 0.4)
+            S.text(0.065, 0.335, f"AUS {euro(d['invested'])} EINGEZAHLT WURDEN", S.MONO_M, 26, DIM, alpha=a)
+            g = ease((u - 0.25) / 0.4)
+            if g > 0:
+                S.text(0.065, 0.27, euro(d["final"]), S.ANTON, 120 * (0.9 + 0.1 * g),
+                       CUR_COL if d["final"] >= d["invested"] else DOWN, va="center", alpha=g)
+            g = ease((u - 1.0) / 0.4)
+            if g > 0:
+                mult = d["final"] / d["invested"] if d["invested"] else 0
+                txt = f" {mult:.1f}-FACH  ·  {pct((mult - 1) * 100, 0)} ".replace(".", ",")
+                S.pill(0.07, 0.205, txt, INK, UP if mult >= 1 else DOWN, 30, fp=S.GROT, alpha=g, pad=0.35)
+        S.text(0.935, 0.065, f"Kauf am 1. Handelstag/Monat, ohne Kosten & Steuern{', in Euro' if d['eur'] else ''}",
+               S.GROT_M, 17, DIM, ha="right", alpha=0.8)
+        S.countdown(tt, 0.3, self.HOOK)
+        S.footer(st.get("handle"))
+
+    def caption(self, d):
+        mult = d["final"] / d["invested"] if d["invested"] else 0
+        return [f"{int(d['rate'])} € im Monat in {d['name']} – seit {d['start']} 💶", "",
+                f"Eingezahlt: {euro(d['invested'])} ({d['months']} Monate)",
+                f"Depotwert heute: {euro(d['final'])} → {str(round(mult, 1)).replace('.', ',')}-fach",
+                "", f"Beispielrechnung: Kauf jeweils am ersten Handelstag des Monats, Kurse"
+                f"{' in Euro' if d['eur'] else ''}, ohne Kosten, Steuern und Dividenden.",
+                "Vergangene Renditen sind keine Garantie für die Zukunft."]
+
+
+FORMATS = {f.key: f for f in (Jahre(), Duell(), Mythos(), Fonds(), Sparplan())}
 HASHTAGS = "#aktien #börse #investieren #etf #finanzen #aktienmarkt #nachgerechnet"
 
 

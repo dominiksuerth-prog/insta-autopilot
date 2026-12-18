@@ -12,12 +12,14 @@
     "fr",
     "so"
   ],
-  "time": "18:30",
+  "time": "07:30",
   "autoplan_days": 7,
   "logos": true,
   "cta_hint": "",
   "competitors_weekly": true,
   "engage_daily": true,
   "engage_hour": 8,
-  "engage_count": 5
+  "engage_count": 5,
+  "window_start": "06:30",
+  "window_end": "09:30"
 }

@@ -13,6 +13,8 @@ import time
 import urllib.request
 from pathlib import Path
 
+from datetime import datetime
+
 from . import indices, reel
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,6 +26,11 @@ IDEA_PROMPT = """Du planst ein Reel für den Instagram-Kanal {handle} ("Aktien n
 keine Empfehlungen). Wähle GENAU EIN Reel.
 
 Formate:
+- "sparplan": HAUPTFORMAT. Ein fester Betrag jeden Monat seit einem Startjahr in EINE Aktie oder einen Index
+  ("100 € im Monat seit 2016 in Nvidia"). Zeigt eingezahlt gegen Depotwert. Nimm Namen, über die gerade
+  geredet wird (Nvidia, Rheinmetall, Tesla, Apple, SAP, Allianz, S&P 500, DAX …),
+  und mal auch einen Verlierer (z. B. Bayer) – Überraschungen funktionieren am besten.
+  "start" = Startjahr (2010–2022), "monthly" = 25, 50, 100 oder 250.
 - "jahre": EINE Aktie oder ein Index, die letzten 5 Kalenderjahre übereinander (laufendes Jahr in Gelb).
   Gut für bekannte Namen mit Gesprächswert (Nvidia, Tesla, SAP, Rheinmetall, Allianz …).
 - "duell": 2 (selten 3) Werte gegeneinander über einen Zeitraum ("1","3","5","10" Jahre). Sinnvolle Paare:
@@ -38,7 +45,8 @@ Alle Kurse werden in Euro umgerechnet (Zielgruppe: Deutschland).
 
 Ziel: Reels, die man einem Freund schickt ("Siehst du!", "Hab ich doch gesagt"). Das schaffen Überraschungen
 gegen das Bauchgefühl und Lager-Fragen, über die Leute streiten – kein Rückblick für Aktionäre.
-Mischung: etwa 40 % "mythos", 40 % "duell", 20 % "jahre". Schau auf die bisherigen Reels unten und nimm das
+Mischung: etwa 50 % "sparplan", 25 % "duell", 15 % "mythos", 10 % "jahre". Nie zweimal hintereinander
+dasselbe Format außer "sparplan". Schau auf die bisherigen Reels unten und nimm das
 Format, das gemessen daran gerade zu kurz kommt; nie zweimal hintereinander "jahre".
 Gute Duelle sind Lager-Fragen: DAX vs. S&P 500, Aktie vs. ihr Index, Nvidia vs. AMD, Rivalen einer Branche.
 "jahre" nur für Namen, über die gerade alle reden.
@@ -57,8 +65,10 @@ IDEA_TOOL = {
     "name": "save_reel",
     "description": "Speichert die Reel-Idee.",
     "input_schema": {"type": "object", "properties": {
-        "format": {"type": "string", "enum": ["jahre", "duell", "mythos"]},
-        "tickers": {"type": "array", "items": {"type": "string"}, "description": "1 Kürzel (jahre/mythos) oder 2–3 (duell)"},
+        "format": {"type": "string", "enum": ["sparplan", "jahre", "duell", "mythos"]},
+        "start": {"type": "integer", "description": "nur sparplan: Startjahr"},
+        "monthly": {"type": "integer", "enum": [25, 50, 100, 250], "description": "nur sparplan: Euro pro Monat"},
+        "tickers": {"type": "array", "items": {"type": "string"}, "description": "1 Kürzel (sparplan/jahre/mythos) oder 2–3 (duell)"},
         "period": {"type": "string", "enum": ["1", "3", "5", "10"]},
         "myth": {"type": "string", "enum": ["sellinmay", "dezember", "januar", "nachminus", "september", "rekord", "zehnjahre"]},
         "question": {"type": "string"},
@@ -71,6 +81,8 @@ VERDICT_TEXT = {"STIMMT MEISTENS": "Stimmt meistens", "STIMMT NICHT": "Stimmt ni
 def describe(idea):
     f, t = idea["format"], idea["tickers"]
     names = [reel.short_name(indices.name_of(x)) for x in t]
+    if f == "sparplan":
+        return f"Sparplan: {idea.get('monthly', 100)} €/Monat in {names[0]} seit {idea.get('start', '')}"
     if f == "jahre":
         return f"Jahre: {names[0]} – letzte 5 Jahre"
     if f == "duell":
@@ -83,6 +95,13 @@ def _validate(idea):
     t = [x.strip().upper() for x in idea.get("tickers") or [] if x.strip().upper() in UNI]
     if f == "jahre" and len(t) >= 1:
         return {"format": f, "tickers": t[:1], "question": idea.get("question", "")}
+    if f == "sparplan" and len(t) >= 1:
+        try:
+            start = min(max(int(idea.get("start") or 2016), 2005), datetime.now().year - 3)
+        except (TypeError, ValueError):
+            start = 2016
+        monthly = idea.get("monthly") if idea.get("monthly") in (25, 50, 100, 250) else 100
+        return {"format": f, "tickers": t[:1], "start": start, "monthly": monthly, "question": idea.get("question", "")}
     if f == "duell" and len(t) >= 2:
         return {"format": f, "tickers": t[:3], "period": idea.get("period") or "10", "question": idea.get("question", "")}
     if f == "mythos":
@@ -132,6 +151,9 @@ def _params(idea):
             raise ValueError(f"Keine Kurse für {t[0]}")
         last = s.index[-1].year
         return {"ticker": t[0], "years": list(range(last - 4, last + 1)), "eur": True, "question": q}
+    if f == "sparplan":
+        return {"ticker": t[0], "start": idea.get("start", 2016), "monthly": idea.get("monthly", 100), "eur": True,
+                "question": q}
     if f == "duell":
         return {"tickers": t, "period": idea.get("period", "10"), "eur": True, "question": q}
     return {"ticker": t[0], "myth": idea.get("myth", "sellinmay"), "eur": False, "question": q}
@@ -155,6 +177,8 @@ def send_line(fmt, d):
         v, _ = reel.verdict(d["hits"], len(d["rows"]))
         who = {"STIMMT NICHT": "der noch an", "STIMMT MEISTENS": "der nicht an"}.get(v, "der fest an")
         return f"📩 Schick das jemandem, {who} „{d['meta']['short']}“ glaubt."
+    if fmt == "sparplan":
+        return f"📩 Schick das jemandem, der immer sagt: „Hätte ich mal damals …“"
     if fmt == "duell":
         worst = min(d["lines"], key=lambda l: l["final"])["name"]
         return f"📩 Schick das jemandem aus Team {worst}."
@@ -163,6 +187,9 @@ def send_line(fmt, d):
 
 def guess_line(fmt, d):
     """Schätzfrage als erste Zeile: wer vorher tippt, schaut bis zur Auflösung (Wettbewerbs-Analyse 12/2026)."""
+    if fmt == "sparplan":
+        return (f"Schätz mal, bevor du schaust: Was wurde aus {int(d['rate'])} € im Monat in "
+                f"{reel.short_name(d['name'])} seit {d['start']}? 🤔")
     if fmt == "jahre":
         return f"Tipp ab, bevor du schaust: In welchem Jahr lief {reel.short_name(d['name'])} am besten? 🤔"
     if fmt == "duell":
