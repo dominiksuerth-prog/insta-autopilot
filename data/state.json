@@ -1902,7 +1902,7 @@
     "20261203-0525-82c1f2": {
       "channel": "stehtdirzu",
       "topic": "Gewährleistung vs. Garantie: der Unterschied, der Geld bringt",
-      "status": "approved",
+      "status": "published",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261203-0525-82c1f2/2.jpg",
@@ -1922,7 +1922,9 @@
         "'Frist setzen' ohne konkrete Tage formuliert, weil die Faktenbasis keine Nachfrist nennt."
       ],
       "created": "2026-12-03T05:26:15.520326+01:00",
-      "scheduled": "2026-12-18T18:00:00+01:00"
+      "scheduled": "2026-12-18T18:00:00+01:00",
+      "media_id": "18103492607676787",
+      "published": "2026-12-18T18:01:12.126319+01:00"
     },
     "20261204-0633-d7cb3e": {
       "channel": "aktien_nachgerechnet",
@@ -3159,6 +3161,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-18T18:01:12+01:00",
+      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Gewährleistung vs. Garantie: der Unterschied, der Geld bringt"
+    },
+    {
       "t": "2026-12-18T00:56:04+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -3473,10 +3479,6 @@
     {
       "t": "2026-12-12T12:30:42+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-11T22:24:20+01:00",
-      "msg": "🛡 @stehtdir.zu – Drittanbietersperre: Schutz vor versteckten Handykosten: Bereits online – nicht erneut veröffentlicht"
     }
   ],
   "last_autoplan": "2026-12-18",
