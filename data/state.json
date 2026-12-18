@@ -2723,7 +2723,7 @@
     },
     "20261211-0523-b8cd44": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-11T05:25:06.161934+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261211-0523-b8cd44/cover.jpg"
@@ -2744,7 +2744,8 @@
       "format": "reel",
       "scheduled": "2026-12-18T18:30:00+01:00",
       "attempts": 1,
-      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+      "media_id": "18234653098331191",
+      "published": "2026-12-18T18:31:46.044041+01:00"
     },
     "20261211-0525-cbbcd5": {
       "channel": "onebetterthought",
@@ -3163,6 +3164,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-18T18:31:46+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: 10 Jahre halten – DAX"
+    },
+    {
       "t": "2026-12-18T18:30:43+01:00",
       "msg": "⚠️ @aktien_nachgerechnet – Mythos: 10 Jahre halten – DAX: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     },
@@ -3477,10 +3482,6 @@
     {
       "t": "2026-12-12T12:54:52+01:00",
       "msg": "Neu gerendert: Reel: A boundary is not cruelty."
-    },
-    {
-      "t": "2026-12-12T12:53:36+01:00",
-      "msg": "Neu gerendert: Reel: Won the wrong race."
     }
   ],
   "last_autoplan": "2026-12-18",
