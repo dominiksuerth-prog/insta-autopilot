@@ -2742,7 +2742,9 @@
       "topic": "Mythos: 10 Jahre halten – DAX",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-18T18:30:00+01:00"
+      "scheduled": "2026-12-18T18:30:00+01:00",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
     "20261211-0525-cbbcd5": {
       "channel": "onebetterthought",
@@ -3161,6 +3163,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-18T18:30:43+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet – Mythos: 10 Jahre halten – DAX: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
+    },
+    {
       "t": "2026-12-18T18:01:12+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Gewährleistung vs. Garantie: der Unterschied, der Geld bringt"
     },
@@ -3475,10 +3481,6 @@
     {
       "t": "2026-12-12T12:53:36+01:00",
       "msg": "Neu gerendert: Reel: Won the wrong race."
-    },
-    {
-      "t": "2026-12-12T12:30:42+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-18",
