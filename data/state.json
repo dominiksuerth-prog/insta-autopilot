@@ -2749,7 +2749,7 @@
     },
     "20261211-0525-cbbcd5": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "failed",
       "created": "2026-12-11T05:26:28.110363+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261211-0525-cbbcd5/cover.jpg"
@@ -2785,7 +2785,7 @@
       "check": [],
       "scheduled": "2026-12-18T19:00:00+01:00",
       "series_date": "2026-12-18",
-      "attempts": 1,
+      "attempts": 2,
       "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     },
     "20261212-1229-b4ee68": {
@@ -3166,6 +3166,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-18T19:01:51+01:00",
+      "msg": "⛔ @onebetterthought – Reel: Starting again costs pride.: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    },
+    {
       "t": "2026-12-18T19:00:49+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Starting again costs pride.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     },
@@ -3480,10 +3484,6 @@
     {
       "t": "2026-12-12T12:57:55+01:00",
       "msg": "Neu gerendert: Reel: Your race will be quiet."
-    },
-    {
-      "t": "2026-12-12T12:56:21+01:00",
-      "msg": "Neu gerendert: Reel: Waking up is not rising."
     }
   ],
   "last_autoplan": "2026-12-18",
