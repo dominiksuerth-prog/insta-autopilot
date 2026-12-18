@@ -9,10 +9,12 @@ from . import library, render
 ROOT = Path(__file__).resolve().parent.parent.parent
 MAX_CLIPS_PER_MONTH = 9          # je Clip ca. 0,42 $ (Omni 1.2, 5 s) – hält den Monat unter der 4,50-€-Bremse
 
-THEMES = ["self-respect", "keeping promises to yourself", "boundaries", "walking alone for a while",
-          "consistency over intensity", "restraint and staying quiet", "discipline when motivation is gone",
-          "starting again after failing", "the quiet work nobody sees", "running your own race",
-          "patience with slow progress", "owning your mornings"]
+THEMES = [  # 12/2026: Fokus auf Selbstwert & Menschen – laut Wettbewerbs-Analyse die stärksten Themen der Nische
+    "boundaries with people who drain you", "people-pleasing and always saying yes", "self-respect",
+    "letting go of people who don't choose you", "being the one who always gives", "silence as an answer",
+    "not explaining yourself to everyone", "outgrowing people", "being underestimated",
+    "keeping promises to yourself", "trusting yourself again", "staying calm when provoked",
+    "walking alone for a while", "choosing peace over being right"]
 
 PROMPT = """You write short, cinematic voice-over scripts for the faceless Instagram account {handle}
 (black-and-white, quiet mentor voice, deep male narrator). Tone: calm, honest, a little hard – never shouting,
@@ -21,7 +23,8 @@ never cheesy. No clichés like "grind", "hustle", "beast mode", no soft therapy 
 
 Theme for this reel: {theme}
 Format: {fmt}
-- "sermon": 5 to 7 short spoken lines (max 12 words each, most shorter), building to one hard, quotable last line.
+- "sermon": 4 or 5 short spoken lines (max 10 words each, most shorter), building to one hard, quotable last line.
+  The whole reel must stay under 20 seconds – cut every word that is not needed.
 - "short": exactly 2 or 3 short spoken lines (max 10 words each) – a quick, screenshot-worthy thought.
 
 Hook and loop rules (important):
@@ -44,8 +47,7 @@ Also choose:
 - "clip_motion": one sentence describing subtle, slow, realistic motion for animating a still photo of that mood
   (breathing, rain, dust in light, slow push-in). No fast moves, no cuts.
 - "caption": line 1 adds ONE new thought (max 12 words, not a copy of the script).{question}
-  Then exactly this line: "Send this to someone who needs it tonight."
-  Then exactly 3 relevant lowercase hashtags on one line.
+  Then exactly 3 relevant lowercase hashtags on one line. No calls to share, follow, like or comment.
 
 Answer with JSON only: {{"lines": [...], "mood": "...", "clip_mood": "...", "clip_motion": "...", "caption": "..."}}"""
 
@@ -225,7 +227,7 @@ RECYCLE_TOP_SHARE = 0.2      # nur die besten 20 % nach Aufrufen
 CAPTION_PROMPT = """Write a fresh Instagram caption for this reel on {handle} (black-and-white, calm mentor voice).
 Script: {script}
 Line 1: one new thought (max 12 words, not a copy of the script).{question}
-Then exactly: "Send this to someone who needs it tonight." Then exactly 3 relevant lowercase hashtags on one line.
+Then exactly 3 relevant lowercase hashtags on one line. No calls to share, follow, like or comment.
 Answer with the caption text only."""
 
 

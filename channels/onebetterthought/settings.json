@@ -14,14 +14,15 @@
     "sa",
     "so"
   ],
-  "time": "19:00",
+  "time": "02:30",
   "autoplan_days": 7,
-  "cta_hint": "Last line of the caption: 'Save this for later – and send it to someone who needs it.'",
   "reel_mode": "obt",
   "reel_every": 2,
   "competitors_weekly": true,
   "engage_daily": true,
   "engage_hour": 17,
   "engage_count": 5,
-  "series_start": "2026-12-15"
+  "series_start": "2026-12-15",
+  "window_start": "01:00",
+  "window_end": "04:30"
 }
