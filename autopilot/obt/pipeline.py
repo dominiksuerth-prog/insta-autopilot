@@ -135,7 +135,7 @@ def series_caption(caption, si):
     while body and not body[0].strip():
         body.pop(0)
     head = [f"Day {si['n']}/30 · one better thought a day.", ""] if si else []
-    foot = ["", SHARE_LINE] + ([f"Follow so you don't miss day {si['n'] + 1}."] if si and si["n"] < 30 else [])
+    foot = []      # 12/2026: keine „Send this …“/„Follow …“-Aufrufe mehr – Instagram stuft das als Engagement-Köder ein
     return "\n".join(head + body + foot + ([""] + tags if tags else []))
 
 

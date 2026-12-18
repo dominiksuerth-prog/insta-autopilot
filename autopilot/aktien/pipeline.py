@@ -141,12 +141,12 @@ def comment_question(fmt, d, key):
     """Folge-Grund: Zuschauer wünschen sich die nächste Aktie – die wird wirklich nachgerechnet (Wunsch-Format)."""
     if fmt == "duell":
         return ("💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – "
-                "Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.")
+                "Wünsche kommen ins nächste Reel.")
     if fmt == "mythos":
         return ("💬 Welche Börsenregel soll ich als Nächstes prüfen? Schreib sie in die Kommentare – "
-                "Wünsche kommen ins nächste Reel. Folg mir, damit du das Ergebnis nicht verpasst.")
+                "Wünsche kommen ins nächste Reel.")
     return ("💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – "
-            "Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.")
+            "Wünsche kommen ins nächste Reel.")
 
 
 def send_line(fmt, d):

@@ -2761,7 +2761,7 @@
     },
     "20261211-0525-cbbcd5": {
       "channel": "onebetterthought",
-      "status": "failed",
+      "status": "approved",
       "created": "2026-12-11T05:26:28.110363+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261211-0525-cbbcd5/cover.jpg"
@@ -2795,10 +2795,9 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-18T19:00:00+01:00",
+      "scheduled": "2026-12-19T19:00:00+01:00",
       "series_date": "2026-12-18",
-      "attempts": 2,
-      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+      "attempts": 0
     },
     "20261212-1229-b4ee68": {
       "channel": "onebetterthought",
@@ -2809,7 +2808,7 @@
       ],
       "video": "onebetterthought_20261212-1229-b4ee68.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261212-1229-b4ee68.mp4",
-      "caption": "Day 5/30 · one better thought a day.\n\nThe second attempt starts with a map the first never had.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 6.\n\n#startingagain #discipline #onebetterthought",
+      "caption": "Day 5/30 · one better thought a day.\n\nThe second attempt starts with a map the first never had.\n\n#startingagain #discipline #onebetterthought",
       "topic": "Reel: Again is not zero.",
       "script": [
         "Again is not zero.",
@@ -2837,7 +2836,7 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-19T19:00:00+01:00",
+      "scheduled": "2026-12-20T19:00:00+01:00",
       "series_date": "2026-12-19"
     },
     "20261213-0416-5f22ab": {
@@ -2849,7 +2848,7 @@
       ],
       "video": "aktien_nachgerechnet_20261213-0416-5f22ab.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261213-0416-5f22ab.mp4",
-      "caption": "Tipp vorher: Wer liegt nach 3 Jahren vorn? 🤔\n\nNvidia vs. Advanced Micro Devices – 3 Jahre im direkten Vergleich ⚔️\n\nAdvanced Micro Devices: +208,1% → aus 10.000 € wurden 30.806 €\nNvidia: +168,0% → aus 10.000 € wurden 26.801 €\n\nZeitraum: 12/2023 bis 12/2026, Kursentwicklung ohne Dividenden, in Euro.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.\n📩 Schick das jemandem aus Team Nvidia.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "caption": "Tipp vorher: Wer liegt nach 3 Jahren vorn? 🤔\n\nNvidia vs. Advanced Micro Devices – 3 Jahre im direkten Vergleich ⚔️\n\nAdvanced Micro Devices: +208,1% → aus 10.000 € wurden 30.806 €\nNvidia: +168,0% → aus 10.000 € wurden 26.801 €\n\nZeitraum: 12/2023 bis 12/2026, Kursentwicklung ohne Dividenden, in Euro.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem aus Team Nvidia.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
       "idea": {
         "format": "duell",
         "tickers": [
@@ -2873,7 +2872,7 @@
       ],
       "video": "onebetterthought_20261213-0418-d64a60.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261213-0418-d64a60.mp4",
-      "caption": "Day 6/30 · one better thought a day.\n\nThe person ahead of you started with things you cannot see.\nWhose pace have you been running lately?\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 7.\n\n#runyourownrace #quietdiscipline #onebetterthought",
+      "caption": "Day 6/30 · one better thought a day.\n\nThe person ahead of you started with things you cannot see.\nWhose pace have you been running lately?\n\n#runyourownrace #quietdiscipline #onebetterthought",
       "topic": "Reel: Their pace is not yours.",
       "script": [
         "Their pace is not yours.",
@@ -2901,7 +2900,7 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-20T19:00:00+01:00",
+      "scheduled": "2026-12-21T19:00:00+01:00",
       "series_date": "2026-12-20"
     },
     "20261214-0915-b60ea3": {
@@ -2913,7 +2912,7 @@
       ],
       "video": "aktien_nachgerechnet_20261214-0915-b60ea3.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261214-0915-b60ea3.mp4",
-      "caption": "Stimmt die Börsenregel – oder nicht? Tipp ab, bevor du schaust. 🤔\n\n„Erholung nach Minus-Jahr“ – nachgerechnet 🔎\n\nBehauptung: Das Jahr nach einem Minus-Jahr endet im Plus.\nGeprüft mit dem DAX, 1991–2023: stimmte in 8 von 10 Jahren (80 %).\nUrteil: Stimmt meistens.\n\nØ Rendite im Folgejahr +14,0% · 10 Minus-Jahre seit 1990.\nGrundlage: Monatsschlusskurse.\nEine Regel, die in der Vergangenheit oft stimmte, muss es in Zukunft nicht.\n\n💬 Welche Börsenregel soll ich als Nächstes prüfen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel. Folg mir, damit du das Ergebnis nicht verpasst.\n📩 Schick das jemandem, der nicht an „Erholung nach Minus-Jahr“ glaubt.\n\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "caption": "Stimmt die Börsenregel – oder nicht? Tipp ab, bevor du schaust. 🤔\n\n„Erholung nach Minus-Jahr“ – nachgerechnet 🔎\n\nBehauptung: Das Jahr nach einem Minus-Jahr endet im Plus.\nGeprüft mit dem DAX, 1991–2023: stimmte in 8 von 10 Jahren (80 %).\nUrteil: Stimmt meistens.\n\nØ Rendite im Folgejahr +14,0% · 10 Minus-Jahre seit 1990.\nGrundlage: Monatsschlusskurse.\nEine Regel, die in der Vergangenheit oft stimmte, muss es in Zukunft nicht.\n\n💬 Welche Börsenregel soll ich als Nächstes prüfen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem, der nicht an „Erholung nach Minus-Jahr“ glaubt.\n\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
       "idea": {
         "format": "mythos",
         "tickers": [
@@ -2936,7 +2935,7 @@
       ],
       "video": "onebetterthought_20261214-0917-4501a9.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261214-0917-4501a9.mp4",
-      "caption": "Day 7/30 · one better thought a day.\n\nThe smallest promise you break is the one you remember longest.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 8.\n\n#selfdiscipline #keepyourword #onebetterthought",
+      "caption": "Day 7/30 · one better thought a day.\n\nThe smallest promise you break is the one you remember longest.\n\n#selfdiscipline #keepyourword #onebetterthought",
       "topic": "Reel: You don't trust yourself.",
       "script": [
         "You don't trust yourself.",
@@ -2964,7 +2963,7 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-21T19:00:00+01:00",
+      "scheduled": "2026-12-22T19:00:00+01:00",
       "series_date": "2026-12-21"
     },
     "20261215-0639-3743da": {
@@ -2976,7 +2975,7 @@
       ],
       "video": "onebetterthought_20261215-0639-3743da.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261215-0639-3743da.mp4",
-      "caption": "Day 8/30 · one better thought a day.\n\nThe people who benefit most from your yes will protest your no.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 9.\n\n#boundaries #selfrespect #quietstrength",
+      "caption": "Day 8/30 · one better thought a day.\n\nThe people who benefit most from your yes will protest your no.\n\n#boundaries #selfrespect #quietstrength",
       "topic": "Reel: Always available. Never valued.",
       "script": [
         "Always available. Never valued.",
@@ -3004,7 +3003,7 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-22T19:00:00+01:00",
+      "scheduled": "2026-12-23T19:00:00+01:00",
       "series_date": "2026-12-22"
     },
     "20261216-0235-19ae77": {
@@ -3016,7 +3015,7 @@
       ],
       "video": "aktien_nachgerechnet_20261216-0235-19ae77.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261216-0235-19ae77.mp4",
-      "caption": "Tipp vorher: Wer liegt nach 5 Jahren vorn? 🤔\n\nAdidas vs. Nike – 5 Jahre im direkten Vergleich ⚔️\n\nAdidas: -31,8% → aus 10.000 € wurden 6.821 €\nNike: -75,1% → aus 10.000 € wurden 2.488 €\n\nZeitraum: 12/2021 bis 12/2026, Kursentwicklung ohne Dividenden, in Euro.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.\n📩 Schick das jemandem aus Team Nike.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "caption": "Tipp vorher: Wer liegt nach 5 Jahren vorn? 🤔\n\nAdidas vs. Nike – 5 Jahre im direkten Vergleich ⚔️\n\nAdidas: -31,8% → aus 10.000 € wurden 6.821 €\nNike: -75,1% → aus 10.000 € wurden 2.488 €\n\nZeitraum: 12/2021 bis 12/2026, Kursentwicklung ohne Dividenden, in Euro.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem aus Team Nike.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
       "idea": {
         "format": "duell",
         "tickers": [
@@ -3040,7 +3039,7 @@
       ],
       "video": "onebetterthought_20261216-0236-b4f41f.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261216-0236-b4f41f.mp4",
-      "caption": "Day 9/30 · one better thought a day.\n\nA finish line you never chose will never feel like arrival.\nWhat would finished actually look like for you?\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 10.\n\n#ownrace #clarity #discipline",
+      "caption": "Day 9/30 · one better thought a day.\n\nA finish line you never chose will never feel like arrival.\nWhat would finished actually look like for you?\n\n#ownrace #clarity #discipline",
       "topic": "Reel: Their finish line isn't yours.",
       "script": [
         "Their finish line isn't yours.",
@@ -3068,7 +3067,7 @@
       "recycled_from": null,
       "ai_generated": true,
       "check": [],
-      "scheduled": "2026-12-23T19:00:00+01:00",
+      "scheduled": "2026-12-24T19:00:00+01:00",
       "series_date": "2026-12-23"
     },
     "20261217-0317-6e0965": {
@@ -3080,7 +3079,7 @@
       ],
       "video": "onebetterthought_20261217-0317-6e0965.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261217-0317-6e0965.mp4",
-      "caption": "Day 10/30 · one better thought a day.\n\nWrite the plan for the tired version of you, not the inspired one.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 11.\n\n#selfdiscipline #keepyourword #onebetterthought",
+      "caption": "Day 10/30 · one better thought a day.\n\nWrite the plan for the tired version of you, not the inspired one.\n\n#selfdiscipline #keepyourword #onebetterthought",
       "topic": "Reel: You promise for a stranger.",
       "script": [
         "You promise for a stranger.",
@@ -3109,7 +3108,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-24",
-      "scheduled": "2026-12-24T19:00:00+01:00"
+      "scheduled": "2026-12-25T19:00:00+01:00"
     },
     "20261218-0052-a9de34": {
       "channel": "aktien_nachgerechnet",
@@ -3120,7 +3119,7 @@
       ],
       "video": "aktien_nachgerechnet_20261218-0052-a9de34.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261218-0052-a9de34.mp4",
-      "caption": "Tipp ab, bevor du schaust: In welchem Jahr lief Palantir Technologies am besten? 🤔\n\nPalantir Technologies: 5 Jahre übereinander gelegt 📈\n\n2026 bisher: +19,9% – Schwächstes Jahr seit 2022.\n2022: -62,5%\n2023: +157,6%\n2024: +368,5%\n2025: +108,2%\n\nJede Linie = ein Kalenderjahr, Kurs seit Jahresbeginn (Vorjahresschluss = 0 %), in Euro.\nStand: 17.12.2026.\nSaison-Muster einzelner Jahre sind kein Beweis für die Zukunft.\n\n💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel. Folg mir, damit du dein Ergebnis nicht verpasst.\n📩 Schick das jemandem, der Palantir Technologies im Depot hat.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "caption": "Tipp ab, bevor du schaust: In welchem Jahr lief Palantir Technologies am besten? 🤔\n\nPalantir Technologies: 5 Jahre übereinander gelegt 📈\n\n2026 bisher: +19,9% – Schwächstes Jahr seit 2022.\n2022: -62,5%\n2023: +157,6%\n2024: +368,5%\n2025: +108,2%\n\nJede Linie = ein Kalenderjahr, Kurs seit Jahresbeginn (Vorjahresschluss = 0 %), in Euro.\nStand: 17.12.2026.\nSaison-Muster einzelner Jahre sind kein Beweis für die Zukunft.\n\n💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem, der Palantir Technologies im Depot hat.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
       "idea": {
         "format": "jahre",
         "tickers": [
@@ -3143,7 +3142,7 @@
       ],
       "video": "onebetterthought_20261218-0054-8ce679.mp4",
       "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261218-0054-8ce679.mp4",
-      "caption": "Day 11/30 · one better thought a day.\n\nThe second attempt rarely feels brave. It feels ordinary, and that is fine.\n\n📩 Send this to someone who needs to hear it today.\nFollow so you don't miss day 12.\n\n#startingagain #discipline #onebetterthought",
+      "caption": "Day 11/30 · one better thought a day.\n\nThe second attempt rarely feels brave. It feels ordinary, and that is fine.\n\n#startingagain #discipline #onebetterthought",
       "topic": "Reel: The first start was easy.",
       "script": [
         "The first start was easy.",
@@ -3172,7 +3171,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-25",
-      "scheduled": "2026-12-25T19:00:00+01:00"
+      "scheduled": "2026-12-26T19:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
@@ -3557,5 +3556,8 @@
     "https://www.instagram.com/p/DhFtDhPJPVx/",
     "https://www.instagram.com/p/DhFz3gdwKqh/",
     "https://www.instagram.com/reel/DhELTcoTWBk/"
-  ]
+  ],
+  "series_shift": {
+    "onebetterthought": 1
+  }
 }

@@ -649,6 +649,8 @@ def publish_due(cfg, state):
             continue
         if state.get("publish_pause", {}).get(ch["id"], "") > now().isoformat():
             continue
+        if p.get("retry_after", "") > now().isoformat():
+            continue
         if not in_window(ch):
             # Fenster verpasst (z. B. kein Lauf am Abend) -> nicht nachts posten, sondern die ganze Warteschlange
             # dieses Kanals auf den nächsten Abend schieben. Davor (morgens/nachmittags) einfach warten.
@@ -683,6 +685,10 @@ def publish_due(cfg, state):
                 state.setdefault("publish_pause", {})[ch["id"]] = (now() + timedelta(hours=24)).isoformat()
                 p["status"] = "failed"
                 msgs.append(f"⛔ {ch['handle']}: Instagram bremst den Account – 24 h Pause. {p['topic']}: {e}")
+            elif "ProcessingFailedError" in str(e) and p["attempts"] < MAX_PUBLISH_ATTEMPTS + 1:
+                p["retry_after"] = (now() + timedelta(minutes=15)).isoformat()
+                msgs.append(f"⚠️ {ch['handle']} – {p['topic']}: Instagram konnte das Video nicht verarbeiten – "
+                            f"neuer Versuch in 15 Min.")
             elif p["attempts"] >= MAX_PUBLISH_ATTEMPTS:
                 p["status"] = "failed"
                 msgs.append(f"⛔ {ch['handle']} – {p['topic']}: nach {p['attempts']} Versuchen angehalten: {e}")
