@@ -9,3 +9,4 @@ kapitalmarktfreunde
 getquin
 finanzrocker
 finance.charts   # winzig, aber exakt unser Format (animierte Kursvergleiche)
+diequantlabs   # deutsch, Trader-Mythen mit echten Kursen getestet, Aussage-Hooks
