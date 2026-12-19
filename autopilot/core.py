@@ -651,6 +651,14 @@ def publish_due(cfg, state):
             continue
         if p.get("retry_after", "") > now().isoformat():
             continue
+        sd = parse_dt(p["scheduled"])
+        if not in_window(ch, sd) and ch.get("time"):
+            # Termin liegt selbst außerhalb des Fensters (z. B. nach Zeitumstellung des Kanals) -> nur diesen Post
+            # auf die Kanal-Uhrzeit desselben Tages setzen, statt die ganze Warteschlange zu verschieben
+            hh, mm = (int(x) for x in ch["time"].split(":"))
+            p["scheduled"] = sd.replace(hour=hh, minute=mm, second=0, microsecond=0).isoformat()
+            save_state(state)
+            continue
         if not in_window(ch):
             # Fenster verpasst (z. B. kein Lauf am Abend) -> nicht nachts posten, sondern die ganze Warteschlange
             # dieses Kanals auf den nächsten Abend schieben. Davor (morgens/nachmittags) einfach warten.

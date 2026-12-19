@@ -2875,7 +2875,7 @@
       "topic": "Duell: Nvidia vs. Advanced Micro Devices – 3 Jahre",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-20T18:30:00+01:00"
+      "scheduled": "2026-12-20T07:30:00+01:00"
     },
     "20261213-0418-d64a60": {
       "channel": "onebetterthought",
@@ -2938,7 +2938,7 @@
       "topic": "Mythos: Erholung nach Minus-Jahr – DAX",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-21T18:30:00+01:00"
+      "scheduled": "2026-12-23T07:30:00+01:00"
     },
     "20261214-0917-4501a9": {
       "channel": "onebetterthought",
@@ -3042,7 +3042,7 @@
       "topic": "Duell: Adidas vs. Nike – 5 Jahre",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-23T18:30:00+01:00"
+      "scheduled": "2026-12-27T07:30:00+01:00"
     },
     "20261216-0236-b4f41f": {
       "channel": "onebetterthought",
@@ -3145,7 +3145,7 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-25",
-      "scheduled": "2026-12-25T18:30:00+01:00"
+      "scheduled": "2026-12-30T07:30:00+01:00"
     },
     "20261218-0054-8ce679": {
       "channel": "onebetterthought",
@@ -3210,7 +3210,7 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-20",
-      "scheduled": "2026-12-20T07:30:00+01:00"
+      "scheduled": "2026-12-21T07:30:00+01:00"
     },
     "20261219-0234-bb6420": {
       "channel": "aktien_nachgerechnet",
@@ -3235,7 +3235,7 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-21",
-      "scheduled": "2026-12-21T07:30:00+01:00"
+      "scheduled": "2026-12-25T07:30:00+01:00"
     },
     "20261219-0236-0e8116": {
       "channel": "aktien_nachgerechnet",
@@ -3260,7 +3260,7 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-23",
-      "scheduled": "2026-12-23T07:30:00+01:00"
+      "scheduled": "2026-12-28T07:30:00+01:00"
     },
     "20261219-0238-d70025": {
       "channel": "aktien_nachgerechnet",
@@ -3285,7 +3285,7 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-25",
-      "scheduled": "2026-12-25T07:30:00+01:00"
+      "scheduled": "2027-01-01T07:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
