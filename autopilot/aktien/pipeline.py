@@ -252,7 +252,8 @@ def build_reel(cfg, ch, post_id, idea):
     from .assets import setup_fonts
     setup_fonts()
     fmt = idea["format"]
-    d = reel.FORMATS[fmt].prepare(_params(idea))
+    rfmt = "sparplan_app" if fmt == "sparplan" else fmt        # Sparplan im Broker-App-Look (12/2026)
+    d = reel.FORMATS[rfmt].prepare(_params(idea))
     opts = {"handle": ch["handle"], "use_logo": ch.get("logos", True)}
     out_dir = ROOT / "docs" / "insta" / ch["id"] / post_id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -263,8 +264,8 @@ def build_reel(cfg, ch, post_id, idea):
     tmp = Path(tempfile.gettempdir()) / name
     t0 = time.time()
     from . import music
-    track = music.track_for(post_id, reel.FORMATS[fmt].total(d) + 2, tempfile.gettempdir())
-    reel.render_format(fmt, d, str(tmp), opts=opts, music=track)
+    track = music.track_for(post_id, reel.FORMATS[rfmt].total(d) + 2, tempfile.gettempdir())
+    reel.render_format(rfmt, d, str(tmp), opts=opts, music=track)
     print(f"Reel gerendert in {time.time() - t0:.0f} s: {name}")
     store_video(tmp)
     base = cfg["public_base_url"].rstrip("/")

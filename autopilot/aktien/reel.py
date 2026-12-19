@@ -212,6 +212,32 @@ class Stage:
             F = lambda n: FontProperties(fname=os.path.join(FONT_DIR, n + ".ttf"))
             self.I8, self.I6, self.I5 = F("inter-latin-800-normal"), F("inter-latin-600-normal"), F("inter-latin-500-normal")
 
+    def neon_begin(self, accent, center=(0.47, 0.58), strength=1.0):
+        """Ruhiger Grund + weiches Leuchten in der Akzentfarbe hinter der Grafik (Neon, aber dezent)."""
+        self.clean_begin()
+        key = ("neon", accent, round(strength, 2))
+        if key not in self.bg_cache:
+            yy, xx = np.mgrid[0:H, 0:W]
+            cy = (1 - center[1]) * H
+            g = np.exp(-(((xx - W * center[0]) / (W * 0.55)) ** 2 + ((yy - cy) / (H * 0.17)) ** 2))[..., None]
+            base = self._flat.astype(float) / 255
+            self.bg_cache[key] = (np.clip(base + g * self.rgb(accent) * 0.16 * strength, 0, 1) * 255).astype(np.uint8)
+        self.fig.images.clear()
+        self.fig.figimage(self.bg_cache[key], 0, 0, zorder=-10)
+
+    def round_logo(self, img, cx, cy, r, ring=None):
+        """Firmenlogo in einem weißen Kreis (wie in Broker-Apps)."""
+        h = 2 * r * W / H
+        ax = self._add_raw([cx - r, cy - h / 2, 2 * r, h])
+        ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+        circ = self.mpl.patches.Circle((0.5, 0.5), 0.5, transform=ax.transAxes, fc="#ffffff", ec=ring or "none",
+                                       lw=3 if ring else 0)
+        ax.add_patch(circ)
+        ins = ax.inset_axes([0.17, 0.17, 0.66, 0.66])
+        ins.axis("off")
+        ins.imshow(img, interpolation="lanczos")
+        ins.set_aspect("equal")
+
     def ctext(self, x, y, s, fp, size, color=WHITE, **kw):
         return self.fig.text(x, y, s, fontproperties=fp, fontsize=size, color=color, **kw)
 
@@ -1142,18 +1168,23 @@ class SparplanApp(Sparplan):
         if tt < self.HOOK:                  # Anker zum Schätzen: so viel wurde insgesamt eingezahlt
             pdv = d["invested"]
         cur_t = d["t0"] + pd.Timedelta(days=prog * ((d["t1"] - d["t0"]).days or 1))
-        S.clean_begin()
+        good_now = (v >= pdv) if tt >= self.HOOK else True
+        S.neon_begin(acc if good_now else DOWN, strength=0.5 if tt < self.HOOK else 1.0)
         mpl = S.mpl
         # Kopf: Bereich + Kennzeichnung
         S.ctext(0.07, 0.905, "Sparplan", S.I6, 26, dim, va="center")
         S.ctext(0.87, 0.905, "BEISPIELRECHNUNG", S.I6, 17, dim, ha="right", va="center",
                 bbox=dict(boxstyle="round,pad=0.5,rounding_size=0.8", fc="none", ec="#3a3a42", lw=1.5))
         # Wertpapier-Zeile mit neutralem Kürzel-Kreis
-        r = 0.032
-        S.fig.add_artist(mpl.patches.Ellipse((0.07 + r, 0.855), 2 * r, 2 * r * W / H, transform=S.fig.transFigure,
-                                             fc="#22222a", ec="none"))
-        ini = "".join(w[0] for w in d["name"].split()[:2]).upper() if len(d["name"].split()) > 1 else d["name"][:2].upper()
-        S.ctext(0.07 + r, 0.855, ini, S.I8, 24, acc, ha="center", va="center")
+        r = 0.036
+        img = S.logo(d["symbol"]) if st.get("use_logo") and is_stock(d["symbol"]) else None
+        if img is not None:
+            S.round_logo(img, 0.07 + r, 0.855, r)
+        else:
+            S.fig.add_artist(mpl.patches.Ellipse((0.07 + r, 0.855), 2 * r, 2 * r * W / H, transform=S.fig.transFigure,
+                                                 fc="#22222a", ec="none"))
+            ini = "".join(w[0] for w in d["name"].split()[:2]).upper() if len(d["name"].split()) > 1 else d["name"][:2].upper()
+            S.ctext(0.07 + r, 0.855, ini, S.I8, 24, acc, ha="center", va="center")
         S.ctext(0.155, 0.866, d["name"], S.I8, 36, WHITE, va="center")
         S.ctext(0.155, 0.842, f"{int(d['rate'])} € monatlich · seit 01/{d['start']}", S.I5, 22, dim, va="center")
         # Depotwert
@@ -1178,10 +1209,11 @@ class SparplanApp(Sparplan):
         if prog > 0:
             xs = d["x"][:n]
             col = acc if d["val"][n - 1] >= d["paid"][n - 1] else DOWN
-            ax.fill_between(xs, 0, d["val"][:n], color=col, alpha=0.10, lw=0)
-            ax.plot(xs, d["paid"][:n], color="#4a4a54", lw=1.8, ls=(0, (3, 3)))
-            ax.plot(xs, d["val"][:n], color=col, lw=3, solid_capstyle="round", zorder=5)
-            ax.scatter([xs[-1]], [d["val"][n - 1]], s=50, color=col, zorder=6)
+            ax.fill_between(xs, 0, d["val"][:n], color=col, alpha=0.14, lw=0)
+            ax.plot(xs, d["paid"][:n], color="#5a5a64", lw=1.8, ls=(0, (3, 3)))
+            ax.plot(xs, d["val"][:n], color=col, lw=3.2, solid_capstyle="round", zorder=5, path_effects=S.glow(col, 4))
+            ax.scatter([xs[-1]], [d["val"][n - 1]], s=420, color=col, alpha=0.18, zorder=6, lw=0)
+            ax.scatter([xs[-1]], [d["val"][n - 1]], s=70, color="#ffffff", edgecolor=col, linewidth=3, zorder=7)
         # Zeitraum-Knöpfe wie in Broker-Apps (MAX aktiv)
         chips = ["1T", "1W", "1M", "1J", "5J", "MAX"]
         for k, c in enumerate(chips):
