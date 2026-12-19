@@ -258,7 +258,7 @@ def build_reel(cfg, ch, post_id, idea):
     out_dir.mkdir(parents=True, exist_ok=True)
     # Einheitliches Titelbild (Format-Farbe, Name, Frage – ohne Ergebnis) für Profil-Raster und Cockpit
     from . import cover
-    (out_dir / "cover.jpg").write_bytes(cover.render_stage(fmt, d, opts))   # Variante C "Bühne"
+    (out_dir / "cover.jpg").write_bytes(cover.render_clean(fmt, d, opts))   # ruhiger Look (12/2026)
     name = f"{ch['id']}_{post_id}.mp4"
     tmp = Path(tempfile.gettempdir()) / name
     t0 = time.time()

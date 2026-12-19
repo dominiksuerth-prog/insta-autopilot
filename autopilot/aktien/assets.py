@@ -14,6 +14,9 @@ FONTS = {
     "space-grotesk-latin-500-normal": "space-grotesk",
     "jetbrains-mono-latin-700-normal": "jetbrains-mono",
     "jetbrains-mono-latin-500-normal": "jetbrains-mono",
+    "inter-latin-800-normal": "inter",
+    "inter-latin-600-normal": "inter",
+    "inter-latin-500-normal": "inter",
 }
 BASE = "https://raw.githubusercontent.com/fontsource/font-files/main/fonts/google/{fam}/files/{name}.woff"
 

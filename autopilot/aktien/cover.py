@@ -309,3 +309,41 @@ def render_stage(fmt: str, d: dict, opts=None) -> bytes:
     buf = io.BytesIO()
     Image.fromarray(np.ascontiguousarray(img)).convert("RGB").save(buf, "JPEG", quality=90)
     return buf.getvalue()
+
+
+def render_clean(fmt: str, d: dict, opts=None) -> bytes:
+    """Titelbild im ruhigen Look: Schlagzeile mittig (Profil-Raster schneidet oben/unten ab), keine Auflösung."""
+    from .reel import CUR_COL, wrap
+    opts = opts or {}
+    S = Stage(safe=False)
+    try:
+        S.clean_begin()
+        if fmt == "sparplan":
+            acc, white = [f"{int(d['rate'])} € IM MONAT"], f"IN {short_name(d['name']).upper()}."
+            meta = f"Seit {d['start']}. Was ist daraus geworden?"
+        elif fmt == "duell":
+            names = [l["name"].upper() for l in d["lines"]]
+            acc, white = [names[0] + " VS.", " VS. ".join(names[1:]) + "."], ""
+            meta = f"{round(d['years'])} Jahre. Wer liegt vorn?"
+        elif fmt == "mythos":
+            acc, white = wrap(d["meta"]["claim"].rstrip(".") + ".", 19, 3), ""
+            meta = "Stimmt das? Nachgerechnet."
+        else:
+            acc, white = [short_name(d["name"]).upper() + "."], f"{len(d['years'])} JAHRE."
+            meta = "Welches Jahr war das beste?"
+        rows = [(t, CUR_COL) for t in acc] + ([(white, "#ffffff")] if white else [])
+        size = min(S.fit(t, S.I8, 110, 0.86) for t, _ in rows)
+        lh = size * 1.3 / 1920
+        y = 0.5 + (len(rows) - 1) * lh / 2 + 0.03
+        for k, (t, c) in enumerate(rows):
+            S.ctext(0.07, y - k * lh, t, S.I8, size, c)
+        S.ctext(0.07, y - (len(rows) - 1) * lh - 0.05, meta, S.I5, 32, "#9a9aa6")
+        if opts.get("handle"):
+            S.ctext(0.07, 0.2, opts["handle"], S.I6, 24, "#6e6e78")
+        img = S.rgb_frame()
+    finally:
+        S.close()
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.fromarray(np.ascontiguousarray(img)).convert("RGB").save(buf, "JPEG", quality=90)
+    return buf.getvalue()

@@ -30,6 +30,7 @@ BG = np.array([7, 8, 13]) / 255
 WHITE, DIM, INK = "#ffffff", "#7d8597", "#0b0b10"
 UP, DOWN = "#00f5a0", "#ff3d68"
 CUR_COL = "#ffd60a"
+CLEAN_BG, CLEAN_DIM, CLEAN_LINE = "#0c0c0e", "#6e6e78", "#2a2a30"
 YEAR_COL = ["#00e5ff", "#b388ff", "#ff4ecd", "#7cff4f", "#ff9f1c", "#4d9fff", "#ff6b6b"]
 DUEL_COL = ["#00e5ff", "#ff4ecd", CUR_COL]
 MAX_YEARS = 7
@@ -154,6 +155,7 @@ class Stage:
         self.bg_cache, self.logo_cache, self.font_cache = {}, {}, {}
         self.fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
         _add = self.fig.add_axes
+        self._add_raw = _add
 
         def add_axes(rect, *a, **k):          # Achsen (Grafik, Logos) in die sichtbare Zone verschieben
             if self.safe and isinstance(rect, (list, tuple)) and len(rect) == 4:
@@ -195,6 +197,78 @@ class Stage:
         self.text(0.5, 0.60, label, self.ANTON, 46, CUR_COL, ha="center", va="center", alpha=clamp((tt - t0) / 0.2))
         self.text(0.5, 0.445, str(3 - k), self.ANTON, 240 * (0.85 + 0.25 * back(min(1, u / 0.35))), CUR_COL,
                   ha="center", va="center", alpha=a)
+
+    # ------------------------------------------------------------ ruhiger Look (seit 12/2026)
+    # Absolute Bildkoordinaten (keine Safe-Zone-Umrechnung): alles liegt zwischen y 0.26 und 0.93, x 0.07–0.86.
+
+    def clean_begin(self):
+        self.fig.clf()
+        if not hasattr(self, "_flat"):
+            g = np.random.default_rng(3).normal(0, 1, (H, W, 1)) * 0.006
+            self._flat = (np.clip(np.ones((H, W, 3)) * self.rgb(CLEAN_BG) + g, 0, 1) * 255).astype(np.uint8)
+        self.fig.figimage(self._flat, 0, 0, zorder=-10)
+        if not hasattr(self, "I8"):
+            from matplotlib.font_manager import FontProperties
+            F = lambda n: FontProperties(fname=os.path.join(FONT_DIR, n + ".ttf"))
+            self.I8, self.I6, self.I5 = F("inter-latin-800-normal"), F("inter-latin-600-normal"), F("inter-latin-500-normal")
+
+    def ctext(self, x, y, s, fp, size, color=WHITE, **kw):
+        return self.fig.text(x, y, s, fontproperties=fp, fontsize=size, color=color, **kw)
+
+    def headline(self, accent_lines, white_line="", meta="", accent=None):
+        """Schlagzeile: 1–2 Zeilen farbig, darunter eine weiße Zeile; kleine graue Zeile für den Kontext."""
+        accent = accent or CUR_COL
+        if isinstance(accent_lines, str):
+            accent_lines = [accent_lines]
+        rows = [(t, accent) for t in accent_lines] + ([(white_line, WHITE)] if white_line else [])
+        base = 96 if len(rows) <= 2 else 78
+        size = min(self.fit(t, self.I8, base, 0.86) for t, _ in rows)
+        lh = size * 1.3 / H
+        y = 0.865
+        for k, (t, c) in enumerate(rows):
+            self.ctext(0.07, y - k * lh, t, self.I8, size, c)
+        y -= (len(rows) - 1) * lh
+        if meta:
+            self.ctext(0.07, y - 0.042, meta, self.I5, 25, CLEAN_DIM)
+
+    def _w(self, txt, fp, size):
+        r = self.fig.canvas.get_renderer()
+        t = self.ctext(0, 0, txt, fp, size, "none")
+        w = t.get_window_extent(r).width / W
+        t.remove()
+        return w
+
+    def subtitle(self, text, y=0.295, hl=None, alpha=1.0, accent=None, size=30):
+        """Ein Satz in einem dunklen Kasten unter der Grafik (wie Untertitel); `hl` = farbig hervorgehobener Teil."""
+        if alpha <= 0 or not text:
+            return
+        parts = [(text, WHITE)]
+        if hl and hl in text:
+            pre, post = text.split(hl, 1)
+            parts = [(pre, WHITE), (hl, accent or CUR_COL), (post, WHITE)]
+        ws = [self._w(t.replace(" ", "\u00a0"), self.I6, size) for t, _ in parts]
+        tw = sum(ws)
+        x = 0.5 - tw / 2
+        hgt = size * 2.1 / H
+        self.fig.add_artist(self.mpl.patches.FancyBboxPatch(
+            (x - 0.03, y - hgt / 2), tw + 0.06, hgt, boxstyle="round,pad=0,rounding_size=0.012",
+            transform=self.fig.transFigure, fc="#18181c", ec="none", alpha=alpha))
+        for (t, c), w in zip(parts, ws):
+            self.ctext(x, y, t.replace(" ", "\u00a0"), self.I6, size, c, va="center", alpha=alpha)
+            x += w
+
+    def clean_axes(self, rect=(0.07, 0.47, 0.80, 0.25)):
+        ax = self._add_raw(list(rect))
+        ax.set_facecolor("none")
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.set_xticks([]); ax.set_yticks([])
+        return ax
+
+    def clean_footer(self, handle, note=""):
+        if handle:
+            self.ctext(0.07, 0.245, handle, self.I6, 22, CLEAN_DIM)
+        self.ctext(0.07, 0.224, note or "Daten: Yahoo Finance · keine Anlageberatung", self.I5, 17, "#4c4c55")
 
     def pill(self, x, y, s, fg, bg, size, fp=None, alpha=1.0, ha="left", pad=0.45, va="center"):
         if self.safe:
@@ -412,85 +486,48 @@ class Jahre:
     def draw(self, S, d, tt, st, snap=False):
         years, series, final = d["years"], d["series"], d["final"]
         cur = years[-1]
-        cols = {y: YEAR_COL[k % len(YEAR_COL)] for k, y in enumerate(years[:-1])}
-        cols[cur] = CUR_COL
         prog = {y: (ease((tt - s) / du) if tt >= s else None) for s, du, y in d["plan"]}
         drawn = [y for y in years if prog[y] is not None]
         active = drawn[-1] if drawn else None
         in_end = tt >= d["end_start"]
-        acol = (UP if final[cur] >= 0 else DOWN) if in_end else (cols[active] if active else "#5b3dff")
-        S.begin(acol, 1.0 if active else 0.4)
-        S.story([(s, du, cols[y]) for s, du, y in d["plan"]], tt)
-        logo = S.logo(d["symbol"]) if st.get("use_logo") else None
-        S.header(f"{d['symbol']}  ·  {len(years)} JAHRE{'  ·  IN €' if d['eur'] else ''}", [d["title"]], tt,
-                 d["question"], logo)
-
-        ax = S.chart_axes()
-        tlo, thi = -15.0, 35.0
+        S.clean_begin()
+        S.headline(short_name(d["name"]).upper() + ".", d["question"],
+                   f"{len(years)} Jahre übereinander · Kurs seit Jahresbeginn" + (" · in Euro" if d["eur"] else ""))
+        ax = S.clean_axes()
+        lo = min(min(series[y][1].min() for y in years), -5.0)
+        hi = max(max(series[y][1].max() for y in years), 10.0)
+        pad = (hi - lo) * 0.08
+        ax.set_xlim(-4, 400); ax.set_ylim(lo - pad, hi + pad)
+        ax.axhline(0, color=CLEAN_LINE, lw=2)
         for y in drawn:
             xs, vs = series[y]
-            n = max(2, int(len(xs) * prog[y]))
-            tlo, thi = min(tlo, vs[:n].min()), max(thi, vs[:n].max())
-        padv = (thi - tlo) * 0.10
-        lo, hi = st["lim"].to(tlo - padv, thi + padv, snap)
-        ax.set_xlim(-4, 368); ax.set_ylim(lo, hi)
-        mpl = S.mpl
-        ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4))
-        ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: pct(v, 0)))
-        ax.set_xticks([0, 91, 182, 274]); ax.set_xticklabels(["JAN", "APR", "JUL", "OKT"])
-        S.style_ticks(ax)
-        ax.axhline(0, color="#ffffff", alpha=0.35, lw=1.6)
-        for y in drawn:
-            xs, vs = series[y]
-            n = max(2, int(len(xs) * prog[y]))
-            col = cols[y]
-            if (y == active and not in_end) or y == cur:
-                ax.fill_between(xs[:n], vs[:n], 0, color=col, alpha=0.10, lw=0)
-                ax.plot(xs[:n], vs[:n], color=col, lw=6 if y == cur else 5, solid_capstyle="round",
-                        solid_joinstyle="round", zorder=6, path_effects=S.glow(col, 5))
-                px, py = xs[n - 1], vs[n - 1]
-                pulse = 0.5 + 0.5 * np.sin(tt * 9)
-                ax.scatter([px], [py], s=900 + 500 * pulse, color=col, alpha=0.15, zorder=7, lw=0)
-                ax.scatter([px], [py], s=170, color="#ffffff", zorder=8, edgecolor=col, linewidth=5)
-                ax.annotate(str(y), (px, py), xytext=(16, 0), textcoords="offset points", va="center",
-                            color=INK, fontproperties=S.MONO, fontsize=22, zorder=9,
-                            bbox=dict(boxstyle="round,pad=0.3,rounding_size=0.6", fc=col, ec="none"))
-            else:
-                ax.plot(xs[:n], vs[:n], color=col, lw=2.2, alpha=0.30, zorder=3)
-                ax.annotate(str(y), (xs[n - 1], vs[n - 1]), xytext=(10, 0), textcoords="offset points",
-                            va="center", color=col, alpha=0.6, fontproperties=S.MONO_M, fontsize=18)
-
-        stand = f"STAND {d['last_date']:%d.%m.%Y}" if d.get("cur_running") and d.get("last_date") is not None else ""
-        if active and not in_end:
+            m = max(2, int(len(xs) * prog[y]))
+            hot = y == cur or (y == active and not in_end)
+            col = CUR_COL if y == cur else ("#b5b5c0" if hot else "#3e3e47")
+            ax.plot(xs[:m], vs[:m], color=col, lw=3.5 if hot else 2.0, zorder=6 if hot else 3, solid_capstyle="round")
+            if hot:
+                ax.annotate(str(y), (xs[m - 1], vs[m - 1]), xytext=(8, 0), textcoords="offset points", va="center",
+                            color=col, fontproperties=S.I6, fontsize=18)
+        S.ctext(0.07, 0.445, "Januar", S.I5, 22, CLEAN_DIM)
+        S.ctext(0.87, 0.445, "Dezember", S.I5, 22, CLEAN_DIM, ha="right")
+        stand = f"Stand {d['last_date']:%d.%m.%Y}" if d.get("cur_running") and d.get("last_date") is not None else ""
+        if tt < self.HOOK:
+            S.subtitle(f"Tipp vorher: Welches Jahr war das beste?", y=0.38, alpha=clamp(tt / 0.3))
+        elif not in_end and active:
             xs, vs = series[active]
-            n = max(2, int(len(xs) * prog[active]))
-            v = vs[n - 1]
-            s0 = [p[0] for p in d["plan"] if p[2] == active][0]
-            S.text(0.065, 0.295, str(active), S.ANTON, 64 * max(back((tt - s0) / 0.35), 0.01), cols[active])
-            S.text(0.06, 0.185, pct(v), S.ANTON, 150, UP if v >= 0 else DOWN)
-            sub = stand if (active == cur and prog[active] >= 1 and stand) else "SEIT JAHRESBEGINN"
-            S.text(0.07, 0.15, sub, S.MONO_M, 22, DIM)
-        if in_end:
+            v = vs[max(2, int(len(xs) * prog[active])) - 1]
+            S.ctext(0.07, 0.38, f"{active}: {pct(v)}", S.I8, 64, CUR_COL if active == cur else WHITE, va="center")
+            S.ctext(0.07, 0.335, "seit Jahresbeginn", S.I5, 24, CLEAN_DIM, va="center")
+        elif in_end:
             u = tt - d["end_start"]
-            c = final[cur]
-            col = UP if c >= 0 else DOWN
-            S.text(0.065, 0.295, f"{cur}", S.ANTON, 64, CUR_COL)
+            g = ease(u / 0.35)
+            S.ctext(0.07, 0.38, f"{cur}: {pct(final[cur])}", S.I8, 88 * (0.92 + 0.08 * g),
+                    CUR_COL if final[cur] >= 0 else DOWN, va="center", alpha=g)
             if stand:
-                S.text(0.935, 0.305, stand, S.MONO_M, 22, DIM, ha="right")
-            S.text(0.06, 0.185, pct(c), S.ANTON, 150 * max(back(u / 0.45), 0.01), col)
-            a2 = ease((u - 0.35) / 0.4)
-            if a2 > 0:
-                S.pill(0.07, 0.15, f" {headline(final, years)} ", INK, col, 30, fp=S.GROT, alpha=a2, pad=0.35)
-            step = min(0.178, 0.86 / len(years))
-            fs = 21 if len(years) <= 5 else 17
-            for k, y in enumerate(years):
-                g = ease((u - 0.7 - k * 0.1) / 0.3)
-                if g > 0:
-                    hot = y == cur
-                    S.pill(0.07 + k * step, 0.09, f"{y}\n{pct(final[y], 0)}", INK if hot else WHITE,
-                           CUR_COL if hot else "#262a36", fs, alpha=g, pad=0.55)
-        S.countdown(tt, 0.3, self.HOOK)
-        S.footer(st.get("handle"))
+                S.ctext(0.07, 0.335, stand, S.I5, 24, CLEAN_DIM, va="center", alpha=g)
+            h = headline(final, years, readable=True)
+            S.subtitle(h[:1].upper() + h[1:] + ".", alpha=ease((u - 0.6) / 0.4))
+        S.clean_footer(st.get("handle"))
 
     def caption(self, d):
         years, final = d["years"], d["final"]
@@ -557,88 +594,59 @@ class Duell:
         return [self.HOOK + self.RUN * 0.6, self.total(d) - 0.2]
 
     def draw(self, S, d, tt, st, snap=False):
+        import pandas as pd
         lines = d["lines"]
         prog = ease((tt - self.HOOK) / self.RUN) if tt >= self.HOOK else 0.0
         end_start = self.HOOK + self.RUN + 0.2
         in_end = tt >= end_start
-        cur_vals = []
+        cur = []
         for l in lines:
             n = max(1, int(np.searchsorted(l["x"], prog, side="right")))
-            cur_vals.append(l["vals"][n - 1])
-        lead = int(np.argmax(cur_vals))
-        S.begin(lines[lead]["col"], 1.0 if prog > 0 else 0.4)
-        S.story([(self.HOOK, self.RUN, lines[lead]["col"]), (end_start, self.END, CUR_COL)], tt)
-        tag = f"DUELL  ·  {len(lines)} KURSE{'  ·  IN €' if d['eur'] else ''}"
-        S.header(tag, d["title_lines"], tt, d["question"])
-
-        ax = S.chart_axes((0.14, 0.40, 0.73, 0.30))
-        tlo, thi = -10.0, 20.0
-        for l in lines:
-            n = max(1, int(np.searchsorted(l["x"], prog, side="right")))
-            tlo, thi = min(tlo, l["vals"][:n].min()), max(thi, l["vals"][:n].max())
-        padv = (thi - tlo) * 0.10
-        lo, hi = st["lim"].to(tlo - padv, thi + padv, snap)
-        ax.set_xlim(-0.01, 1.12); ax.set_ylim(lo, hi)
-        mpl = S.mpl
-        ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4))
-        ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: pct(v, 0)))
-        # Jahres-Ticks
-        span = (d["t1"] - d["t0"]).days or 1
-        yrs = list(range(d["t0"].year + 1, d["t1"].year + 1))
-        step = max(1, math.ceil(len(yrs) / 5))
-        ticks = [y for y in yrs[::step]]
-        import pandas as pd
-        ax.set_xticks([(pd.Timestamp(y, 1, 1) - d["t0"]).days / span for y in ticks])
-        ax.set_xticklabels([str(y) for y in ticks])
-        S.style_ticks(ax)
-        ax.axhline(0, color="#ffffff", alpha=0.35, lw=1.6)
-        order = np.argsort(cur_vals)
-        for k in order:
-            l = lines[k]
-            n = max(1, int(np.searchsorted(l["x"], prog, side="right")))
-            if prog <= 0:
-                continue
-            hot = k == lead
-            ax.plot(l["x"][:n], l["vals"][:n], color=l["col"], lw=5 if hot else 4, solid_capstyle="round",
-                    zorder=6 if hot else 5, path_effects=S.glow(l["col"], 4))
-            px, py = l["x"][n - 1], l["vals"][n - 1]
-            ax.scatter([px], [py], s=150, color="#ffffff", zorder=8, edgecolor=l["col"], linewidth=5)
-            ax.annotate(l["name"][:10].upper(), (px, py), xytext=(14, 0), textcoords="offset points", va="center",
-                        color=INK, fontproperties=S.MONO, fontsize=19, zorder=9,
-                        bbox=dict(boxstyle="round,pad=0.3,rounding_size=0.6", fc=l["col"], ec="none"))
-
-        # Tafel unten: aktueller Stand je Kurs, sortiert
-        rank = sorted(range(len(lines)), key=lambda k: -cur_vals[k])
-        if not in_end:
-            for r, k in enumerate(rank):
-                l = lines[k]
-                y = 0.30 - r * 0.065
-                self._row(S, l, y, pct(cur_vals[k]), UP if cur_vals[k] >= 0 else DOWN, st)
-            if prog > 0:
-                cur_t = d["t0"] + pd.Timedelta(days=prog * span)
-                S.text(0.07, 0.30 - len(lines) * 0.065 + 0.01, f"STAND {cur_t:%m/%Y}", S.MONO_M, 22, DIM)
+            cur.append((n, l["vals"][n - 1]))
+        lead = int(np.argmax([v for _, v in cur]))
+        win = int(np.argmax([l["final"] for l in lines]))
+        S.clean_begin()
+        names = [l["name"].upper() for l in lines]
+        S.headline(" VS. ".join(names) if len(" VS. ".join(names)) <= 22 else [names[0] + " VS.", " VS. ".join(names[1:])],
+                   d["question"], f"{round(d['years'])} Jahre · je 10.000 € angelegt" + (" · in Euro" if d["eur"] else ""))
+        ax = S.clean_axes()
+        lo = min(min(l["vals"].min() for l in lines), 0.0)
+        hi = max(l["vals"].max() for l in lines)
+        pad = (hi - lo) * 0.08
+        ax.set_xlim(0, 1.32); ax.set_ylim(lo - pad, hi + pad)
+        ax.axhline(0, color=CLEAN_LINE, lw=2)
+        grey = ["#9a9aa6", "#5d5d68"]
+        if prog > 0:
+            for k, l in enumerate(lines):
+                n, v = cur[k]
+                hot = k == (win if in_end else lead)
+                col = CUR_COL if hot else grey[min(k, 1)]
+                ax.plot(l["x"][:n], l["vals"][:n], color=col, lw=3.5 if hot else 2.4, zorder=6 if hot else 4,
+                        solid_capstyle="round")
+                ax.scatter([l["x"][n - 1]], [v], s=60, color=col, zorder=7)
+                ax.annotate(l["name"][:14], (l["x"][n - 1], v), xytext=(10, 0), textcoords="offset points",
+                            va="center", color=col, fontproperties=S.I6, fontsize=20, zorder=8)
+        S.ctext(0.07, 0.445, str(d["t0"].year), S.I5, 22, CLEAN_DIM)
+        S.ctext(0.87, 0.445, str(d["t1"].year), S.I5, 22, CLEAN_DIM, ha="right")
+        if tt < self.HOOK:
+            S.subtitle("Tipp vorher: Wer liegt vorn?", y=0.38, alpha=clamp(tt / 0.3))
+        elif not in_end:
+            cur_t = d["t0"] + pd.Timedelta(days=prog * ((d["t1"] - d["t0"]).days or 1))
+            S.ctext(0.07, 0.38, f"{lines[lead]['name']} {pct(cur[lead][1], 0)}", S.I8, 56, WHITE, va="center")
+            S.ctext(0.07, 0.335, f"vorn  ·  {cur_t:%m/%Y}", S.I5, 24, CLEAN_DIM, va="center")
         else:
             u = tt - end_start
-            win = lines[rank[0]]
-            a = ease(u / 0.4)
-            S.text(0.065, 0.335, "AUS 10.000 € WURDEN", S.MONO_M, 26, DIM, alpha=a)
-            for r, k in enumerate(rank):
-                g = ease((u - 0.2 - r * 0.25) / 0.35)
-                if g <= 0:
-                    continue
-                l = lines[k]
-                val = 10000 * (1 + l["final"] / 100)
-                self._row(S, l, 0.29 - r * 0.065, euro(val), WHITE if r else CUR_COL, st, alpha=g,
-                          size=64 if r == 0 else 50)
-            g = ease((u - 1.1) / 0.4)
-            if g > 0:
-                S.pill(0.07, 0.29 - len(lines) * 0.065 + 0.012, f" SIEGER: {win['name'].upper()}  {pct(win['final'], 0)} ",
-                       INK, CUR_COL, 30, fp=S.GROT, alpha=g, pad=0.35)
+            g = ease(u / 0.35)
+            w = lines[win]
+            S.ctext(0.07, 0.38, euro(10000 * (1 + w["final"] / 100)), S.I8, 96 * (0.92 + 0.08 * g), CUR_COL,
+                    va="center", alpha=g)
+            S.ctext(0.07, 0.335, f"aus 10.000 € in {w['name']}", S.I5, 24, CLEAN_DIM, va="center", alpha=g)
+            others = [l for k, l in enumerate(lines) if k != win]
+            o = others[0]
+            val = euro(10000 * (1 + o["final"] / 100))
+            S.subtitle(f"{o['name']} im selben Zeitraum: {val}.", hl=val, accent="#b5b5c0", alpha=ease((u - 0.6) / 0.4))
         note = "ohne Dividenden" if d["price_only"] else "mit Dividenden"
-        S.text(0.935, 0.065, f"Kursentwicklung {note}{', in Euro' if d['eur'] else ''}", S.GROT_M, 17, DIM,
-               ha="right", alpha=0.8)
-        S.countdown(tt, 0.3, self.HOOK)
-        S.footer(st.get("handle"))
+        S.clean_footer(st.get("handle"), f"Kursentwicklung {note} · Daten: Yahoo Finance · keine Anlageberatung")
 
     def _row(self, S, l, y, value, vcol, st, alpha=1.0, size=56):
         x = 0.07
@@ -682,11 +690,11 @@ MYTHS = {
     "rekord": {"claim": "NACH EINEM REKORDHOCH GEHT ES BERGAB", "short": "Nie am Rekordhoch kaufen",
                "what": "Endet ein Jahr auf Rekordhoch, schließt das Folgejahr im Minus",
                "bar": "Rendite im Jahr nach Rekord-Jahresende"},
-    "zweihundert": {"claim": "UNTER DER 200-TAGE-LINIE RAUS – DAS SCHÜTZT DICH", "short": "200-Tage-Linie",
+    "zweihundert": {"claim": "UNTER DER 200-TAGE-LINIE VERKAUFEN SCHÜTZT", "short": "200-Tage-Linie",
                     "what": "Wer unter der 200-Tage-Linie aussteigt und darüber wieder einsteigt, schlägt Kaufen und "
                             "Halten (ohne Kosten und Steuern)",
                     "bar": "Vorsprung 200-Tage-Regel gegenüber Halten", "daily": True},
-    "bestetage": {"claim": "DIE BESTEN TAGE KOMMEN, WENN ALLE PANIK HABEN", "short": "Beste Tage in der Panik",
+    "bestetage": {"claim": "DIE BESTEN TAGE KOMMEN IN DER PANIK", "short": "Beste Tage in der Panik",
                   "what": "Der beste Börsentag des Jahres kommt in einer Schwächephase (Kurs unter der 200-Tage-Linie)",
                   "bar": "Bester Tag des Jahres (grün = in Schwächephase)", "daily": True},
     "zehnjahre": {"claim": "WER 10 JAHRE HÄLT, VERLIERT NIE", "short": "10 Jahre halten",
@@ -839,61 +847,40 @@ class Mythos:
         end_start = self.HOOK + self.RUN + 0.2
         in_end = tt >= end_start
         hits_now = sum(r["hit"] for r in rows[:shown])
-        v_text, v_col = verdict(d["hits"], n)
-        S.begin(v_col if in_end else ("#5b3dff" if not shown else (UP if rows[shown - 1]["hit"] else DOWN)),
-                1.0 if shown else 0.4)
-        S.story([(self.HOOK, self.RUN, CUR_COL), (end_start, self.END, v_col)], tt)
-        S.header(f"MYTHOS-CHECK  ·  {d['name'].upper()}{'  ·  IN €' if d['eur'] else ''}", d["title_lines"], tt,
-                 d["question"])
-
-        ax = S.chart_axes((0.12, 0.40, 0.80, 0.24))
+        v_text, _ = verdict(d["hits"], n)
+        S.clean_begin()
+        claim = wrap(d["meta"]["claim"].rstrip(".") + ".", 19, 3)
+        S.headline(claim, d["question"], f"{d['name']} · {rows[0]['year']}–{rows[-1]['year']} · Jahr für Jahr geprüft")
+        ax = S.clean_axes()
         vals = np.array([r["value"] for r in rows])
-        lim = max(5.0, float(np.abs(vals).max()) * 1.15)
+        lim = max(5.0, float(np.abs(vals).max()) * 1.1)
         ax.set_xlim(-0.7, n - 0.3); ax.set_ylim(-lim, lim)
-        if d["myth"] in ("zehnjahre", "bestetage"):          # fast nur Plus: Platz nicht an leere Minus-Haelfte verschenken
-            ax.set_ylim(min(-0.12 * lim, float(vals.min()) * 1.15), lim)
-        ax.yaxis.set_major_locator(S.mpl.ticker.MaxNLocator(4))
-        ax.yaxis.set_major_formatter(S.mpl.ticker.FuncFormatter(lambda v, _: pct(v, 0)))
-        step = max(1, math.ceil(n / 6))
-        ax.set_xticks(list(range(0, n, step)))
-        ax.set_xticklabels([str(rows[k]["year"]) for k in range(0, n, step)])
-        S.style_ticks(ax, 19)
-        ax.axhline(0, color="#ffffff", alpha=0.4, lw=1.6)
+        if d["myth"] in ("zehnjahre", "bestetage"):
+            ax.set_ylim(min(-0.1 * lim, float(vals.min()) * 1.1), lim)
+        ax.axhline(0, color=CLEAN_LINE, lw=2)
         for k in range(shown):
             r = rows[k]
             g = back((tt - self.HOOK - k * per) / 0.3) if not snap else 1.0
-            col = UP if r["hit"] else DOWN
-            ax.bar(k, r["value"] * g, width=0.7, color=col, alpha=0.95 if k == shown - 1 and not in_end else 0.75,
-                   zorder=5)
-        S.text(0.12, 0.352, MYTHS[d["myth"]]["bar"].upper(), S.MONO_M, 19, DIM)
-
-        if not in_end:
+            ax.bar(k, r["value"] * g, width=0.62, color=CUR_COL if r["hit"] else "#4a4a54", zorder=5)
+        S.ctext(0.07, 0.445, str(rows[0]["year"]), S.I5, 22, CLEAN_DIM)
+        S.ctext(0.87, 0.445, str(rows[-1]["year"]), S.I5, 22, CLEAN_DIM, ha="right")
+        S.ctext(0.07, 0.425, "gelb = stimmt · grau = stimmt nicht", S.I5, 19, "#4c4c55")
+        if tt < self.HOOK:
+            S.subtitle("Tipp vorher: Stimmt das?", y=0.37, alpha=clamp(tt / 0.3))
+        elif not in_end:
             if shown:
-                r = rows[shown - 1]
-                S.text(0.065, 0.305, str(r["year"]), S.ANTON, 64, UP if r["hit"] else DOWN)
-                S.text(0.935, 0.305, "STIMMT" if r["hit"] else "STIMMT NICHT", S.ANTON, 64,
-                       UP if r["hit"] else DOWN, ha="right")
-            if shown:
-                S.text(0.065, 0.19, f"{hits_now}", S.ANTON, 140, UP)
-            if shown:
-                S.text(0.30, 0.205, f"VON {shown} JAHREN\nSTIMMT ES", S.MONO, 30, WHITE, linespacing=1.3)
+                S.ctext(0.07, 0.37, f"{hits_now} von {shown}", S.I8, 64, WHITE, va="center")
+                S.ctext(0.07, 0.325, "Jahren stimmt es", S.I5, 24, CLEAN_DIM, va="center")
         else:
             u = tt - end_start
-            S.text(0.065, 0.24, f"{d['hits']} VON {n}", S.ANTON, 150 * max(back(u / 0.45), 0.01), v_col)
-            S.text(0.07, 0.205, "JAHREN STIMMTE ES", S.MONO, 30, WHITE)
-            a2 = ease((u - 0.4) / 0.4)
-            if a2 > 0:
-                S.pill(0.07, 0.16, f" URTEIL: {v_text} ", INK, v_col, 34, fp=S.GROT, alpha=a2, pad=0.35)
-            a3 = ease((u - 0.9) / 0.4)
-            if a3 > 0:
-                S.text(0.07, 0.115, self._fact(d).replace("\n", " · ").replace(": · ", ": "), S.MONO_M, 20, DIM,
-                       alpha=a3, va="top")
-        first, last = rows[0]["year"], rows[-1]["year"]
-        S.text(0.935, 0.065, f"{d['name']} {first}–{last}, {'Tageskurse' if d['meta'].get('daily') else 'Monatsschlusskurse'}"
-               f"{', ohne Dividenden' if not d['tr'] else ''}{', in Euro' if d['eur'] else ''}",
-               S.GROT_M, 17, DIM, ha="right", alpha=0.8)
-        S.countdown(tt, 0.3, self.HOOK)
-        S.footer(st.get("handle"))
+            g = ease(u / 0.35)
+            S.ctext(0.07, 0.37, f"{d['hits']} von {n}", S.I8, 96 * (0.92 + 0.08 * g), CUR_COL, va="center", alpha=g)
+            S.ctext(0.07, 0.325, "Jahren stimmte es", S.I5, 24, CLEAN_DIM, va="center", alpha=g)
+            vt = v_text.capitalize()
+            S.subtitle(f"Urteil: {vt}.", y=0.285, hl=vt, alpha=ease((u - 0.6) / 0.4))
+        note = "Tageskurse" if d["meta"].get("daily") else "Monatsschlusskurse"
+        S.clean_footer(st.get("handle"), f"{note}{', ohne Dividenden' if not d['tr'] else ''} · Daten: Yahoo Finance · "
+                                         f"keine Anlageberatung")
 
     def _fact(self, d):
         rows = d["rows"]
@@ -1091,65 +1078,38 @@ class Sparplan:
         in_end = tt >= end_start
         n = max(1, int(np.searchsorted(d["x"], prog, side="right")))
         v, pdv = d["val"][n - 1], d["paid"][n - 1]
-        good = v >= pdv
-        col = UP if good else DOWN
-        S.begin(col if prog > 0 else CUR_COL, 1.0 if prog > 0 else 0.4)
-        S.story([(self.HOOK, self.RUN, col), (end_start, self.END, CUR_COL)], tt)
-        S.header(f"SPARPLAN  ·  SEIT {d['start']}{'  ·  IN €' if d['eur'] else ''}", d["title_lines"], tt,
-                 d["question"])
-
-        ax = S.chart_axes((0.14, 0.40, 0.73, 0.30))
-        thi = max(d["rate"] * 12, float(np.max(d["val"][:n])), float(np.max(d["paid"][:n]))) if prog > 0 \
-            else d["rate"] * 12
-        lo, hi = st["lim"].to(0.0, thi * 1.12, snap)
-        ax.set_xlim(-0.01, 1.04); ax.set_ylim(lo, hi)
-        mpl = S.mpl
-        ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4))
-        ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(
-            lambda y, _: (f"{y / 1000:.0f}k €" if y >= 1000 else f"{y:.0f} €")))
-        span = (d["t1"] - d["t0"]).days or 1
-        yrs = list(range(d["t0"].year + 1, d["t1"].year + 1))
-        step = max(1, math.ceil(len(yrs) / 5))
-        ax.set_xticks([(pd.Timestamp(y, 1, 1) - d["t0"]).days / span for y in yrs[::step]])
-        ax.set_xticklabels([str(y) for y in yrs[::step]])
-        S.style_ticks(ax)
+        acc = CUR_COL
+        S.clean_begin()
+        S.headline(f"{int(d['rate'])} € IM MONAT", f"IN {d['name'].upper()}.",
+                   f"Seit {d['start']} · jeden Monat gekauft · in Euro")
+        ax = S.clean_axes()
+        hi = max(float(np.max(d["val"])), float(np.max(d["paid"]))) * 1.08
+        ax.set_xlim(0, 1.0); ax.set_ylim(0, hi)
+        ax.axhline(0, color=CLEAN_LINE, lw=2)
         if prog > 0:
             xs = d["x"][:n]
-            ax.fill_between(xs, 0, d["paid"][:n], color="#ffffff", alpha=0.10, lw=0, zorder=3)
-            ax.plot(xs, d["paid"][:n], color="#ffffff", alpha=0.55, lw=3, ls=(0, (4, 3)), zorder=4)
-            ax.fill_between(xs, d["paid"][:n], d["val"][:n], where=d["val"][:n] >= d["paid"][:n],
-                            color=UP, alpha=0.16, lw=0, zorder=3, interpolate=True)
-            ax.fill_between(xs, d["paid"][:n], d["val"][:n], where=d["val"][:n] < d["paid"][:n],
-                            color=DOWN, alpha=0.16, lw=0, zorder=3, interpolate=True)
-            ax.plot(xs, d["val"][:n], color=col, lw=5, solid_capstyle="round", zorder=6,
-                    path_effects=S.glow(col, 4))
-            ax.scatter([xs[-1]], [v], s=150, color="#ffffff", zorder=8, edgecolor=col, linewidth=5)
-
-        if not in_end:
-            if prog > 0:
-                S.text(0.07, 0.315, "EINGEZAHLT", S.MONO_M, 24, DIM)
-                S.text(0.07, 0.265, euro(pdv), S.ANTON, 60, WHITE, va="center")
-                S.text(0.93, 0.315, "DEPOTWERT", S.MONO_M, 24, DIM, ha="right")
-                S.text(0.93, 0.265, euro(v), S.ANTON, 60, col, va="center", ha="right")
-                cur_t = d["t0"] + pd.Timedelta(days=prog * span)
-                S.text(0.07, 0.215, f"STAND {cur_t:%m/%Y}", S.MONO_M, 22, DIM)
+            ax.plot(xs, d["paid"][:n], color=CLEAN_DIM, lw=2.2, ls=(0, (3, 3)))
+            ax.plot(xs, d["val"][:n], color=acc, lw=3.5, solid_capstyle="round", zorder=5)
+            ax.scatter([xs[-1]], [v], s=70, color=acc, zorder=6)
+        S.ctext(0.07, 0.445, str(d["t0"].year), S.I5, 22, CLEAN_DIM)
+        S.ctext(0.87, 0.445, str(d["t1"].year), S.I5, 22, CLEAN_DIM, ha="right")
+        if tt < self.HOOK:
+            S.subtitle("Schätz mal, was daraus wurde.", y=0.38, alpha=clamp(tt / 0.3))
+        elif not in_end:
+            cur_t = d["t0"] + pd.Timedelta(days=prog * ((d["t1"] - d["t0"]).days or 1))
+            S.ctext(0.07, 0.38, euro(v), S.I8, 64, WHITE, va="center")
+            S.ctext(0.07, 0.335, f"eingezahlt {euro(pdv)}  ·  {cur_t:%m/%Y}", S.I5, 24, CLEAN_DIM, va="center")
         else:
             u = tt - end_start
-            a = ease(u / 0.4)
-            S.text(0.065, 0.335, f"AUS {euro(d['invested'])} EINGEZAHLT WURDEN", S.MONO_M, 26, DIM, alpha=a)
-            g = ease((u - 0.25) / 0.4)
-            if g > 0:
-                S.text(0.065, 0.27, euro(d["final"]), S.ANTON, 120 * (0.9 + 0.1 * g),
-                       CUR_COL if d["final"] >= d["invested"] else DOWN, va="center", alpha=g)
-            g = ease((u - 1.0) / 0.4)
-            if g > 0:
-                mult = d["final"] / d["invested"] if d["invested"] else 0
-                txt = f" {mult:.1f}-FACH  ·  {pct((mult - 1) * 100, 0)} ".replace(".", ",")
-                S.pill(0.07, 0.205, txt, INK, UP if mult >= 1 else DOWN, 30, fp=S.GROT, alpha=g, pad=0.35)
-        S.text(0.935, 0.065, f"Kauf am 1. Handelstag/Monat, ohne Kosten & Steuern{', in Euro' if d['eur'] else ''}",
-               S.GROT_M, 17, DIM, ha="right", alpha=0.8)
-        S.countdown(tt, 0.3, self.HOOK)
-        S.footer(st.get("handle"))
+            g = ease(u / 0.35)
+            good = d["final"] >= d["invested"]
+            S.ctext(0.07, 0.38, euro(d["final"]), S.I8, 96 * (0.92 + 0.08 * g), acc if good else DOWN,
+                    va="center", alpha=g)
+            mult = d["final"] / d["invested"] if d["invested"] else 0
+            fx = (f"{mult:.1f}".replace(".", ",") + "-fach") if good else pct((mult - 1) * 100, 0)
+            S.subtitle(f"Eingezahlt: {euro(d['invested'])}. Heute: {fx}.", hl=fx,
+                       alpha=ease((u - 0.6) / 0.4), accent=acc if good else DOWN)
+        S.clean_footer(st.get("handle"), "Ohne Kosten und Steuern · Daten: Yahoo Finance · keine Anlageberatung")
 
     def caption(self, d):
         mult = d["final"] / d["invested"] if d["invested"] else 0
