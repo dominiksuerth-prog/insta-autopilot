@@ -3186,10 +3186,114 @@
       "check": [],
       "series_date": "2026-12-25",
       "scheduled": "2026-12-26T02:30:00+01:00"
+    },
+    "20261219-0232-e15845": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-19T02:34:49.290113+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261219-0232-e15845/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261219-0232-e15845.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261219-0232-e15845.mp4",
+      "caption": "Schätz mal, bevor du schaust: Was wurde aus 100 € im Monat in Bayer seit 2015? 🤔\n\n100 € im Monat in Bayer – seit 2015 💶\n\nEingezahlt: 14.400 € (144 Monate)\nDepotwert heute: 16.465 € → 1,1-fach\n\nBeispielrechnung: Kauf jeweils am ersten Handelstag des Monats, Kurse in Euro, ohne Kosten, Steuern und Dividenden.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem, der immer sagt: „Hätte ich mal damals …“\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "sparplan",
+        "tickers": [
+          "BAYN.DE"
+        ],
+        "start": 2015,
+        "monthly": 100,
+        "question": "WIE VIEL BLEIBT DAVON?"
+      },
+      "topic": "Sparplan: 100 €/Monat in Bayer seit 2015",
+      "check": [],
+      "format": "reel",
+      "series_date": "2026-12-20",
+      "scheduled": "2026-12-20T07:30:00+01:00"
+    },
+    "20261219-0234-bb6420": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-19T02:36:46.377958+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261219-0234-bb6420/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261219-0234-bb6420.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261219-0234-bb6420.mp4",
+      "caption": "Schätz mal, bevor du schaust: Was wurde aus 100 € im Monat in Intel seit 2016? 🤔\n\n100 € im Monat in Intel – seit 2016 💶\n\nEingezahlt: 13.200 € (132 Monate)\nDepotwert heute: 22.601 € → 1,7-fach\n\nBeispielrechnung: Kauf jeweils am ersten Handelstag des Monats, Kurse in Euro, ohne Kosten, Steuern und Dividenden.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem, der immer sagt: „Hätte ich mal damals …“\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "sparplan",
+        "tickers": [
+          "INTC"
+        ],
+        "start": 2016,
+        "monthly": 100,
+        "question": "GELD VERBRANNT?"
+      },
+      "topic": "Sparplan: 100 €/Monat in Intel seit 2016",
+      "check": [],
+      "format": "reel",
+      "series_date": "2026-12-21",
+      "scheduled": "2026-12-21T07:30:00+01:00"
+    },
+    "20261219-0236-0e8116": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-19T02:38:43.538873+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261219-0236-0e8116/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261219-0236-0e8116.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261219-0236-0e8116.mp4",
+      "caption": "Schätz mal, bevor du schaust: Was wurde aus 100 € im Monat in Volkswagen seit 2015? 🤔\n\n100 € im Monat in Volkswagen – seit 2015 💶\n\nEingezahlt: 14.400 € (144 Monate)\nDepotwert heute: 10.868 € → 0,8-fach\n\nBeispielrechnung: Kauf jeweils am ersten Handelstag des Monats, Kurse in Euro, ohne Kosten, Steuern und Dividenden.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem, der immer sagt: „Hätte ich mal damals …“\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "sparplan",
+        "tickers": [
+          "VOW3.DE"
+        ],
+        "start": 2015,
+        "monthly": 100,
+        "question": "WIE VIEL BLEIBT DAVON?"
+      },
+      "topic": "Sparplan: 100 €/Monat in Volkswagen seit 2015",
+      "check": [],
+      "format": "reel",
+      "series_date": "2026-12-23",
+      "scheduled": "2026-12-23T07:30:00+01:00"
+    },
+    "20261219-0238-d70025": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-19T02:40:38.784861+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261219-0238-d70025/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261219-0238-d70025.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261219-0238-d70025.mp4",
+      "caption": "Schätz mal, bevor du schaust: Was wurde aus 100 € im Monat in Boeing seit 2017? 🤔\n\n100 € im Monat in Boeing – seit 2017 💶\n\nEingezahlt: 12.000 € (120 Monate)\nDepotwert heute: 9.102 € → 0,8-fach\n\nBeispielrechnung: Kauf jeweils am ersten Handelstag des Monats, Kurse in Euro, ohne Kosten, Steuern und Dividenden.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem, der immer sagt: „Hätte ich mal damals …“\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "sparplan",
+        "tickers": [
+          "BA"
+        ],
+        "start": 2017,
+        "monthly": 100,
+        "question": "WIE VIEL BLEIBT DAVON?"
+      },
+      "topic": "Sparplan: 100 €/Monat in Boeing seit 2017",
+      "check": [],
+      "format": "reel",
+      "series_date": "2026-12-25",
+      "scheduled": "2026-12-25T07:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-19T02:40:38+01:00",
+      "msg": "@aktien_nachgerechnet: 4 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-19T02:31:06+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Starting again costs pride."
@@ -3505,13 +3609,9 @@
     {
       "t": "2026-12-12T13:04:03+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
-    },
-    {
-      "t": "2026-12-12T13:02:35+01:00",
-      "msg": "Neu gerendert: Reel: Starting again costs pride."
     }
   ],
-  "last_autoplan": "2026-12-18",
+  "last_autoplan": "2026-12-19",
   "last_run": "2026-12-19T02:31:09+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-14",
