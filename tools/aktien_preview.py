@@ -48,9 +48,12 @@ subprocess.run([ff, "-y", "-i", str(old), "-i", str(new), "-filter_complex",
                 "-pix_fmt", "yuv420p", "-shortest", str(side)], check=True)
 idea = pipeline._validate({"format": "sparplan", "tickers": ["NVDA"], "start": 2016, "monthly": 100})
 spar = render(reel, "sparplan", pipeline._params(idea), "preview_sparplan_nvda")
+app = render(reel, "sparplan_app", pipeline._params(idea), "preview_sparplan_app_nvda")
+app2 = render(reel, "sparplan_app", {"ticker": "BAYN.DE", "start": 2015, "monthly": 100, "eur": True, "question": ""},
+              "preview_sparplan_app_bayer")
 
 links = {}
-for p in (side, new, spar, m200):
+for p in (side, new, spar, m200, app, app2):
     pipeline.store_video(p)
     links[p.stem] = pipeline.video_url(p.name)
 (OUT / "links.json").write_text(json.dumps(links, indent=1), encoding="utf-8")

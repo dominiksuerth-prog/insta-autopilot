@@ -1121,7 +1121,86 @@ class Sparplan:
                 "Vergangene Renditen sind keine Garantie für die Zukunft."]
 
 
-FORMATS = {f.key: f for f in (Jahre(), Duell(), Mythos(), Fonds(), Sparplan())}
+
+class SparplanApp(Sparplan):
+    """Entwurf 12/2026: Sparplan im neutralen Broker-App-Look (kein Name, kein Logo eines echten Brokers)."""
+    key, label = "sparplan_app", "📱 Sparplan (App-Look)"
+    HOOK = 1.6
+
+    @staticmethod
+    def _eur2(v):
+        return f"{v:,.2f} €".replace(",", "X").replace(".", ",").replace("X", ".")
+
+    def draw(self, S, d, tt, st, snap=False):
+        import pandas as pd
+        acc, card, dim = CUR_COL, "#16161a", CLEAN_DIM
+        prog = ease((tt - self.HOOK) / self.RUN) if tt >= self.HOOK else 0.0
+        end_start = self.HOOK + self.RUN + 0.2
+        in_end = tt >= end_start
+        n = max(1, int(np.searchsorted(d["x"], prog, side="right")))
+        v, pdv = (d["final"], d["invested"]) if in_end else (d["val"][n - 1], d["paid"][n - 1])
+        if tt < self.HOOK:                  # Anker zum Schätzen: so viel wurde insgesamt eingezahlt
+            pdv = d["invested"]
+        cur_t = d["t0"] + pd.Timedelta(days=prog * ((d["t1"] - d["t0"]).days or 1))
+        S.clean_begin()
+        mpl = S.mpl
+        # Kopf: Bereich + Kennzeichnung
+        S.ctext(0.07, 0.905, "Sparplan", S.I6, 26, dim, va="center")
+        S.ctext(0.87, 0.905, "BEISPIELRECHNUNG", S.I6, 17, dim, ha="right", va="center",
+                bbox=dict(boxstyle="round,pad=0.5,rounding_size=0.8", fc="none", ec="#3a3a42", lw=1.5))
+        # Wertpapier-Zeile mit neutralem Kürzel-Kreis
+        r = 0.032
+        S.fig.add_artist(mpl.patches.Ellipse((0.07 + r, 0.855), 2 * r, 2 * r * W / H, transform=S.fig.transFigure,
+                                             fc="#22222a", ec="none"))
+        ini = "".join(w[0] for w in d["name"].split()[:2]).upper() if len(d["name"].split()) > 1 else d["name"][:2].upper()
+        S.ctext(0.07 + r, 0.855, ini, S.I8, 24, acc, ha="center", va="center")
+        S.ctext(0.155, 0.866, d["name"], S.I8, 36, WHITE, va="center")
+        S.ctext(0.155, 0.842, f"{int(d['rate'])} € monatlich · seit 01/{d['start']}", S.I5, 22, dim, va="center")
+        # Depotwert
+        if tt < self.HOOK:
+            S.ctext(0.07, 0.765, "••••••• €", S.I8, 104, WHITE, va="center")
+            S.ctext(0.07, 0.715, "Schätz mal, was es heute wert ist.", S.I6, 28, acc, va="center",
+                    alpha=clamp(tt / 0.3))
+        else:
+            size = 104 if not in_end else 104 * (1 + 0.04 * (1 - ease((tt - end_start) / 0.4)))
+            S.ctext(0.07, 0.765, self._eur2(v), S.I8, min(size, S.fit(self._eur2(v), S.I8, size, 0.8)),
+                    WHITE, va="center")
+            gain = v - pdv
+            gp = gain / pdv * 100 if pdv else 0
+            up = gain >= 0
+            S.ctext(0.07, 0.715, f"{'+' if up else '−'}{self._eur2(abs(gain))}  ({pct(gp, 2)})", S.I6, 28,
+                    acc if up else DOWN, va="center")
+            S.ctext(0.87, 0.715, f"{cur_t:%m/%Y}" if not in_end else "heute", S.I5, 22, dim, ha="right", va="center")
+        # Chart mit Fläche
+        ax = S.clean_axes((0.07, 0.47, 0.80, 0.2))
+        hi = max(float(np.max(d["val"])), float(np.max(d["paid"]))) * 1.05
+        ax.set_xlim(0, 1.0); ax.set_ylim(0, hi)
+        if prog > 0:
+            xs = d["x"][:n]
+            col = acc if d["val"][n - 1] >= d["paid"][n - 1] else DOWN
+            ax.fill_between(xs, 0, d["val"][:n], color=col, alpha=0.10, lw=0)
+            ax.plot(xs, d["paid"][:n], color="#4a4a54", lw=1.8, ls=(0, (3, 3)))
+            ax.plot(xs, d["val"][:n], color=col, lw=3, solid_capstyle="round", zorder=5)
+            ax.scatter([xs[-1]], [d["val"][n - 1]], s=50, color=col, zorder=6)
+        # Zeitraum-Knöpfe wie in Broker-Apps (MAX aktiv)
+        chips = ["1T", "1W", "1M", "1J", "5J", "MAX"]
+        for k, c in enumerate(chips):
+            x = 0.07 + k * 0.8 / (len(chips) - 1) * 0.97
+            on = c == "MAX"
+            S.ctext(x + (0.02 if k == 0 else 0), 0.43, c, S.I6, 22, INK if on else dim, ha="center", va="center",
+                    bbox=dict(boxstyle="round,pad=0.45,rounding_size=0.9", fc=acc if on else "none", ec="none"))
+        # Karte mit Details
+        S.fig.add_artist(mpl.patches.FancyBboxPatch((0.07, 0.285), 0.8, 0.115, transform=S.fig.transFigure,
+                                                    boxstyle="round,pad=0,rounding_size=0.018", fc=card, ec="none"))
+        rows = [("Sparrate", f"{int(d['rate'])} € / Monat"), ("Eingezahlt", euro(pdv)),
+                ("Ausführungen", str(int(round(pdv / d["rate"]))))]
+        for k, (a, b) in enumerate(rows):
+            y = 0.378 - k * 0.035
+            S.ctext(0.1, y, a, S.I5, 24, dim, va="center")
+            S.ctext(0.84, y, b, S.I6, 24, WHITE, ha="right", va="center")
+        S.clean_footer(st.get("handle"), "Echte Kurse, ohne Kosten und Steuern · keine Anlageberatung")
+
+FORMATS = {f.key: f for f in (Jahre(), Duell(), Mythos(), Fonds(), Sparplan(), SparplanApp())}
 HASHTAGS = "#aktien #börse #investieren #etf #finanzen #aktienmarkt #nachgerechnet"
 
 
