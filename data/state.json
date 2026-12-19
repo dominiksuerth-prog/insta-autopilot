@@ -2761,7 +2761,7 @@
     },
     "20261211-0525-cbbcd5": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-11T05:26:28.110363+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261211-0525-cbbcd5/cover.jpg"
@@ -2797,7 +2797,9 @@
       "check": [],
       "scheduled": "2026-12-19T02:30:00+01:00",
       "series_date": "2026-12-18",
-      "attempts": 0
+      "attempts": 0,
+      "media_id": "18083955188726249",
+      "published": "2026-12-19T02:31:06.480403+01:00"
     },
     "20261212-1229-b4ee68": {
       "channel": "onebetterthought",
@@ -3177,6 +3179,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-19T02:31:06+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Starting again costs pride."
+    },
+    {
       "t": "2026-12-18T19:24:44+01:00",
       "msg": "Reel: The first start was easy.: freigegeben"
     },
@@ -3491,10 +3497,6 @@
     {
       "t": "2026-12-12T13:02:35+01:00",
       "msg": "Neu gerendert: Reel: Starting again costs pride."
-    },
-    {
-      "t": "2026-12-12T13:00:59+01:00",
-      "msg": "Neu gerendert: Reel: Intensity is not discipline."
     }
   ],
   "last_autoplan": "2026-12-18",
