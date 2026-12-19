@@ -40,7 +40,8 @@ Alle Kurse werden in Euro umgerechnet (Zielgruppe: Deutschland).
 - "mythos": eine Börsenweisheit, geprüft an einem Index (^GSPC, ^GDAXI oder ^NDX).
   Mythen: "sellinmay" (Sell in May), "dezember" (Dezember immer grün), "januar" (Januar-Barometer),
   "nachminus" (nach Minus-Jahr kommt Plus-Jahr), "september" (September fällt), "rekord" (nach Rekordhoch
-  geht es bergab), "zehnjahre" (wer 10 Jahre hält, verliert nie). Denselben Mythos frühestens nach 6 Wochen
+  geht es bergab), "zehnjahre" (wer 10 Jahre hält, verliert nie), "zweihundert" (unter der 200-Tage-Linie aussteigen
+  schützt), "bestetage" (die besten Tage kommen in der Panik). Denselben Mythos frühestens nach 6 Wochen
   wieder, dann an einem anderen Index.
 
 Ziel: Reels, die man einem Freund schickt ("Siehst du!", "Hab ich doch gesagt"). Das schaffen Überraschungen
@@ -57,8 +58,10 @@ Erlaubt sind NUR Kürzel aus dieser Liste (Kürzel – Name):
 Bisherige Reels (neueste zuerst, nicht wiederholen):
 {recent}
 {avoid}{wish}
-Optional "question": kurzer Hook für den gelben Sticker, max. 24 Zeichen, deutsch, als Frage,
-ohne Prognose und ohne Kaufaufforderung (z. B. "WER LIEGT VORN?"). Leer lassen ist ok.
+"question": Hook-Zeile in Gelb unter dem Titel, max. 24 Zeichen, deutsch. Eine kurze AUSSAGE mit Reibung,
+keine Frage – so, dass man denkt "Echt jetzt?" (Beispiele: "ÜBERKAUFT. STEIGT WEITER.", "DER VERLIERER ÜBERRASCHT.",
+"SEIT 2015. ZÄHL MAL NACH.", "KLINGT LOGISCH. STIMMT NICHT."). Nur behaupten, was die Daten zeigen können;
+ohne Prognose, ohne Kaufaufforderung. Leer lassen ist ok.
 Antworte über das Werkzeug "save_reel"."""
 
 IDEA_TOOL = {
@@ -70,7 +73,7 @@ IDEA_TOOL = {
         "monthly": {"type": "integer", "enum": [25, 50, 100, 250], "description": "nur sparplan: Euro pro Monat"},
         "tickers": {"type": "array", "items": {"type": "string"}, "description": "1 Kürzel (sparplan/jahre/mythos) oder 2–3 (duell)"},
         "period": {"type": "string", "enum": ["1", "3", "5", "10"]},
-        "myth": {"type": "string", "enum": ["sellinmay", "dezember", "januar", "nachminus", "september", "rekord", "zehnjahre"]},
+        "myth": {"type": "string", "enum": ["sellinmay", "dezember", "januar", "nachminus", "september", "rekord", "zehnjahre", "zweihundert", "bestetage"]},
         "question": {"type": "string"},
     }, "required": ["format", "tickers"]},
 }
@@ -143,7 +146,7 @@ def plan_idea(cfg, ch, state, wish="", avoid=()):
 def _params(idea):
     f, t = idea["format"], idea["tickers"]
     q = (idea.get("question") or "").strip()
-    if len(q) > 24 or not q.endswith("?"):
+    if len(q) > 26 or not q.endswith(("?", ".", "!")):
         q = ""                      # zu lang/abgeschnitten -> Standardfrage des Formats
     if f == "jahre":
         s = indices.close(t[0])

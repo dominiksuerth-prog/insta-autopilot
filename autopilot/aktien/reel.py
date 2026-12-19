@@ -192,7 +192,7 @@ class Stage:
         k = int((tt - t0) / step)
         u = (tt - t0 - k * step) / step
         a = clamp(min(u / 0.15, (1 - u) / 0.2, 1.0))
-        self.pill(0.5, 0.60, f" {label} ", INK, CUR_COL, 40, fp=self.ANTON, ha="center", alpha=clamp((tt - t0) / 0.2), pad=0.3)
+        self.text(0.5, 0.60, label, self.ANTON, 46, CUR_COL, ha="center", va="center", alpha=clamp((tt - t0) / 0.2))
         self.text(0.5, 0.445, str(3 - k), self.ANTON, 240 * (0.85 + 0.25 * back(min(1, u / 0.35))), CUR_COL,
                   ha="center", va="center", alpha=a)
 
@@ -242,6 +242,8 @@ class Stage:
 
     def story(self, segments, tt):
         """segments: [(start, dauer, farbe)] – Fortschrittsbalken wie bei Instagram-Stories."""
+        if not getattr(self, "show_story", False):    # seit 12/2026 aus: Instagram zeigt eigene Leiste, weniger Ballast
+            return
         wseg, gap = 0.9 / len(segments), 0.008
         for k, (st, du, col) in enumerate(segments):
             ax = self.fig.add_axes([0.05 + k * wseg + gap / 2, 0.972, wseg - gap, 0.004])
@@ -253,7 +255,6 @@ class Stage:
 
     def header(self, tag, title_lines, tt, question="", logo=None, title_size=150):
         """Kleines Etikett, grosser Titel (1–2 Zeilen, ggf. mit Logo), Frage als gelber Sticker."""
-        self.pill(0.065, 0.943, f"  {tag}  ", INK, "#ffffff", 22, alpha=0.95)
         x0 = 0.06 + (0.19 if logo is not None else 0)
         if logo is not None:
             self.logo_tile(logo, [0.06, 0.822, 0.16, 0.09])
@@ -264,16 +265,13 @@ class Stage:
         y0 = 0.912 - 0.78 * lh
         ys = [y0]
         for ln in title_lines[1:n]:                # Zeile mit Umlaut: etwas mehr Abstand, sonst kleben die Punkte oben an
-            ys.append(ys[-1] - lh * (1.06 if any(c in ln for c in "ÄÖÜ") else 0.92))
+            ys.append(ys[-1] - lh * (1.08 if any(c in ln for c in "ÄÖÜ") else 0.98))
         qy = ys[-1] - 0.048
         for ln, y in zip(title_lines[:3], ys):
             self.text(x0, y, ln, self.ANTON, size)
-        if question:
-            a = back((tt + 0.1) / 0.35)
-            if a > 0:
-                y = qy
-                self.pill(0.07, y, f" {question} ", INK, CUR_COL, 54 * max(a, 0.01), fp=self.ANTON,
-                          alpha=min(1, clamp((tt + 0.1) / 0.15)), pad=0.25)
+        if question:                               # Hook als zweite Zeile in Gelb – kein Kasten (weniger Elemente)
+            qs = min(self.fit(question, self.ANTON, 84, 0.94 - x0), size * 0.8)
+            self.text(x0, ys[-1] - max(lh * 0.62, qs * 1.25 / H), question, self.ANTON, qs, CUR_COL, alpha=min(1, clamp((tt + 0.1) / 0.15)))
 
     def footer(self, handle, source="Daten: Yahoo Finance"):
         if handle:
@@ -395,7 +393,7 @@ class Jahre:
     def prepare(self, p):
         d = build_data(p["ticker"], p["years"], p.get("eur", False))
         d["title"] = (p.get("title") or short_name(d["name"]) or d["symbol"]).upper()
-        d["question"] = (p.get("question") or f"WO STEHT {d['years'][-1]}?").upper()
+        d["question"] = (p.get("question") or "EIN JAHR STICHT HERAUS.").upper()
         plan, t = [], self.HOOK
         for y in d["years"]:
             du = self.LAST if y == d["years"][-1] else self.PER
@@ -547,7 +545,7 @@ class Duell:
         yrs = span / 365.25
         names = [l["name"] for l in lines]
         title = p.get("title") or " VS. ".join(n.upper() for n in names)
-        q = p.get("question") or (f"{round(yrs)} JAHRE: WER GEWINNT?" if yrs >= 1.5 else "WER GEWINNT?")
+        q = p.get("question") or (f"{round(yrs)} JAHRE. EIN KLARER SIEGER." if yrs >= 1.5 else "EIN KLARER SIEGER.")
         return {"format": "duell", "lines": lines, "t0": t0, "t1": t1, "years": yrs, "eur": eur,
                 "title_lines": wrap(title.upper(), 16), "question": q.upper(), "shown": [l["symbol"] for l in lines],
                 "price_only": any(not l["tr"] for l in lines)}
@@ -684,6 +682,13 @@ MYTHS = {
     "rekord": {"claim": "NACH EINEM REKORDHOCH GEHT ES BERGAB", "short": "Nie am Rekordhoch kaufen",
                "what": "Endet ein Jahr auf Rekordhoch, schließt das Folgejahr im Minus",
                "bar": "Rendite im Jahr nach Rekord-Jahresende"},
+    "zweihundert": {"claim": "UNTER DER 200-TAGE-LINIE RAUS – DAS SCHÜTZT DICH", "short": "200-Tage-Linie",
+                    "what": "Wer unter der 200-Tage-Linie aussteigt und darüber wieder einsteigt, schlägt Kaufen und "
+                            "Halten (ohne Kosten und Steuern)",
+                    "bar": "Vorsprung 200-Tage-Regel gegenüber Halten", "daily": True},
+    "bestetage": {"claim": "DIE BESTEN TAGE KOMMEN, WENN ALLE PANIK HABEN", "short": "Beste Tage in der Panik",
+                  "what": "Der beste Börsentag des Jahres kommt in einer Schwächephase (Kurs unter der 200-Tage-Linie)",
+                  "bar": "Bester Tag des Jahres (grün = in Schwächephase)", "daily": True},
     "zehnjahre": {"claim": "WER 10 JAHRE HÄLT, VERLIERT NIE", "short": "10 Jahre halten",
                   "what": "Über jeden 10-Jahres-Zeitraum (Jahresende bis Jahresende) steht ein Plus",
                   "bar": "Rendite über 10 Jahre bis Jahresende"},
@@ -699,6 +704,8 @@ def _month_end(s):
 
 def myth_rows(s, key, n_years):
     """Je Jahr: Wert fuer den Balken und ob die Behauptung stimmte. Nur abgeschlossene Monate zaehlen."""
+    if key in ("zweihundert", "bestetage"):
+        return _daily_rows(s, key, n_years)
     m = _month_end(s)
     last = s.index[-1]
     m = m[m.index.to_period("M") < last.to_period("M")]       # laufender Monat ist noch nicht fertig
@@ -760,6 +767,30 @@ def myth_rows(s, key, n_years):
     return rows[-n_years:]
 
 
+def _daily_rows(s, key, n_years):
+    """Mythen auf Tageskursen (200-Tage-Linie). Nur abgeschlossene Kalenderjahre mit voller 200-Tage-Historie."""
+    s = s.dropna()
+    sma = s.rolling(200).mean()
+    above = (s > sma).shift(1)                 # Signal vom Vortag, sonst Blick in die Zukunft
+    r = s.pct_change()
+    rows = []
+    for y in sorted(set(s.index.year)):
+        if y >= s.index[-1].year:
+            break
+        m = s.index.year == y
+        if sma[m].isna().any() or m.sum() < 200:
+            continue
+        ry, ay = r[m].fillna(0), above[m].fillna(False).astype(bool)
+        if key == "zweihundert":
+            bh = float((1 + ry).prod() - 1) * 100
+            st = float((1 + ry.where(ay, 0.0)).prod() - 1) * 100
+            rows.append({"year": y, "value": st - bh, "hit": st >= bh, "a": st, "b": bh})
+        else:
+            d = ry.idxmax()
+            rows.append({"year": y, "value": float(ry[d]) * 100, "hit": not bool(ay[d]), "day": d})
+    return rows[-n_years:]
+
+
 def verdict(hits, n):
     q = hits / n if n else 0
     if q >= 0.75:
@@ -791,7 +822,7 @@ class Mythos:
         name = short_name(indices.name_of(sym))
         return {"format": "mythos", "myth": key, "meta": meta, "symbol": sym, "name": name, "rows": rows, "hits": hits,
                 "eur": eur, "title_lines": wrap(p.get("title", "").upper() or meta["claim"], 16, 3),
-                "question": (p.get("question") or "STIMMT DAS?").upper(), "shown": [sym],
+                "question": (p.get("question") or "WIR HABEN NACHGEZÄHLT.").upper(), "shown": [sym],
                 "tr": (indices.META.get(sym, {}) or {}).get("tr")}
 
     def total(self, d):
@@ -819,7 +850,7 @@ class Mythos:
         vals = np.array([r["value"] for r in rows])
         lim = max(5.0, float(np.abs(vals).max()) * 1.15)
         ax.set_xlim(-0.7, n - 0.3); ax.set_ylim(-lim, lim)
-        if d["myth"] == "zehnjahre":          # fast nur Plus: Platz nicht an leere Minus-Haelfte verschenken
+        if d["myth"] in ("zehnjahre", "bestetage"):          # fast nur Plus: Platz nicht an leere Minus-Haelfte verschenken
             ax.set_ylim(min(-0.12 * lim, float(vals.min()) * 1.15), lim)
         ax.yaxis.set_major_locator(S.mpl.ticker.MaxNLocator(4))
         ax.yaxis.set_major_formatter(S.mpl.ticker.FuncFormatter(lambda v, _: pct(v, 0)))
@@ -842,8 +873,10 @@ class Mythos:
                 S.text(0.065, 0.305, str(r["year"]), S.ANTON, 64, UP if r["hit"] else DOWN)
                 S.text(0.935, 0.305, "STIMMT" if r["hit"] else "STIMMT NICHT", S.ANTON, 64,
                        UP if r["hit"] else DOWN, ha="right")
-            S.text(0.065, 0.19, f"{hits_now}", S.ANTON, 140, UP)
-            S.text(0.30, 0.205, f"VON {shown} JAHREN\nSTIMMT ES", S.MONO, 30, WHITE, linespacing=1.3)
+            if shown:
+                S.text(0.065, 0.19, f"{hits_now}", S.ANTON, 140, UP)
+            if shown:
+                S.text(0.30, 0.205, f"VON {shown} JAHREN\nSTIMMT ES", S.MONO, 30, WHITE, linespacing=1.3)
         else:
             u = tt - end_start
             S.text(0.065, 0.24, f"{d['hits']} VON {n}", S.ANTON, 150 * max(back(u / 0.45), 0.01), v_col)
@@ -853,9 +886,10 @@ class Mythos:
                 S.pill(0.07, 0.16, f" URTEIL: {v_text} ", INK, v_col, 34, fp=S.GROT, alpha=a2, pad=0.35)
             a3 = ease((u - 0.9) / 0.4)
             if a3 > 0:
-                S.text(0.07, 0.128, self._fact(d), S.MONO_M, 22, DIM, alpha=a3, linespacing=1.4, va="top")
+                S.text(0.07, 0.115, self._fact(d).replace("\n", " · ").replace(": · ", ": "), S.MONO_M, 20, DIM,
+                       alpha=a3, va="top")
         first, last = rows[0]["year"], rows[-1]["year"]
-        S.text(0.935, 0.065, f"{d['name']} {first}–{last}, Monatsschlusskurse"
+        S.text(0.935, 0.065, f"{d['name']} {first}–{last}, {'Tageskurse' if d['meta'].get('daily') else 'Monatsschlusskurse'}"
                f"{', ohne Dividenden' if not d['tr'] else ''}{', in Euro' if d['eur'] else ''}",
                S.GROT_M, 17, DIM, ha="right", alpha=0.8)
         S.countdown(tt, 0.3, self.HOOK)
@@ -874,6 +908,15 @@ class Mythos:
         if d["myth"] == "zehnjahre":
             worst = min(rows, key=lambda r: r["value"])
             return f"Schlechteste 10 Jahre: {worst['year'] - 10}–{worst['year']} {pct(worst['value'], 0)}"
+        if d["myth"] == "zweihundert":
+            ta = 1.0
+            tb = 1.0
+            for r in rows:
+                ta *= 1 + r["a"] / 100; tb *= 1 + r["b"] / 100
+            return (f"Gesamt {rows[0]['year']}–{rows[-1]['year']}:\n200-Tage-Regel {pct((ta - 1) * 100, 0)} · "
+                    f"Halten {pct((tb - 1) * 100, 0)}")
+        if d["myth"] == "bestetage":
+            return f"Ø bester Tag {pct(avg([r['value'] for r in rows]))}"
         if d["myth"] == "september":
             return f"Ø September {pct(avg([r['value'] for r in rows]))}"
         return f"Ø {pct(avg([r['value'] for r in rows]))} je Jahr"
@@ -887,7 +930,7 @@ class Mythos:
                f"Geprüft mit dem {d['name']}, {rows[0]['year']}–{rows[-1]['year']}: stimmte in {h} von {n} Jahren "
                f"({round(h / n * 100)} %).", f"Urteil: {v_text.capitalize()}.", "",
                self._fact(d).replace("\n", " · ") + ".",
-               f"Grundlage: Monatsschlusskurse{', ohne Dividenden' if not d['tr'] else ''}{', in Euro' if d['eur'] else ''}.",
+               f"Grundlage: {'Tageskurse' if d['meta'].get('daily') else 'Monatsschlusskurse'}{', ohne Dividenden' if not d['tr'] else ''}{', in Euro' if d['eur'] else ''}.",
                "Eine Regel, die in der Vergangenheit oft stimmte, muss es in Zukunft nicht."]
         return out
 
@@ -1029,7 +1072,7 @@ class Sparplan:
         final, invested = float(units.iloc[-1] * s.iloc[-1]), float(paid.iloc[-1])
         name = short_name(indices.name_of(sym))
         title = p.get("title") or f"{int(rate)} € IM MONAT IN {name.upper()}"
-        q = p.get("question") or "WAS IST DARAUS GEWORDEN?"
+        q = p.get("question") or f"SEIT {start_year}. SCHÄTZ MAL."
         return {"format": "sparplan", "symbol": sym, "name": name, "rate": rate, "start": start_year,
                 "dates": wk.index, "x": x, "val": val, "paid": pd_.values, "t0": t0, "t1": t1,
                 "final": final, "invested": invested, "months": len(buy), "eur": eur,

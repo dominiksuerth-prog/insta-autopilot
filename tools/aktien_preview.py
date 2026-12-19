@@ -38,6 +38,7 @@ def render(mod, fmt, params, name):
 
 duel = {"tickers": ["RHM.DE", "^GDAXI"], "period": "5", "eur": True, "question": ""}
 old = render(reel_old, "duell", duel, "preview_duell_alt")
+m200 = render(reel, "mythos", {"ticker": "^GSPC", "myth": "zweihundert", "eur": False, "question": ""}, "preview_mythos_200")
 new = render(reel, "duell", duel, "preview_duell_neu")
 side = tmp / "preview_vorher_nachher.mp4"
 ff = reel._ffmpeg()
@@ -49,7 +50,7 @@ idea = pipeline._validate({"format": "sparplan", "tickers": ["NVDA"], "start": 2
 spar = render(reel, "sparplan", pipeline._params(idea), "preview_sparplan_nvda")
 
 links = {}
-for p in (side, new, spar):
+for p in (side, new, spar, m200):
     pipeline.store_video(p)
     links[p.stem] = pipeline.video_url(p.name)
 (OUT / "links.json").write_text(json.dumps(links, indent=1), encoding="utf-8")
