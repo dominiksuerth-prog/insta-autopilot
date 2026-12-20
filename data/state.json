@@ -3304,10 +3304,52 @@
       "format": "reel",
       "series_date": "2026-12-25",
       "scheduled": "2027-01-01T07:30:00+01:00"
+    },
+    "20261220-0232-9f4d73": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-20T02:33:42.394655+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261220-0232-9f4d73/cover.jpg"
+      ],
+      "video": "onebetterthought_20261220-0232-9f4d73.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261220-0232-9f4d73.mp4",
+      "caption": "Day 12/30 · one better thought a day.\n\nThe pause before you answer is where your strength sits.\nWhat was the last thing you answered too fast?\n\n#selfcontrol #calmmind #discipline",
+      "topic": "Reel: Silence is not calm.",
+      "script": [
+        "Silence is not calm.",
+        "You can go quiet and still be burning.",
+        "They want your reaction. That's all they came for.",
+        "Calm is deciding what they get.",
+        "Silence hides the fire. Calm decides the answer."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "staying calm when provoked",
+        "mood": "calm",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "calm-2611301921-6.jpg",
+        "calm-2611301921-7.jpg",
+        "calm-2612030414-5.jpg",
+        "anchor-statue.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2026-12-26",
+      "scheduled": "2026-12-27T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-20T02:33:42+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-20T02:30:45+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Again is not zero."
@@ -3623,10 +3665,6 @@
     {
       "t": "2026-12-12T13:07:57+01:00",
       "msg": "Neu gerendert: Reel: A boundary is not cruelty."
-    },
-    {
-      "t": "2026-12-12T13:06:58+01:00",
-      "msg": "Neu gerendert: Reel: Won the wrong race."
     }
   ],
   "last_autoplan": "2026-12-20",
