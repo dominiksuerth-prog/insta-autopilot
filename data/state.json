@@ -2894,9 +2894,9 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-12-20T07:30:00+01:00",
-      "attempts": 1,
+      "attempts": 2,
       "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "retry_after": "2026-12-20T07:45:39.772697+01:00"
+      "retry_after": "2026-12-20T08:01:18.875699+01:00"
     },
     "20261213-0418-d64a60": {
       "channel": "onebetterthought",
@@ -3350,6 +3350,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-20T07:46:18+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet – Duell: Nvidia vs. Advanced Micro Devices – 3 Jahre: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
+    },
+    {
       "t": "2026-12-20T07:30:39+01:00",
       "msg": "⚠️ @aktien_nachgerechnet – Duell: Nvidia vs. Advanced Micro Devices – 3 Jahre: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
     },
@@ -3664,10 +3668,6 @@
     {
       "t": "2026-12-12T13:10:24+01:00",
       "msg": "Neu gerendert: Reel: Your race will be quiet."
-    },
-    {
-      "t": "2026-12-12T13:09:11+01:00",
-      "msg": "Neu gerendert: Reel: Waking up is not rising."
     }
   ],
   "last_autoplan": "2026-12-20",
