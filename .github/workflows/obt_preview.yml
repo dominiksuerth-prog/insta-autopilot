@@ -1,0 +1,37 @@
+name: OBT-Vorschau
+
+# Rendert Probe-Reels für @onebetterthought (postet nichts). Von Hand starten.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Rendern
+        run: python tools/obt_preview.py
+      - name: Links speichern
+        if: always()
+        run: |
+          git config user.name autopilot-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/obt_preview/links.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "obt: Vorschau-Links"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

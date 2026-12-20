@@ -318,7 +318,9 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
     wav = CACHE / "_mix.wav"; CACHE.mkdir(parents=True, exist_ok=True)
     sf.write(wav, mix, SR)
     # Szenen: Bilder verteilt auf die Sätze, der Clip (falls da) übernimmt das letzte Drittel
-    imgs = [load_still(p) for p in stills]
+    from . import genbg
+    imgs = [genbg.make(*str(p)[4:].split(":")[:1], int(str(p).split(":")[2])) if str(p).startswith("gen:")
+            else load_still(p) for p in stills]      # "gen:<stil>:<seed>" = berechneter Hintergrund
     clip = load_clip(clip_path) if clip_path else None
     n_img = len(imgs)
     starts = [0.0]
@@ -342,6 +344,8 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
     def frame(sc, tt):
         a, b, src = sc
         p = min(max((tt - a) / max(b - a, 0.01), 0), 1.2)
+        if src[0] == "img" and callable(imgs[src[1]]):
+            return imgs[src[1]](tt)
         if src[0] == "img":
             z, pan = MOVES[src[1] % len(MOVES)]
             return ken_burns(imgs[src[1]], p, z, pan)

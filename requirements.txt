@@ -14,3 +14,4 @@ numpy>=1.26
 scipy
 kokoro-onnx>=0.4
 soundfile>=0.12
+opencv-python-headless>=4.9

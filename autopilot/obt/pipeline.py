@@ -160,7 +160,15 @@ def build(cfg, ch, post_id, script, day=None):
             if not script.get("no_clip"):
                 notes.append(f"ℹ️ Gespeicherter Clip nicht ladbar, nur Bilder: {str(e)[:120]}")
             clip_path = None
-    if script["format"] == "sermon" and script.get("clip"):
+    gen_style = None
+    if ch.get("backgrounds") == "generated" and not clip_path:
+        # 12/2026: berechnete Hintergründe statt Bildarchiv – jedes Reel einmalig, kostenlos, kein KI-Clip
+        from . import genbg
+        pref = {"alone": ["rain"], "calm": ["ocean", "dust"], "struggle": ["dust", "rain"], "rise": ["dust", "ocean"]}
+        gen_style = rng.choice(pref.get(script.get("mood"), genbg.STYLES))
+        base = rng.randint(1, 10 ** 6)
+        stills = [f"gen:{gen_style}:{base + 97 * i}" for i in range(max(2, len(lines)))]
+    elif script["format"] == "sermon" and script.get("clip"):
         stills = library.pick(script["mood"], 3, rng, avoid=script.get("avoid_stills"))
         if clip_path is None:
             stills += library.pick(script["clip_mood"], 1, rng)
@@ -196,7 +204,7 @@ def build(cfg, ch, post_id, script, day=None):
     t0 = time.time()
     si = series_info(ch, day)
     total = render.render(lines, stills, tmp, clip_path=clip_path, handle=ch["handle"], seed=rng.randint(1, 999),
-                          cover_path=out_dir / "cover.jpg", rain=script["mood"] == "alone",
+                          cover_path=out_dir / "cover.jpg", rain=(gen_style == "rain") if gen_style else script["mood"] == "alone",
                           tag=si and si["tag"], outro=si and si["outro"])
     print(f"OBT-Reel gerendert in {time.time() - t0:.0f} s ({total:.1f} s lang): {name}")
     from ..aktien.pipeline import store_video, video_url
@@ -214,7 +222,7 @@ def build(cfg, ch, post_id, script, day=None):
             "caption": caption, "topic": "Reel: " + script["lines"][0][:60], "script": script["lines"],
             "idea": dict({k: script[k] for k in ("format", "theme", "mood")}, no_clip=bool(script.get("no_clip"))),
             "format": "reel_obt",
-            "clip": clip_name, "stills": [s.name for s in stills], "recycled_from": script.get("recycled_from"),
+            "clip": clip_name, "stills": [getattr(s, "name", str(s)) for s in stills], "recycled_from": script.get("recycled_from"),
             "ai_generated": True, "check": notes}
 
 
