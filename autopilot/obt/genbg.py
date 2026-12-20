@@ -115,7 +115,7 @@ class Ocean:
 
     def __init__(self, seed):
         rng = np.random.default_rng(seed)
-        self.hor = rng.uniform(0.36, 0.46) * LH
+        self.hor = rng.uniform(0.54, 0.6) * LH   # Mond unter dem Text (Text sitzt bei ~30 %)
         self.mx = rng.uniform(0.3, 0.7) * LW
         gx, gy = np.meshgrid(np.arange(LW, dtype=np.float32), np.arange(LH, dtype=np.float32))
         self.gx, self.gy = gx, gy
@@ -125,7 +125,7 @@ class Ocean:
                       for _ in range(6)]
         sky = np.clip(1 - np.abs(gy - self.hor) / (LH * 0.35), 0, 1) ** 2 * 45 + 6
         self.sky = np.where(gy < self.hor, sky, 0).astype(np.float32)
-        my = self.hor - LH * 0.13
+        my = self.hor - LH * 0.09
         d = np.hypot(gx - self.mx, gy - my)
         self.moon = (np.clip(9 - d, 0, 1) * 200 + np.exp(-(d / 30) ** 2) * 40).astype(np.float32)
         self.path = np.exp(-((gx - self.mx) / (LW * 0.03 + (gy - self.hor).clip(0) * 0.3)) ** 2).astype(np.float32)
