@@ -2893,7 +2893,10 @@
       "topic": "Duell: Nvidia vs. Advanced Micro Devices – 3 Jahre",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-20T07:30:00+01:00"
+      "scheduled": "2026-12-20T07:30:00+01:00",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "retry_after": "2026-12-20T07:45:39.772697+01:00"
     },
     "20261213-0418-d64a60": {
       "channel": "onebetterthought",
@@ -3347,6 +3350,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-20T07:30:39+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet – Duell: Nvidia vs. Advanced Micro Devices – 3 Jahre: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
+    },
+    {
       "t": "2026-12-20T02:33:42+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -3661,10 +3668,6 @@
     {
       "t": "2026-12-12T13:09:11+01:00",
       "msg": "Neu gerendert: Reel: Waking up is not rising."
-    },
-    {
-      "t": "2026-12-12T13:07:57+01:00",
-      "msg": "Neu gerendert: Reel: A boundary is not cruelty."
     }
   ],
   "last_autoplan": "2026-12-20",
