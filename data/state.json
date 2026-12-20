@@ -2819,7 +2819,7 @@
     },
     "20261212-1229-b4ee68": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-12T12:30:42.730979+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261212-1229-b4ee68/cover.jpg"
@@ -2855,7 +2855,9 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-20T02:30:00+01:00",
-      "series_date": "2026-12-19"
+      "series_date": "2026-12-19",
+      "media_id": "17961173184279420",
+      "published": "2026-12-20T02:30:45.871343+01:00"
     },
     "20261213-0416-5f22ab": {
       "channel": "aktien_nachgerechnet",
@@ -3295,6 +3297,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-20T02:30:45+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Again is not zero."
+    },
+    {
       "t": "2026-12-19T02:40:38+01:00",
       "msg": "@aktien_nachgerechnet: 4 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -3609,10 +3615,6 @@
     {
       "t": "2026-12-12T13:06:58+01:00",
       "msg": "Neu gerendert: Reel: Won the wrong race."
-    },
-    {
-      "t": "2026-12-12T13:04:03+01:00",
-      "msg": "Neu gerendert: Reel: Again is not zero."
     }
   ],
   "last_autoplan": "2026-12-19",
