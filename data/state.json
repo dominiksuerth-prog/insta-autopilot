@@ -2893,7 +2893,7 @@
     },
     "20261213-0416-5f22ab": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-13T04:18:26.638355+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261213-0416-5f22ab/cover.jpg"
@@ -2915,8 +2915,9 @@
       "format": "reel",
       "scheduled": "2026-12-21T07:30:00+01:00",
       "attempts": 2,
-      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "retry_after": "2026-12-20T08:01:18.875699+01:00"
+      "retry_after": "2026-12-20T08:01:18.875699+01:00",
+      "media_id": "18036206969687303",
+      "published": "2026-12-21T07:30:50.010235+01:00"
     },
     "20261213-0418-d64a60": {
       "channel": "onebetterthought",
@@ -3497,6 +3498,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-21T07:30:50+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: Nvidia vs. Advanced Micro Devices – 3 Jahre"
+    },
+    {
       "t": "2026-12-21T03:08:15+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-21.md)"
     },
@@ -3811,10 +3816,6 @@
     {
       "t": "2026-12-12T13:20:43+01:00",
       "msg": "Neu gerendert: Reel: Waking up is not rising."
-    },
-    {
-      "t": "2026-12-12T13:19:04+01:00",
-      "msg": "Neu gerendert: Reel: A boundary is not cruelty."
     }
   ],
   "last_autoplan": "2026-12-21",
