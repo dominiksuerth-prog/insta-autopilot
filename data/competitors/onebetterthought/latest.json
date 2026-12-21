@@ -1,84 +1,84 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-21",
  "profiles": [
   {
    "username": "dailystoic",
    "name": "Daily Stoic",
    "bio": "Ancient wisdom for everyday life.\n@ryanholiday \n@dailystoicpodcast \nSign Up For Daily Stoic Emails:",
-   "followers": 3443863,
-   "media_count": 6071,
-   "posts_per_week": 16.5,
+   "followers": 3442188,
+   "media_count": 6088,
+   "posts_per_week": 21.5,
    "format_mix": {
-    "Reel": 18,
-    "Karussell": 22
+    "Reel": 24,
+    "Karussell": 16
    },
    "er_by_format": {
-    "Reel": 0.05,
-    "Karussell": 0.1
+    "Reel": 0.02,
+    "Karussell": 0.09
    },
-   "er_median": 0.07,
-   "avg_caption_len": 336,
+   "er_median": 0.03,
+   "avg_caption_len": 727,
    "avg_hashtags": 0,
    "top": [
     {
      "format": "Karussell",
-     "likes": 8021,
-     "comments": 29,
-     "er": 0.23,
-     "date": "2026-12-05",
-     "permalink": "https://www.instagram.com/p/DgkZaShHXCJ/",
-     "caption": "Get Stoic wisdom delivered daily at dailystoic.com/email",
-     "caption_len": 56,
-     "hashtags": 0,
-     "rel": 3.29
-    },
-    {
-     "format": "Karussell",
-     "likes": 7778,
-     "comments": 36,
-     "er": 0.23,
-     "date": "2026-11-26",
-     "permalink": "https://www.instagram.com/p/DgNl28WFs1R/",
-     "caption": "5 Stoic quotes on gratitude. Send this to someone you’re grateful for today 🤍\n\nWe are thankful today and every day for all of you. Thank you for being a part of the dailystoic community, the largest group of Stoics in history.",
-     "caption_len": 226,
-     "hashtags": 0,
-     "rel": 3.29
-    },
-    {
-     "format": "Karussell",
-     "likes": 6436,
-     "comments": 27,
-     "er": 0.19,
-     "date": "2026-12-06",
-     "permalink": "https://www.instagram.com/p/DgnAva2FrAZ/",
-     "caption": "Sign up for a daily Stoic inspired email at: dailystoic.com/email",
-     "caption_len": 65,
-     "hashtags": 0,
-     "rel": 2.71
-    },
-    {
-     "format": "Karussell",
-     "likes": 5653,
-     "comments": 36,
-     "er": 0.17,
+     "likes": 7542,
+     "comments": 48,
+     "er": 0.22,
      "date": "2026-12-11",
      "permalink": "https://www.instagram.com/p/Dgz3CQ4ncoI/",
      "caption": "Comment “challenge” and we’ll DM you the link to sign up for The Daily Stoic 2027 New Year, New You Challenge.\n\nMake 2027 the year you become the person you’ve always known you could be.\n\nThe Daily Stoic New Year, New You Challenge is back with 21 days of actionable challenges designed to help you build better habits, embrace discomfort, strengthen relationships, and find more meaning in everyday life.\n\nJoin a community committed to growing alongside you, get exclusive access to 3 live Q&As with ryanholiday , and start making lasting changes.\n\n21 days. A fresh perspective. A better you.\n\nSign ",
      "caption_len": 678,
      "hashtags": 0,
-     "rel": 2.43
+     "rel": 8.8
+    },
+    {
+     "format": "Karussell",
+     "likes": 4385,
+     "comments": 53,
+     "er": 0.13,
+     "date": "2026-12-08",
+     "permalink": "https://www.instagram.com/p/DgsIgIMlrao/",
+     "caption": "Comment “challenge” and we’ll DM you the link to sign up for The Daily Stoic 2027 New Year, New You Challenge.\n\nMake 2027 the year you become the person you’ve always known you could be.\n\nThe Daily Stoic New Year, New You Challenge is back with 21 days of actionable challenges designed to help you build better habits, embrace discomfort, strengthen relationships, and find more meaning in everyday life.\n\nJoin a community committed to growing alongside you, get exclusive access to 3 live Q&As with ryanholiday , and start making lasting changes.\n\n21 days. A fresh perspective. A better you.\n\nJoin ",
+     "caption_len": 625,
+     "hashtags": 0,
+     "rel": 5.2
     },
     {
      "format": "Reel",
-     "likes": 5958,
-     "comments": 55,
-     "er": 0.17,
-     "date": "2026-12-02",
-     "permalink": "https://www.instagram.com/reel/Dgc9nOrTCIP/",
-     "caption": "Watch the full conversation all about Stoicism between ryanholiday and oprah on the oprahpodcast wherever you get your podcasts.",
-     "caption_len": 128,
+     "likes": 3912,
+     "comments": 97,
+     "er": 0.12,
+     "date": "2026-12-18",
+     "permalink": "https://www.instagram.com/reel/DhGOOkEz9iB/",
+     "caption": "ryanholiday and borissancheztv on what ancient philosophy can teach us about artificial intelligence in today’s world.",
+     "caption_len": 118,
      "hashtags": 0,
-     "rel": 2.43
+     "rel": 4.8
+    },
+    {
+     "format": "Karussell",
+     "likes": 3850,
+     "comments": 27,
+     "er": 0.11,
+     "date": "2026-12-16",
+     "permalink": "https://www.instagram.com/p/DhAs0TyHXNR/",
+     "caption": "Comment “challenge” and we’ll DM you the link to sign up for The Daily Stoic 2027 New Year, New You Challenge.\n\nMake 2027 the year you become the person you’ve always known you could be.\n\nThe Daily Stoic New Year, New You Challenge is back with 21 days of actionable challenges designed to help you build better habits, embrace discomfort, strengthen relationships, and find more meaning in everyday life.\n\nJoin a community committed to growing alongside you, get exclusive access to 3 live Q&As with ryanholiday , and start making lasting changes.\n\n21 days. A fresh perspective. A better you.\n\nSign ",
+     "caption_len": 678,
+     "hashtags": 0,
+     "rel": 4.4
+    },
+    {
+     "format": "Karussell",
+     "likes": 3553,
+     "comments": 31,
+     "er": 0.1,
+     "date": "2026-12-17",
+     "permalink": "https://www.instagram.com/p/DhDR0M7HaPT/",
+     "caption": "Comment “challenge” and we’ll DM you the link to sign up for The Daily Stoic 2027 New Year, New You Challenge.\n\nMake 2027 the year you become the person you’ve always known you could be.\n\nThe Daily Stoic New Year, New You Challenge is back with 21 days of actionable challenges designed to help you build better habits, embrace discomfort, strengthen relationships, and find more meaning in everyday life.\n\nJoin a community committed to growing alongside you, get exclusive access to 3 live Q&As with ryanholiday , and start making lasting changes.\n\n21 days. A fresh perspective. A better you.\n\nSign ",
+     "caption_len": 678,
+     "hashtags": 0,
+     "rel": 4.0
     }
    ]
   },
@@ -86,7 +86,7 @@
    "username": "thegoodquote",
    "name": "The Good Quote",
    "bio": "A soft landing for those rebuilding life.\nA project by @earthtoroxanne \nORDER THE NEW BOOK 👇🌻",
-   "followers": 22407108,
+   "followers": 22395328,
    "media_count": 123,
    "posts_per_week": 5.5,
    "format_mix": {
@@ -99,13 +99,13 @@
     "Karussell": 0.1,
     "Reel": 0.0
    },
-   "er_median": 0.1,
+   "er_median": 0.12,
    "avg_caption_len": 394,
    "avg_hashtags": 0,
    "top": [
     {
      "format": "Bild",
-     "likes": 161854,
+     "likes": 161845,
      "comments": 321,
      "er": 0.72,
      "date": "2026-10-22",
@@ -113,11 +113,11 @@
      "caption": "Doing everything on your own can start as survival and quietly become a habit. ⁠\n⁠\nAfter being let down again and again, it makes sense to put up a wall, but being impenetrable doesn’t make you strong. ⁠\n⁠\nSoftness isn’t a weakness, and you deserve support, and love, and people who actually show up. ⁠\n⁠\nHealing is learning to let your walls down for the ones who’ve earned it.⁠\n⁠\n🌻",
      "caption_len": 383,
      "hashtags": 0,
-     "rel": 7.2
+     "rel": 6.0
     },
     {
      "format": "Bild",
-     "likes": 153411,
+     "likes": 153378,
      "comments": 178,
      "er": 0.69,
      "date": "2026-10-20",
@@ -125,11 +125,11 @@
      "caption": "What’s meant for you will be consistent, and you won’t have to beg for it.",
      "caption_len": 74,
      "hashtags": 0,
-     "rel": 6.9
+     "rel": 5.75
     },
     {
      "format": "Bild",
-     "likes": 149999,
+     "likes": 149960,
      "comments": 228,
      "er": 0.67,
      "date": "2026-10-18",
@@ -137,11 +137,11 @@
      "caption": "Forgiving someone and trusting them again are two separate things. ⁠\n⁠\nYou can accept an apology and still keep your distance. ⁠\n⁠\nSome lines, once crossed, change a relationship for good, and that’s okay. 🌻",
      "caption_len": 207,
      "hashtags": 0,
-     "rel": 6.7
+     "rel": 5.58
     },
     {
      "format": "Bild",
-     "likes": 139733,
+     "likes": 139708,
      "comments": 205,
      "er": 0.62,
      "date": "2026-10-21",
@@ -149,11 +149,11 @@
      "caption": "Protect that peace because you paid for it with everything you had. 🌻",
      "caption_len": 69,
      "hashtags": 0,
-     "rel": 6.2
+     "rel": 5.17
     },
     {
      "format": "Bild",
-     "likes": 137724,
+     "likes": 137719,
      "comments": 225,
      "er": 0.62,
      "date": "2026-10-19",
@@ -161,7 +161,7 @@
      "caption": "Pay attention to who speaks well of you when you’re not around. ⁠\n⁠\nReal friends defend your name, celebrate your wins and believe in you even when you’re not there to see it. ⁠\n⁠\nHold on to those people, and be that person for them too.🌻",
      "caption_len": 238,
      "hashtags": 0,
-     "rel": 6.2
+     "rel": 5.17
     }
    ]
   },
@@ -169,82 +169,80 @@
    "username": "motivationmafia",
    "name": "Motivation Mafia ™",
    "bio": "Inspiration\nMotivation\nMindset",
-   "followers": 2395350,
-   "media_count": 9944,
-   "posts_per_week": 21.5,
+   "followers": 2393657,
+   "media_count": 9963,
+   "posts_per_week": 18.7,
    "format_mix": {
-    "Bild": 27,
-    "Reel": 12,
-    "Karussell": 1
+    "Reel": 14,
+    "Bild": 26
    },
    "er_by_format": {
-    "Bild": 0.05,
-    "Reel": 0.01,
-    "Karussell": 0.05
+    "Reel": 0.02,
+    "Bild": 0.04
    },
-   "er_median": 0.03,
-   "avg_caption_len": 320,
-   "avg_hashtags": 0.8,
+   "er_median": 0.02,
+   "avg_caption_len": 372,
+   "avg_hashtags": 1,
    "top": [
     {
      "format": "Bild",
-     "likes": 4100,
-     "comments": 18,
-     "er": 0.17,
-     "date": "2026-12-02",
-     "permalink": "https://www.instagram.com/p/Dgc2iMRBwv-/",
-     "caption": "Reliability is one of those things that sounds simple, but it can set you apart in a big way. Answer the phone. Show up when you say you will. Follow through. Keep your word. Do what you said you were going to do.\n\nYou’d be surprised how many opportunities come from simply being someone people can count on. Talent matters, experience matters, but your reputation matters just as much.\n\nIn business and in life, being dependable is an advantage. Don’t underestimate how far it can take you 💯\n#motivationmafia",
-     "caption_len": 509,
-     "hashtags": 1,
-     "rel": 5.67
-    },
-    {
-     "format": "Bild",
-     "likes": 3910,
-     "comments": 11,
-     "er": 0.16,
+     "likes": 4919,
+     "comments": 13,
+     "er": 0.21,
      "date": "2026-12-10",
      "permalink": "https://www.instagram.com/p/DgxwZxVTn0_/",
      "caption": "One of the hardest lessons in life is realizing that not everyone deserves a place in yours. The people you surround yourself with can either help you grow or slowly take you away from who you are. I’ve learned that the hard way, and sometimes the cost of the wrong company teaches you more than anything else.\n\nThese days, I value my peace, protect my energy, and pay attention to who I allow into my circle. It’s not about thinking you’re better than anyone. It’s about knowing what it cost you to get to a place where you finally feel good about your life 💯",
      "caption_len": 560,
      "hashtags": 0,
-     "rel": 5.33
+     "rel": 10.5
     },
     {
      "format": "Bild",
-     "likes": 3881,
-     "comments": 8,
-     "er": 0.16,
-     "date": "2026-12-02",
-     "permalink": "https://www.instagram.com/p/Dgc1Xyihqr3/",
-     "caption": "🙏💯",
-     "caption_len": 2,
-     "hashtags": 0,
-     "rel": 5.33
-    },
-    {
-     "format": "Bild",
-     "likes": 3283,
-     "comments": 9,
-     "er": 0.14,
+     "likes": 4338,
+     "comments": 11,
+     "er": 0.18,
      "date": "2026-12-11",
      "permalink": "https://www.instagram.com/p/Dg0f02HSHHk/",
      "caption": "🎯",
      "caption_len": 1,
      "hashtags": 0,
-     "rel": 4.67
+     "rel": 9.0
     },
     {
      "format": "Bild",
-     "likes": 1968,
-     "comments": 11,
-     "er": 0.08,
-     "date": "2026-12-05",
-     "permalink": "https://www.instagram.com/p/DgjT8kTs-44/",
-     "caption": "🙏💯",
-     "caption_len": 2,
-     "hashtags": 0,
-     "rel": 2.67
+     "likes": 1559,
+     "comments": 5,
+     "er": 0.07,
+     "date": "2026-12-14",
+     "permalink": "https://www.instagram.com/p/Dg8J4p2OHc5/",
+     "caption": "One of the simplest ways to understand someone's character is to observe how they treat people when there's no benefit, recognition, or reward involved. Genuine consideration doesn't need an audience, and kindness shouldn't always come with an expectation attached.\n\n#motivationmafia",
+     "caption_len": 283,
+     "hashtags": 1,
+     "rel": 3.5
+    },
+    {
+     "format": "Bild",
+     "likes": 1523,
+     "comments": 7,
+     "er": 0.06,
+     "date": "2026-12-10",
+     "permalink": "https://www.instagram.com/p/DgxbOueMOVw/",
+     "caption": "It's tempting to believe that the next breakthrough requires another qualification, another connection, another opportunity, or some perfect set of circumstances. Sometimes what you really need is to start using what you already have. Make the difficult phone call. Have the conversation. Apply for the position. Invest in the idea. Stop talking yourself out of possibilities before you've even given yourself a chance. You might be closer to your next chapter than you think.\n\n#motivationmafia",
+     "caption_len": 494,
+     "hashtags": 1,
+     "rel": 3.0
+    },
+    {
+     "format": "Bild",
+     "likes": 890,
+     "comments": 6,
+     "er": 0.04,
+     "date": "2026-12-19",
+     "permalink": "https://www.instagram.com/p/DhIEEC0hqfn/",
+     "caption": "Some people love having you around but aren't necessarily equipped to be a positive addition to your life. Enjoying someone's company and knowing how to show up for them are two very different things. Don't overlook the difference.\n\n#motivationmafia",
+     "caption_len": 249,
+     "hashtags": 1,
+     "rel": 2.0
     }
    ]
   },
@@ -252,7 +250,7 @@
    "username": "thoughtsmagnet",
    "name": "Thoughtsmagnet | Vulnerable Moments",
    "bio": "Normalizing vulnerability.",
-   "followers": 350501,
+   "followers": 349912,
    "media_count": 400,
    "posts_per_week": 8.5,
    "format_mix": {
@@ -269,7 +267,7 @@
    "top": [
     {
      "format": "Reel",
-     "likes": 1751,
+     "likes": 1752,
      "comments": 12,
      "er": 0.5,
      "date": "2026-09-12",
@@ -281,7 +279,7 @@
     },
     {
      "format": "Reel",
-     "likes": 1599,
+     "likes": 1598,
      "comments": 74,
      "er": 0.48,
      "date": "2026-09-15",
@@ -293,7 +291,7 @@
     },
     {
      "format": "Reel",
-     "likes": 882,
+     "likes": 883,
      "comments": 21,
      "er": 0.26,
      "date": "2026-09-01",
@@ -317,7 +315,7 @@
     },
     {
      "format": "Reel",
-     "likes": 697,
+     "likes": 696,
      "comments": 5,
      "er": 0.2,
      "date": "2026-09-07",
@@ -333,80 +331,80 @@
    "username": "stoicreflections",
    "name": "Stoic Reflections",
    "bio": "Philosophy for high achievers\n-\nShop all products ↓",
-   "followers": 1203325,
-   "media_count": 786,
-   "posts_per_week": 9.7,
+   "followers": 1204969,
+   "media_count": 795,
+   "posts_per_week": 9.0,
    "format_mix": {
-    "Bild": 34,
-    "Karussell": 6
+    "Bild": 33,
+    "Karussell": 7
    },
    "er_by_format": {
-    "Bild": 0.65,
-    "Karussell": 0.42
+    "Bild": 0.75,
+    "Karussell": 0.47
    },
-   "er_median": 0.41,
-   "avg_caption_len": 110,
-   "avg_hashtags": 2.9,
+   "er_median": 0.53,
+   "avg_caption_len": 112,
+   "avg_hashtags": 3,
    "top": [
     {
      "format": "Bild",
-     "likes": 21062,
-     "comments": 65,
-     "er": 1.76,
+     "likes": 30951,
+     "comments": 73,
+     "er": 2.57,
+     "date": "2026-12-17",
+     "permalink": "https://www.instagram.com/p/DhCxzPVIEfJ/",
+     "caption": "A setback doesn’t erase your progress. Trust the bigger picture.\n\n#Mindset #Growth #Progress",
+     "caption_len": 92,
+     "hashtags": 3,
+     "rel": 4.85
+    },
+    {
+     "format": "Bild",
+     "likes": 21829,
+     "comments": 68,
+     "er": 1.82,
      "date": "2026-11-30",
      "permalink": "https://www.instagram.com/p/DgW6wDRoSOc/",
      "caption": "Growth begins where comfort ends.\n\n#Mindset #Discipline #PersonalGrowth",
      "caption_len": 71,
      "hashtags": 3,
-     "rel": 4.24
+     "rel": 3.43
     },
     {
      "format": "Bild",
-     "likes": 20949,
+     "likes": 21239,
      "comments": 73,
-     "er": 1.75,
+     "er": 1.77,
      "date": "2026-12-02",
      "permalink": "https://www.instagram.com/p/DgcEy41IZdp/",
      "caption": "Every setback and every victory shapes you into the person you need to become. Your struggles today may be the keys to tomorrow’s opportunities.\n\n#Mindset #Growth #LifeLessons",
      "caption_len": 175,
      "hashtags": 3,
-     "rel": 4.22
+     "rel": 3.34
     },
     {
      "format": "Bild",
-     "likes": 17788,
-     "comments": 112,
-     "er": 1.49,
-     "date": "2026-11-16",
-     "permalink": "https://www.instagram.com/p/Dfy1bobo75L/",
-     "caption": "Trying never leaves you empty-handed.\nNot trying is the only real loss.\n\n#stoicism #courage #growthmindset",
-     "caption_len": 106,
-     "hashtags": 3,
-     "rel": 3.59
-    },
-    {
-     "format": "Bild",
-     "likes": 14218,
-     "comments": 123,
-     "er": 1.19,
+     "likes": 14397,
+     "comments": 125,
+     "er": 1.21,
      "date": "2026-11-19",
      "permalink": "https://www.instagram.com/p/Df6cK5MIUa0/",
      "caption": "Fear isn’t a sign to stop.\nIt’s proof that it matters.\n\n#stoicism #courage #selfdiscipline",
      "caption_len": 90,
      "hashtags": 3,
-     "rel": 2.87
+     "rel": 2.28
     },
     {
      "format": "Bild",
-     "likes": 12974,
-     "comments": 35,
-     "er": 1.08,
-     "date": "2026-11-20",
-     "permalink": "https://www.instagram.com/p/Df86DR2om6K/",
-     "caption": "Life is short, and time waits for no one. Take risks, face your fears, and go after what you want. The biggest regret isn’t failure, it’s never trying.\n\n#Mindset #Motivation #LifeLessons",
-     "caption_len": 186,
+     "likes": 14069,
+     "comments": 45,
+     "er": 1.17,
+     "date": "2026-12-13",
+     "permalink": "https://www.instagram.com/p/Dg4TldmoI46/",
+     "caption": "True freedom begins when your peace no longer depends on the opinions of others.\n\n#Stoicism #SelfControl #InnerPeace",
+     "caption_len": 116,
      "hashtags": 3,
-     "rel": 2.6
+     "rel": 2.21
     }
    ]
   },
@@ -414,7 +412,7 @@
    "username": "stoicism.daily",
    "name": "Stoicism Daily",
    "bio": "😎 Use Stoicism To Live An Extraordinary Life No Matter What Happens To You \n🗓 Daily stoic posts",
-   "followers": 13210,
+   "followers": 13204,
    "media_count": 180,
    "posts_per_week": 0.5,
    "format_mix": {
@@ -423,7 +421,7 @@
    },
    "er_by_format": {
     "Bild": 4.68,
-    "Karussell": 10.74
+    "Karussell": 10.75
    },
    "er_median": 3.41,
    "avg_caption_len": 126,
@@ -433,25 +431,25 @@
      "format": "Karussell",
      "likes": 1376,
      "comments": 43,
-     "er": 10.74,
+     "er": 10.75,
      "date": "2018-08-09",
      "permalink": "https://www.instagram.com/p/BmPjEW3AG5d/",
      "caption": "1, 2, or 3 🧐 Which do you like the most? #philosophy",
      "caption_len": 52,
      "hashtags": 1,
-     "rel": 3.15
+     "rel": 3.16
     },
     {
      "format": "Bild",
-     "likes": 1391,
+     "likes": 1390,
      "comments": 6,
-     "er": 10.58,
+     "er": 10.57,
      "date": "2019-11-25",
      "permalink": "https://www.instagram.com/p/B5TAqOxg0Si/",
      "caption": "Value that which you have in your control and you will take control of your life. Value your thoughts, attitude, mindset and will 🏆",
      "caption_len": 131,
      "hashtags": 0,
-     "rel": 3.11
+     "rel": 3.1
     },
     {
      "format": "Bild",
@@ -481,13 +479,13 @@
      "format": "Bild",
      "likes": 1312,
      "comments": 17,
-     "er": 10.06,
+     "er": 10.07,
      "date": "2018-09-15",
      "permalink": "https://www.instagram.com/p/BnwZlaxHHiq/",
      "caption": "“If it is endurable, then endure it. Stop complaining.” - #marcusaurelius 🧐💡",
      "caption_len": 76,
      "hashtags": 1,
-     "rel": 2.95
+     "rel": 2.96
     }
    ]
   }
@@ -497,80 +495,80 @@
   "weekday": [
    [
     "Mo",
-    1.1,
-    39
-   ],
-   [
-    "Di",
-    1.13,
-    27
-   ],
-   [
-    "Mi",
-    1.0,
-    28
-   ],
-   [
-    "Do",
-    1.0,
-    41
-   ],
-   [
-    "Fr",
-    0.98,
-    35
-   ],
-   [
-    "Sa",
     1.0,
     36
    ],
    [
+    "Di",
+    1.5,
+    30
+   ],
+   [
+    "Mi",
+    0.7,
+    31
+   ],
+   [
+    "Do",
+    1.79,
+    40
+   ],
+   [
+    "Fr",
+    0.99,
+    39
+   ],
+   [
+    "Sa",
+    1.0,
+    31
+   ],
+   [
     "So",
-    0.89,
-    34
+    1.0,
+    33
    ]
   ],
   "time": [
    [
     "00–03 Uhr",
-    1.45,
-    26
+    1.56,
+    24
    ],
    [
     "03–06 Uhr",
-    2.09,
-    23
+    1.96,
+    20
    ],
    [
     "06–09 Uhr",
-    2.1,
+    1.81,
     6
    ],
    [
     "09–12 Uhr",
-    0.17,
-    4
+    1.0,
+    7
    ],
    [
     "12–15 Uhr",
-    1.14,
-    47
+    1.64,
+    45
    ],
    [
     "15–18 Uhr",
-    1.01,
-    33
+    1.0,
+    32
    ],
    [
     "18–21 Uhr",
-    0.65,
-    58
+    0.91,
+    56
    ],
    [
     "21–24 Uhr",
-    0.73,
-    43
+    0.9,
+    50
    ]
   ]
  }
