@@ -3454,10 +3454,52 @@
       "format": "reel",
       "series_date": "2026-12-26",
       "scheduled": "2026-12-27T07:30:00+01:00"
+    },
+    "20261221-0303-4a1bf5": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-21T03:04:18.921543+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261221-0303-4a1bf5/cover.jpg"
+      ],
+      "video": "onebetterthought_20261221-0303-4a1bf5.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261221-0303-4a1bf5.mp4",
+      "caption": "Day 13/30 · one better thought a day.\n\nNot everyone who asks is listening.\n\n#silence #discipline #mindset",
+      "topic": "Reel: Silence is still an answer.",
+      "script": [
+        "Silence is still an answer.",
+        "Some questions are verdicts with a question mark.",
+        "They don't want understanding. They want you defending.",
+        "Explaining to the wrong ear costs you years.",
+        "Silence is the one answer they can't argue with."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "silence as an answer",
+        "mood": "calm",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "calm-2611301126-3.jpg",
+        "calm-2611301126-7.jpg",
+        "calm-2611301605-1.jpg",
+        "calm-2611301605-5.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2026-12-27",
+      "scheduled": "2026-12-28T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-21T03:04:18+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-21T03:03:15+01:00",
       "msg": "@aktien_nachgerechnet: 3 neue Entwürfe für die nächsten 7 Tage"
@@ -3773,10 +3815,6 @@
     {
       "t": "2026-12-12T13:15:16+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
-    },
-    {
-      "t": "2026-12-12T13:14:05+01:00",
-      "msg": "Neu gerendert: Reel: Starting again costs pride."
     }
   ],
   "last_autoplan": "2026-12-21",
