@@ -3506,10 +3506,52 @@
       "check": [],
       "series_date": "2026-12-27",
       "scheduled": "2026-12-28T02:30:00+01:00"
+    },
+    "20261222-0220-ac1d59": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-22T02:22:02.012154+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261222-0220-ac1d59/cover.jpg"
+      ],
+      "video": "onebetterthought_20261222-0220-ac1d59.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261222-0220-ac1d59.mp4",
+      "caption": "Day 14/30 · one better thought a day.\n\nSome arguments are only worth winning in your head, never out loud.\n\n#peace #maturity #mindset",
+      "topic": "Reel: Being right is not peace.",
+      "script": [
+        "Being right is not peace.",
+        "You win the point. Lose the evening.",
+        "They rarely change. You just get louder.",
+        "Choose: the last word, or the quiet.",
+        "Right earns a minute. Peace keeps the night."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "choosing peace over being right",
+        "mood": "calm",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "calm-2611301921-3.jpg",
+        "calm-2611301921-4.jpg",
+        "calm-2612030414-0.jpg",
+        "calm-2612030414-1.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2026-12-28",
+      "scheduled": "2026-12-29T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-22T02:22:02+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-21T07:30:50+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: Nvidia vs. Advanced Micro Devices – 3 Jahre"
@@ -3825,10 +3867,6 @@
     {
       "t": "2026-12-12T13:22:42+01:00",
       "msg": "Neu gerendert: Reel: Your race will be quiet."
-    },
-    {
-      "t": "2026-12-12T13:20:43+01:00",
-      "msg": "Neu gerendert: Reel: Waking up is not rising."
     }
   ],
   "last_autoplan": "2026-12-22",
