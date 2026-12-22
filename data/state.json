@@ -3010,7 +3010,7 @@
     },
     "20261214-0917-4501a9": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-14T09:19:00.353658+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261214-0917-4501a9/cover.jpg"
@@ -3046,7 +3046,9 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-22T02:30:00+01:00",
-      "series_date": "2026-12-21"
+      "series_date": "2026-12-21",
+      "media_id": "18121236659018948",
+      "published": "2026-12-22T02:30:59.177034+01:00"
     },
     "20261215-0639-3743da": {
       "channel": "onebetterthought",
@@ -3573,6 +3575,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-22T02:30:59+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: You don't trust yourself."
+    },
+    {
       "t": "2026-12-22T02:22:32+01:00",
       "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -3887,10 +3893,6 @@
     {
       "t": "2026-12-12T13:26:10+01:00",
       "msg": "Neu gerendert: Reel: Intensity is not discipline."
-    },
-    {
-      "t": "2026-12-12T13:24:19+01:00",
-      "msg": "Neu gerendert: Reel: Spectators don't know your route."
     }
   ],
   "last_autoplan": "2026-12-22",
