@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 20
+      "topic_index": 21
     },
     "onebetterthought": {
       "topic_index": 21
@@ -3544,10 +3544,38 @@
       "check": [],
       "series_date": "2026-12-28",
       "scheduled": "2026-12-29T02:30:00+01:00"
+    },
+    "20261222-0222-254ad0": {
+      "channel": "stehtdirzu",
+      "topic": "Bankgebühren zu Unrecht erhoben: Geld zurückfordern",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261222-0222-254ad0/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261222-0222-254ad0/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261222-0222-254ad0/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261222-0222-254ad0/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261222-0222-254ad0/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261222-0222-254ad0/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261222-0222-254ad0/7.jpg"
+      ],
+      "caption": "Zahlst du Gebühren, die deine Bank gar nicht verlangen darf?\n\nViele schauen auf dem Kontoauszug nie genau hin. Dabei können einzelne Posten unzulässig sein. Dann kannst du das Geld zurückfordern.\n\nSo gehst du vor: Prüf deine Kontoauszüge und notiere verdächtige Gebühren mit Datum und Betrag. Schreib deiner Bank, nenne Zeitraum und Summe und setze ein festes Datum als Frist. Reagiert sie nicht oder lehnt sie ab, kannst du dich an die Schlichtungsstelle wenden, bei der BaFin beschweren oder dich bei der Verbraucherzentrale informieren.\n\nWichtig: Ansprüche können verjähren. Warte also nicht ewig. Ob eine Gebühr in deinem Fall wirklich unzulässig ist, hängt vom Vertrag und vom Einzelfall ab. Das ist eine allgemeine Info, keine Rechtsberatung, und eine Erstattung ist nie garantiert.\n\nAber: Fragen kostet nichts. Und manchmal steckt mehr drin, als du denkst.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#bankgebühren #geldzurück #verbraucherrecht #verbraucherschutz #kontoführung #stehtdirzu #bankkonto",
+      "check": [
+        "Die Faktenbasis enthält nichts zu Bankgebühren. Der Post nennt deshalb bewusst keine Zahlen, Fristen oder Urteile. Vor dem Posten prüfen und ergänzen: Verjährungsfrist für Rückforderungen, aktuelle BGH-Rechtsprechung (z. B. zu Gebührenänderungen ohne ausdrückliche Zustimmung), konkrete Frist für die Bank.",
+        "Aussage 'Manche Klauseln sind unwirksam' sowie die Nennung von Schlichtungsstelle, BaFin und Verbraucherzentrale als Anlaufstellen mit aktuellem Stand prüfen.",
+        "Slide 'Bank blockt?': Prüfen, ob die Schlichtungsstelle der jeweiligen Bank für den Fall zuständig ist und ob Voraussetzungen gelten (z. B. vorherige Beschwerde bei der Bank).",
+        "Die Aussage 'Ansprüche können verjähren' ist allgemein gehalten. Sobald die Frist in die Faktenbasis aufgenommen ist, den Hinweis konkretisieren (bis wann)."
+      ],
+      "created": "2026-12-22T02:22:32.868157+01:00",
+      "series_date": "2026-12-29",
+      "scheduled": "2026-12-29T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-22T02:22:32+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-22T02:22:02+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -3863,10 +3891,6 @@
     {
       "t": "2026-12-12T13:24:19+01:00",
       "msg": "Neu gerendert: Reel: Spectators don't know your route."
-    },
-    {
-      "t": "2026-12-12T13:22:42+01:00",
-      "msg": "Neu gerendert: Reel: Your race will be quiet."
     }
   ],
   "last_autoplan": "2026-12-22",

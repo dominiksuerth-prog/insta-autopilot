@@ -1,0 +1,66 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "SO HOLST DU DEIN GELD",
+   "title": "Bankgebühren zu Unrecht? Hol dir dein *Geld* zurück",
+   "subtitle": "Schritt für Schritt zur Rückforderung."
+  },
+  {
+   "type": "point",
+   "label": "SCHRITT 1",
+   "title": "Kontoauszüge *prüfen*",
+   "body": "Geh deine Auszüge durch. Achte auf Posten wie Kontoführung, Kartenentgelt oder Buchungsgebühr. Notiere Datum, Betrag und Bezeichnung."
+  },
+  {
+   "type": "point",
+   "label": "MYTHOS",
+   "contra": "„Die Bank wird schon recht haben.“",
+   "title": "Nicht jede Gebühr ist *zulässig*",
+   "body": "Banken dürfen nicht alles berechnen. Manche Klauseln sind unwirksam. Ob das bei dir zutrifft, hängt vom Einzelfall ab."
+  },
+  {
+   "type": "point",
+   "label": "SCHRITT 2",
+   "title": "Schriftlich *zurückfordern*",
+   "body": "Schreib deiner Bank. Nenne Gebühr, Zeitraum und Betrag. Fordere die Erstattung und setze ein festes Datum als Frist. Heb den Nachweis auf."
+  },
+  {
+   "type": "list",
+   "title": "Bank blockt? Dann *eskalieren*",
+   "items": [
+    "Beschwerde bei der Schlichtungsstelle einreichen",
+    "Bei der BaFin beschweren",
+    "Verbraucherzentrale um Rat fragen",
+    "Schreiben und Antworten sammeln"
+   ]
+  },
+  {
+   "type": "point",
+   "label": "ZEIT",
+   "title": "Nicht zu lange *warten*",
+   "body": "Ansprüche können verjähren. Je früher du anfängst, desto weniger Geld lässt du liegen. Eine Garantie auf Erstattung gibt es nie."
+  },
+  {
+   "type": "cta",
+   "title": "Das steht dir *zu*",
+   "body": "Speichere den Post und prüf heute deinen letzten Kontoauszug. Teil ihn mit jemandem, der zu viel zahlt."
+  }
+ ],
+ "caption": "Zahlst du Gebühren, die deine Bank gar nicht verlangen darf?\n\nViele schauen auf dem Kontoauszug nie genau hin. Dabei können einzelne Posten unzulässig sein. Dann kannst du das Geld zurückfordern.\n\nSo gehst du vor: Prüf deine Kontoauszüge und notiere verdächtige Gebühren mit Datum und Betrag. Schreib deiner Bank, nenne Zeitraum und Summe und setze ein festes Datum als Frist. Reagiert sie nicht oder lehnt sie ab, kannst du dich an die Schlichtungsstelle wenden, bei der BaFin beschweren oder dich bei der Verbraucherzentrale informieren.\n\nWichtig: Ansprüche können verjähren. Warte also nicht ewig. Ob eine Gebühr in deinem Fall wirklich unzulässig ist, hängt vom Vertrag und vom Einzelfall ab. Das ist eine allgemeine Info, keine Rechtsberatung, und eine Erstattung ist nie garantiert.\n\nAber: Fragen kostet nichts. Und manchmal steckt mehr drin, als du denkst.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.",
+ "hashtags": [
+  "#bankgebühren",
+  "#geldzurück",
+  "#verbraucherrecht",
+  "#verbraucherschutz",
+  "#kontoführung",
+  "#stehtdirzu",
+  "#bankkonto"
+ ],
+ "check": [
+  "Die Faktenbasis enthält nichts zu Bankgebühren. Der Post nennt deshalb bewusst keine Zahlen, Fristen oder Urteile. Vor dem Posten prüfen und ergänzen: Verjährungsfrist für Rückforderungen, aktuelle BGH-Rechtsprechung (z. B. zu Gebührenänderungen ohne ausdrückliche Zustimmung), konkrete Frist für die Bank.",
+  "Aussage 'Manche Klauseln sind unwirksam' sowie die Nennung von Schlichtungsstelle, BaFin und Verbraucherzentrale als Anlaufstellen mit aktuellem Stand prüfen.",
+  "Slide 'Bank blockt?': Prüfen, ob die Schlichtungsstelle der jeweiligen Bank für den Fall zuständig ist und ob Voraussetzungen gelten (z. B. vorherige Beschwerde bei der Bank).",
+  "Die Aussage 'Ansprüche können verjähren' ist allgemein gehalten. Sobald die Frist in die Faktenbasis aufgenommen ist, den Hinweis konkretisieren (bis wann)."
+ ]
+}
