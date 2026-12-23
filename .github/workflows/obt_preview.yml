@@ -3,6 +3,11 @@ name: OBT-Vorschau
 # Rendert Probe-Reels für @onebetterthought (postet nichts). Von Hand starten.
 on:
   workflow_dispatch:
+    inputs:
+      own_video:
+        description: "Name eines eigenen Videos im Release reels (leer = berechnete Hintergründe)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,7 +31,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Rendern
-        run: python tools/obt_preview.py
+        run: |
+          if [ -n "${{ github.event.inputs.own_video }}" ]; then python tools/obt_own_preview.py "${{ github.event.inputs.own_video }}"; else python tools/obt_preview.py; fi
       - name: Links speichern
         if: always()
         run: |
