@@ -979,7 +979,8 @@
       "check": [],
       "format": "reel",
       "scheduled": "2026-11-30T18:30:00+01:00",
-      "replaced_by": "20261124-2034-11d33a"
+      "replaced_by": "20261124-2034-11d33a",
+      "pruned": true
     },
     "20261123-0406-8871f6": {
       "channel": "stehtdirzu",
@@ -1010,7 +1011,9 @@
         "likes": 0,
         "comments": 0,
         "at": "2026-12-22T22:25:20+01:00"
-      }
+      },
+      "thumb": "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261123-0406-8871f6/thumb.jpg",
+      "pruned": true
     },
     "20261124-0118-040898": {
       "channel": "onebetterthought",
@@ -1344,7 +1347,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261129-0058-49bd3d": {
@@ -1376,7 +1379,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261130-0508-3e3b11": {
@@ -1407,7 +1410,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261130-0510-f825d9": {
@@ -1463,7 +1466,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261130-1231-971a48": {
@@ -1590,7 +1593,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1619,7 +1622,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1724,7 +1727,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 23,
         "saved": 0,
         "shares": 0,
@@ -1794,7 +1797,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261201-1953-5a23af": {
@@ -1818,7 +1821,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 0,
         "saved": 0,
         "shares": 0,
@@ -1855,7 +1858,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261202-0521-e82e37": {
@@ -1895,7 +1898,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 7,
         "saved": 0,
         "shares": 0,
@@ -1973,7 +1976,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261204-0633-d7cb3e": {
@@ -2004,7 +2007,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261204-0635-aa8efb": {
@@ -2044,7 +2047,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 55,
         "saved": 0,
         "shares": 0,
@@ -2083,7 +2086,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-22T22:25:20+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261205-0435-d99d5b": {
@@ -2164,7 +2167,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261207-0232-9b10b8": {
@@ -2195,7 +2198,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261207-0234-a3ee79": {
@@ -2478,7 +2481,7 @@
       "stats": {
         "likes": 4,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 103,
         "saved": 1,
         "shares": 0,
@@ -2529,7 +2532,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 102,
         "saved": 0,
         "shares": 0,
@@ -2583,7 +2586,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 12,
         "saved": 0,
         "shares": 0,
@@ -2638,7 +2641,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 4,
         "saved": 0,
         "shares": 0,
@@ -2691,7 +2694,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 36,
         "saved": 1,
         "shares": 0,
@@ -2744,7 +2747,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 5,
         "saved": 0,
         "shares": 0,
@@ -2808,7 +2811,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261211-0525-cbbcd5": {
@@ -2856,7 +2859,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 6,
         "saved": 0,
         "shares": 0,
@@ -2910,7 +2913,7 @@
       "stats": {
         "likes": 1,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 49,
         "saved": 0,
         "shares": 0,
@@ -2950,7 +2953,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00"
+        "at": "2026-12-23T09:42:24+01:00"
       }
     },
     "20261213-0418-d64a60": {
@@ -2998,7 +3001,7 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
+        "at": "2026-12-23T09:42:24+01:00",
         "reach": 16,
         "saved": 1,
         "shares": 0,
@@ -3075,13 +3078,13 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
-        "reach": 11,
+        "at": "2026-12-23T09:42:24+01:00",
+        "reach": 12,
         "saved": 1,
         "shares": 0,
         "views": 13,
         "total_interactions": 1,
-        "avg_watch_ms": 1832
+        "avg_watch_ms": 1729
       }
     },
     "20261215-0639-3743da": {
@@ -3129,13 +3132,13 @@
       "stats": {
         "likes": 0,
         "comments": 0,
-        "at": "2026-12-23T02:43:14+01:00",
-        "reach": 0,
+        "at": "2026-12-23T09:42:24+01:00",
+        "reach": 5,
         "saved": 0,
         "shares": 0,
-        "views": 0,
+        "views": 5,
         "total_interactions": 0,
-        "avg_watch_ms": 0
+        "avg_watch_ms": 1409
       }
     },
     "20261216-0235-19ae77": {
@@ -4018,7 +4021,7 @@
     "aktien_nachgerechnet": "Instagram-API-Fehler 400: (#10) Application does not have permission for this action"
   },
   "engage_last": {
-    "aktien_nachgerechnet": "2026-12-22",
+    "aktien_nachgerechnet": "2026-12-23",
     "onebetterthought": "2026-12-22"
   },
   "engage_seen": [
@@ -4105,7 +4108,12 @@
     "https://www.instagram.com/p/DhPjYvRIl8y/",
     "https://www.instagram.com/p/DhQUyRyCBEV/",
     "https://www.instagram.com/p/DhNBR6ZI4ln/",
-    "https://www.instagram.com/p/DhOLce0BbuH/"
+    "https://www.instagram.com/p/DhOLce0BbuH/",
+    "https://www.instagram.com/reel/DhPtZQXIZI9/",
+    "https://www.instagram.com/reel/DhPr-4ZI6oR/",
+    "https://www.instagram.com/reel/DhQNEtFhuBe/",
+    "https://www.instagram.com/reel/DhQORj6Spzh/",
+    "https://www.instagram.com/p/DhP2GsCOlEH/"
   ],
   "series_shift": {
     "onebetterthought": 1,
