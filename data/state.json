@@ -3644,10 +3644,52 @@
       "format": "reel",
       "series_date": "2026-12-29",
       "scheduled": "2026-12-30T07:30:00+01:00"
+    },
+    "20261223-0246-c8a517": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-23T02:47:34.679424+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261223-0246-c8a517/cover.jpg"
+      ],
+      "video": "onebetterthought_20261223-0246-c8a517.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261223-0246-c8a517.mp4",
+      "caption": "Day 15/30 · one better thought a day.\n\nStart with a small choice, and own it completely.\nWhich decision have you been handing to someone else?\n\n#selftrust #mindset #quietstrength",
+      "topic": "Reel: Doubt is not wisdom.",
+      "script": [
+        "Doubt is not wisdom.",
+        "One bad call, and you stopped deciding.",
+        "Now you ask ten people what you already know.",
+        "Advice is safe. The consequences are still yours.",
+        "Doubt ends when you choose, and survive the result."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "trusting yourself again",
+        "mood": "alone",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "alone-2611301126-4.jpg",
+        "alone-2612041406-0.jpg",
+        "alone-2612041406-2.jpg",
+        "alone-2612041406-4.jpg"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2026-12-29",
+      "scheduled": "2026-12-30T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-23T02:47:34+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-23T02:46:09+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -3963,10 +4005,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Reel: A boundary is not cruelty.: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: Won the wrong race.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-23",
