@@ -319,8 +319,25 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
     sf.write(wav, mix, SR)
     # Szenen: Bilder verteilt auf die Sätze, der Clip (falls da) übernimmt das letzte Drittel
     from . import genbg
+    vids = {}
+
+    def own_video(spec):
+        """'vid:<pfad>' – eigenes Handy-Video, schwarz-weiß, leicht verlangsamt, etwas dunkler (Text lesbar)."""
+        path = spec[4:]
+        if path not in vids:
+            vids[path] = load_clip(path)
+        fr = vids[path]
+
+        def f(tt):
+            k = int(tt * 0.85 * 24)
+            n = len(fr)
+            k = k % (2 * n - 2) if n > 1 else 0          # Ping-Pong statt Sprung, falls das Video zu kurz ist
+            return fr[k if k < n else 2 * n - 2 - k].astype(np.float32) * 0.82
+        return f
+
     imgs = [genbg.make(*str(p)[4:].split(":")[:1], int(str(p).split(":")[2])) if str(p).startswith("gen:")
-            else load_still(p) for p in stills]      # "gen:<stil>:<seed>" = berechneter Hintergrund
+            else own_video(str(p)) if str(p).startswith("vid:")
+            else load_still(p) for p in stills]      # "gen:<stil>:<seed>" = berechnet, "vid:<pfad>" = eigenes Video
     clip = load_clip(clip_path) if clip_path else None
     n_img = len(imgs)
     starts = [0.0]
