@@ -141,6 +141,26 @@ def series_caption(caption, si):
     return "\n".join(head + body + foot + ([""] + tags if tags else []))
 
 
+OWN_DIR = ROOT / "data" / "own_clips"
+
+
+def _own_clip(post_id):
+    """Nächstes unbenutztes eigenes Video (data/own_clips). Gleicher Post -> gleicher Clip (Neu-Rendern)."""
+    if not OWN_DIR.exists():
+        return None
+    reg = OWN_DIR / "used.json"
+    used = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
+    for name, pid in used.items():
+        if pid == post_id and (OWN_DIR / name).exists():
+            return OWN_DIR / name
+    free = sorted(p for p in OWN_DIR.glob("*.mp4") if p.name not in used)
+    if not free:
+        return None
+    used[free[0].name] = post_id
+    reg.write_text(json.dumps(used, indent=1), encoding="utf-8")
+    return free[0]
+
+
 def build(cfg, ch, post_id, script, day=None):
     rng = random.Random(post_id)
     notes = []
@@ -161,7 +181,12 @@ def build(cfg, ch, post_id, script, day=None):
                 notes.append(f"ℹ️ Gespeicherter Clip nicht ladbar, nur Bilder: {str(e)[:120]}")
             clip_path = None
     gen_style = None
-    if ch.get("backgrounds") == "generated" and not clip_path:
+    own = _own_clip(post_id) if ch.get("backgrounds") == "generated" and not clip_path else None
+    if own:
+        # 12/2026: eigenes Handy-Video – jeder Clip nur für ein Reel
+        stills = [f"vid:{own}"] * max(2, len(lines))
+        notes.append(f"🎥 Eigenes Video: {own.name}")
+    elif ch.get("backgrounds") == "generated" and not clip_path:
         # 12/2026: berechnete Hintergründe statt Bildarchiv – jedes Reel einmalig, kostenlos, kein KI-Clip
         from . import genbg
         pref = {"alone": ["rain"], "calm": ["ocean", "dust"], "struggle": ["dust", "rain"], "rise": ["dust", "ocean"]}
