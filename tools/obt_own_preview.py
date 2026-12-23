@@ -15,10 +15,12 @@ from autopilot.core import tg_text  # noqa: E402
 
 asset = sys.argv[1]
 tmp = Path(tempfile.gettempdir())
-src = tmp / asset
-r = requests.get(ap.video_url(asset), timeout=300)
-r.raise_for_status()
-src.write_bytes(r.content)
+src = ROOT / "data" / "own_clips" / asset          # eigene Clips liegen im Repo (vom Nutzer freigegeben, öffentlich)
+if not src.exists():
+    src = tmp / asset
+    r = requests.get(ap.video_url(asset), timeout=300)
+    r.raise_for_status()
+    src.write_bytes(r.content)
 texts = ["Some paths you walk alone.", "Not because no one cares.", "Because it's yours to walk.", "Keep going."]
 n = len(texts)
 lines = [{"text": t, "size": 116 if i == n - 1 else (104 if i == 0 else 90), "gap": 1.1 if i == n - 2 else 0.75}
