@@ -151,14 +151,16 @@ def _own_clip(post_id):
     reg = OWN_DIR / "used.json"
     used = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
     for name, pid in used.items():
-        if pid == post_id and (OWN_DIR / name).exists():
+        if name != "_turn" and pid == post_id and (OWN_DIR / name).exists():
             return OWN_DIR / name
     free = sorted(p for p in OWN_DIR.glob("*.mp4") if p.name not in used)
-    if not free:
-        return None
-    used[free[0].name] = post_id
+    turn = used.get("_turn", 0)
+    used["_turn"] = turn + 1                      # Mischung: eigenes Video höchstens jedes 2. Reel
+    pick = free[0] if free and turn % 2 == 0 else None
+    if pick:
+        used[pick.name] = post_id
     reg.write_text(json.dumps(used, indent=1), encoding="utf-8")
-    return free[0]
+    return pick
 
 
 def build(cfg, ch, post_id, script, day=None):
