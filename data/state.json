@@ -3086,7 +3086,7 @@
     },
     "20261215-0639-3743da": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-15T06:41:00.256055+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261215-0639-3743da/cover.jpg"
@@ -3122,7 +3122,9 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-23T02:30:00+01:00",
-      "series_date": "2026-12-22"
+      "series_date": "2026-12-22",
+      "media_id": "18120521506851818",
+      "published": "2026-12-23T02:31:00.629339+01:00"
     },
     "20261216-0235-19ae77": {
       "channel": "aktien_nachgerechnet",
@@ -3610,6 +3612,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-23T02:31:00+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Always available. Never valued."
+    },
+    {
       "t": "2026-12-22T18:01:06+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Paket beschädigt oder verloren: Wer haftet?"
     },
@@ -3924,10 +3930,6 @@
     {
       "t": "2026-12-12T13:30:10+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
-    },
-    {
-      "t": "2026-12-12T13:28:21+01:00",
-      "msg": "Neu gerendert: Reel: Starting again costs pride."
     }
   ],
   "last_autoplan": "2026-12-22",
