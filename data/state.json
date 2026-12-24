@@ -3203,7 +3203,10 @@
       "ai_generated": true,
       "check": [],
       "scheduled": "2026-12-24T02:30:00+01:00",
-      "series_date": "2026-12-23"
+      "series_date": "2026-12-23",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "retry_after": "2026-12-24T02:45:50.657167+01:00"
     },
     "20261217-0317-6e0965": {
       "channel": "onebetterthought",
@@ -3690,6 +3693,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-24T02:30:50+01:00",
+      "msg": "⚠️ @onebetterthought – Reel: Their finish line isn't yours.: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
+    },
+    {
       "t": "2026-12-23T02:47:34+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -4004,10 +4011,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Reel: Spectators don't know your route.: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: A boundary is not cruelty.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-23",
