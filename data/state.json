@@ -3706,10 +3706,57 @@
       "check": [],
       "series_date": "2026-12-29",
       "scheduled": "2026-12-30T02:30:00+01:00"
+    },
+    "20261224-0250-c9dc7f": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-24T02:51:32.305653+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261224-0250-c9dc7f/cover.jpg"
+      ],
+      "video": "onebetterthought_20261224-0250-c9dc7f.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261224-0250-c9dc7f.mp4",
+      "caption": "Day 16/30 · one better thought a day.\n\nCompany can be a way of avoiding the one voice you owe attention.\n\n#walkingalone #quietmind #selfdiscipline",
+      "topic": "Reel: Alone is not lonely.",
+      "script": [
+        "Alone is not lonely.",
+        "Lonely needs someone to blame. Alone needs only you.",
+        "Walk a while with no one to perform for.",
+        "Your own thoughts get loud. Let them finish.",
+        "Most people never hear them. They stay surrounded.",
+        "Learn to walk alone, and you stop fearing the quiet."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "walking alone for a while",
+        "mood": "alone",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261223_weg.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261223_weg.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261223_weg.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261223_weg.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261223_weg.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261223_weg.mp4"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [
+        "🎥 Eigenes Video: own_20261223_weg.mp4"
+      ],
+      "series_date": "2026-12-30",
+      "scheduled": "2026-12-31T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-24T02:51:32+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-24T02:46:49+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Their finish line isn't yours."
@@ -4025,10 +4072,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Reel: Intensity is not discipline.: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: Waking up is not rising.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-24",
