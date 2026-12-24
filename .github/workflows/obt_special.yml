@@ -1,0 +1,42 @@
+name: OBT-Sonder-Reel
+
+# Legt ein freigegebenes Sonder-Reel aus einem eigenen Video an (data/specials/<name>.json). Von Hand starten.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Datei in data/specials"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  special:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Rendern und einplanen
+        run: python tools/obt_special.py "data/specials/${{ github.event.inputs.spec }}"
+      - name: Speichern
+        run: |
+          git config user.name autopilot-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A data docs
+          git diff --cached --quiet || git commit -m "obt: Sonder-Reel ${{ github.event.inputs.spec }}"
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && break; sleep 5; done

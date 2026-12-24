@@ -183,7 +183,8 @@ def build(cfg, ch, post_id, script, day=None):
                 notes.append(f"ℹ️ Gespeicherter Clip nicht ladbar, nur Bilder: {str(e)[:120]}")
             clip_path = None
     gen_style = None
-    own = _own_clip(post_id) if ch.get("backgrounds") == "generated" and not clip_path else None
+    own = (OWN_DIR / script["own_clip"]) if script.get("own_clip") else \
+        _own_clip(post_id) if ch.get("backgrounds") == "generated" and not clip_path else None
     if own:
         # 12/2026: eigenes Handy-Video – jeder Clip nur für ein Reel
         stills = [f"vid:{own}"] * max(2, len(lines))
@@ -229,7 +230,7 @@ def build(cfg, ch, post_id, script, day=None):
     name = f"{ch['id']}_{post_id}.mp4"
     tmp = Path(tempfile.gettempdir()) / name
     t0 = time.time()
-    si = series_info(ch, day)
+    si = None if script.get("special") else series_info(ch, day)   # Sonder-Reel (z. B. Feiertag): ohne „Day X“
     total = render.render(lines, stills, tmp, clip_path=clip_path, handle=ch["handle"], seed=rng.randint(1, 999),
                           cover_path=out_dir / "cover.jpg", rain=(gen_style == "rain") if gen_style else script["mood"] == "alone",
                           tag=si and si["tag"], outro=si and si["outro"])
