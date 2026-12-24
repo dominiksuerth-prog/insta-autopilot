@@ -327,12 +327,15 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
         if path not in vids:
             vids[path] = load_clip(path)
         fr = vids[path]
+        hh = fr[0].shape[0]
+        yy = np.linspace(0, 1, hh, dtype=np.float32)[:, None]
+        band = 1 - 0.45 * np.exp(-((yy - 0.3) / 0.13) ** 2)   # Textzone (oben) abdunkeln – lesbar auch vor unruhigem Bild
 
         def f(tt):
             k = int(tt * 0.85 * 24)
             n = len(fr)
             k = k % (2 * n - 2) if n > 1 else 0          # Ping-Pong statt Sprung, falls das Video zu kurz ist
-            return fr[k if k < n else 2 * n - 2 - k].astype(np.float32) * 0.82
+            return fr[k if k < n else 2 * n - 2 - k].astype(np.float32) * 0.82 * band
         return f
 
     imgs = [genbg.make(*str(p)[4:].split(":")[:1], int(str(p).split(":")[2])) if str(p).startswith("gen:")
