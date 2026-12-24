@@ -3272,7 +3272,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-24",
-      "scheduled": "2026-12-25T02:30:00+01:00"
+      "scheduled": "2026-12-26T02:30:00+01:00"
     },
     "20261218-0052-a9de34": {
       "channel": "aktien_nachgerechnet",
@@ -3335,7 +3335,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-25",
-      "scheduled": "2026-12-26T02:30:00+01:00"
+      "scheduled": "2026-12-27T02:30:00+01:00"
     },
     "20261219-0232-e15845": {
       "channel": "aktien_nachgerechnet",
@@ -3474,7 +3474,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-26",
-      "scheduled": "2026-12-27T02:30:00+01:00"
+      "scheduled": "2026-12-28T02:30:00+01:00"
     },
     "20261221-0259-ab6d13": {
       "channel": "aktien_nachgerechnet",
@@ -3588,7 +3588,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-27",
-      "scheduled": "2026-12-28T02:30:00+01:00"
+      "scheduled": "2026-12-29T02:30:00+01:00"
     },
     "20261222-0220-ac1d59": {
       "channel": "onebetterthought",
@@ -3626,7 +3626,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-28",
-      "scheduled": "2026-12-29T02:30:00+01:00"
+      "scheduled": "2026-12-30T02:30:00+01:00"
     },
     "20261222-0222-254ad0": {
       "channel": "stehtdirzu",
@@ -3713,7 +3713,7 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-29",
-      "scheduled": "2026-12-30T02:30:00+01:00"
+      "scheduled": "2026-12-31T02:30:00+01:00"
     },
     "20261224-0250-c9dc7f": {
       "channel": "onebetterthought",
@@ -3756,7 +3756,46 @@
         "🎥 Eigenes Video: own_20261223_weg.mp4"
       ],
       "series_date": "2026-12-30",
-      "scheduled": "2026-12-31T02:30:00+01:00"
+      "scheduled": "2027-01-01T02:30:00+01:00"
+    },
+    "20261224-1123-special": {
+      "channel": "onebetterthought",
+      "status": "approved",
+      "created": "2026-12-24T11:23:40.566082+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261224-1123-special/cover.jpg"
+      ],
+      "video": "onebetterthought_20261224-1123-special.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261224-1123-special.mp4",
+      "caption": "The best gift this year? Peace – and the people who never made you fight for it.\n\nMerry Christmas. 🎄\n\n#christmas #peace #selfrespect #boundaries #onebetterthought",
+      "topic": "Reel: The best gift this year?",
+      "script": [
+        "The best gift this year?",
+        "Peace.",
+        "And the people",
+        "who never made you fight for it."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "christmas, peace, the right people",
+        "mood": "calm",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261224_baum.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261224_baum.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261224_baum.mp4",
+        "vid:/home/runner/work/insta-autopilot/insta-autopilot/data/own_clips/own_20261224_baum.mp4"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [
+        "🎥 Eigenes Video: own_20261224_baum.mp4"
+      ],
+      "scheduled": "2026-12-25T02:30:00+01:00",
+      "special_key": "xmas2026"
     }
   },
   "tg_offset": 69273751,
@@ -4198,7 +4237,7 @@
     "https://www.instagram.com/p/DhSnbCbD-2M/"
   ],
   "series_shift": {
-    "onebetterthought": 1,
+    "onebetterthought": 2,
     "aktien_nachgerechnet": 1
   }
 }
