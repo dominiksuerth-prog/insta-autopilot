@@ -3017,7 +3017,7 @@
     },
     "20261214-0915-b60ea3": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-14T09:17:12.463264+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261214-0915-b60ea3/cover.jpg"
@@ -3036,7 +3036,9 @@
       "topic": "Mythos: Erholung nach Minus-Jahr – DAX",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-24T07:30:00+01:00"
+      "scheduled": "2026-12-24T07:30:00+01:00",
+      "media_id": "18109760030032540",
+      "published": "2026-12-24T07:30:45.545612+01:00"
     },
     "20261214-0917-4501a9": {
       "channel": "onebetterthought",
@@ -3754,6 +3756,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-24T07:30:45+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Erholung nach Minus-Jahr – DAX"
+    },
+    {
       "t": "2026-12-24T02:51:32+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -4068,10 +4074,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Reel: Your race will be quiet.: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: Intensity is not discipline.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-24",
