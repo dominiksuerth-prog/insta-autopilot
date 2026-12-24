@@ -3167,7 +3167,7 @@
     },
     "20261216-0236-b4f41f": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-16T02:38:24.134613+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261216-0236-b4f41f/cover.jpg"
@@ -3205,8 +3205,9 @@
       "scheduled": "2026-12-24T02:30:00+01:00",
       "series_date": "2026-12-23",
       "attempts": 1,
-      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "retry_after": "2026-12-24T02:45:50.657167+01:00"
+      "retry_after": "2026-12-24T02:45:50.657167+01:00",
+      "media_id": "17999228571060290",
+      "published": "2026-12-24T02:46:49.468933+01:00"
     },
     "20261217-0317-6e0965": {
       "channel": "onebetterthought",
@@ -3693,6 +3694,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-24T02:46:49+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Their finish line isn't yours."
+    },
+    {
       "t": "2026-12-24T02:30:50+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Their finish line isn't yours.: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
     },
@@ -4007,10 +4012,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Reel: Waking up is not rising.: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: Spectators don't know your route.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-23",
