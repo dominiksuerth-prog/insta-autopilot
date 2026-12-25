@@ -2237,7 +2237,7 @@
     "20261207-0234-805947": {
       "channel": "stehtdirzu",
       "topic": "Gutschein abgelaufen? Meist 3 Jahre gültig",
-      "status": "approved",
+      "status": "published",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/1.jpg",
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261207-0234-805947/2.jpg",
@@ -2255,7 +2255,9 @@
         "Faktenbasis Stand 11/2026: vor Nutzung auf Aktualität prüfen."
       ],
       "created": "2026-12-07T02:35:11.677475+01:00",
-      "scheduled": "2026-12-25T18:00:00+01:00"
+      "scheduled": "2026-12-25T18:00:00+01:00",
+      "media_id": "18117917351223318",
+      "published": "2026-12-25T18:03:17.140200+01:00"
     },
     "20261208-0100-de3f60": {
       "channel": "onebetterthought",
@@ -3864,6 +3866,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-25T18:03:17+01:00",
+      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Gutschein abgelaufen? Meist 3 Jahre gültig"
+    },
+    {
       "t": "2026-12-25T02:47:12+01:00",
       "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -4178,10 +4184,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Mythos: Januar-Barometer – S&P 500: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Duell: Deutsche Bank vs. Commerzbank – 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-25",
