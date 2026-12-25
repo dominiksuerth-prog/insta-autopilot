@@ -3812,10 +3812,39 @@
         "total_interactions": 0,
         "avg_watch_ms": 0
       }
+    },
+    "20261225-0244-e9a7e0": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-25T02:46:34.091826+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261225-0244-e9a7e0/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261225-0244-e9a7e0.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261225-0244-e9a7e0.mp4",
+      "caption": "Schätz mal, bevor du schaust: Was wurde aus 100 € im Monat in Rheinmetall seit 2019? 🤔\n\n100 € im Monat in Rheinmetall – seit 2019 💶\n\nEingezahlt: 9.600 € (96 Monate)\nDepotwert heute: 52.843 € → 5,5-fach\n\nBeispielrechnung: Kauf jeweils am ersten Handelstag des Monats, Kurse in Euro, ohne Kosten, Steuern und Dividenden.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welche Aktie soll ich als Nächstes nachrechnen? Schreib sie in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem, der immer sagt: „Hätte ich mal damals …“\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "sparplan",
+        "tickers": [
+          "RHM.DE"
+        ],
+        "start": 2019,
+        "monthly": 100,
+        "question": "DIE ZAHL ÜBERRASCHT."
+      },
+      "topic": "Sparplan: 100 €/Monat in Rheinmetall seit 2019",
+      "check": [],
+      "format": "reel",
+      "series_date": "2026-12-31",
+      "scheduled": "2027-01-01T07:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-25T02:46:34+01:00",
+      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-25T02:30:47+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: The best gift this year?"
@@ -4131,13 +4160,9 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Reel: Again is not zero.: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: Starting again costs pride.: freigegeben"
     }
   ],
-  "last_autoplan": "2026-12-24",
+  "last_autoplan": "2026-12-25",
   "last_run": "2026-12-25T02:32:06+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-21",
