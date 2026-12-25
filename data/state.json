@@ -3762,7 +3762,7 @@
     },
     "20261224-1123-special": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-24T11:23:40.566082+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261224-1123-special/cover.jpg"
@@ -3797,11 +3797,17 @@
         "🎥 Eigenes Video: own_20261224_baum.mp4"
       ],
       "scheduled": "2026-12-25T02:30:00+01:00",
-      "special_key": "xmas2026"
+      "special_key": "xmas2026",
+      "media_id": "18006862479032354",
+      "published": "2026-12-25T02:30:47.044121+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-25T02:30:47+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: The best gift this year?"
+    },
     {
       "t": "2026-12-24T07:30:45+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Erholung nach Minus-Jahr – DAX"
@@ -4117,10 +4123,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Reel: Starting again costs pride.: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: Your race will be quiet.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-24",
