@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 21
+      "topic_index": 22
     },
     "onebetterthought": {
       "topic_index": 21
@@ -3837,10 +3837,33 @@
       "format": "reel",
       "series_date": "2026-12-31",
       "scheduled": "2027-01-01T07:30:00+01:00"
+    },
+    "20261225-0246-deb162": {
+      "channel": "stehtdirzu",
+      "topic": "Mahngebühren: Was Firmen wirklich verlangen dürfen",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261225-0246-deb162/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261225-0246-deb162/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261225-0246-deb162/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261225-0246-deb162/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261225-0246-deb162/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261225-0246-deb162/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261225-0246-deb162/7.jpg"
+      ],
+      "caption": "Diese Mahnung kostet dich nicht automatisch extra.\n\nViele zahlen Mahngebühren sofort, weil sie Ärger vermeiden wollen. Dabei darf eine Firma nicht einfach eine beliebige Summe draufschlagen. Ersetzt werden können in der Regel nur tatsächlich entstandene Kosten, etwa Porto und Papier. Und meist erst dann, wenn du wirklich im Zahlungsverzug bist.\n\nDein Plan:\n1. Prüf, ob die Rechnung schon fällig war und welches Zahlungsziel galt.\n2. Lass dir die Gebühren schriftlich aufschlüsseln.\n3. Widersprich Unberechtigtem schriftlich und behalte eine Kopie.\n4. Zahl den unstrittigen Teil, bevor die Frist im Schreiben abläuft.\n5. Bei Inkasso: Kostenaufstellung verlangen.\n6. Bei Post vom Gericht: Die Frist im Schreiben nie verstreichen lassen.\n\nDas ist eine allgemeine Info und keine Beratung im Einzelfall. Bei Unsicherheit hilft zum Beispiel die Verbraucherzentrale.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#mahngebühren #verbraucherrecht #verbraucherschutz #inkasso #mahnung #dassteht dirzu #geldsparen #rechtetipps",
+      "check": [],
+      "created": "2026-12-25T02:47:12.717046+01:00",
+      "series_date": "2027-01-01",
+      "scheduled": "2027-01-01T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-25T02:47:12+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-25T02:46:34+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -4156,10 +4179,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Duell: Deutsche Bank vs. Commerzbank – 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Reel: Again is not zero.: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-25",
