@@ -3884,10 +3884,53 @@
       "created": "2026-12-25T02:47:12.717046+01:00",
       "series_date": "2027-01-01",
       "scheduled": "2027-01-01T18:00:00+01:00"
+    },
+    "20261226-0242-a7e830": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-26T02:43:06.420635+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261226-0242-a7e830/cover.jpg"
+      ],
+      "video": "onebetterthought_20261226-0242-a7e830.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261226-0242-a7e830.mp4",
+      "caption": "Day 17/30 · one better thought a day.\n\nSome people only knew you at your smallest.\nWho do you become when no one expects the old you?\n\n#outgrowing #growth #onebetterthought",
+      "topic": "Reel: Outgrowing people is not betrayal.",
+      "script": [
+        "Outgrowing people is not betrayal.",
+        "You changed. The conversation didn't.",
+        "You keep shrinking to fit old roles.",
+        "They liked the version that needed less.",
+        "Outgrowing hurts. Staying small costs more."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "outgrowing people",
+        "mood": "rise",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "gen:dust:76396",
+        "gen:dust:76493",
+        "gen:dust:76590",
+        "gen:dust:76687",
+        "gen:dust:76784"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2026-12-31",
+      "scheduled": "2027-01-02T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-26T02:43:06+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-26T02:30:54+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: You promise for a stranger."
@@ -4203,10 +4246,6 @@
     {
       "t": "2026-12-12T13:33:20+01:00",
       "msg": "Mythos: 10 Jahre halten – DAX: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Duell: Netflix vs. Walt Disney – 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-26",
