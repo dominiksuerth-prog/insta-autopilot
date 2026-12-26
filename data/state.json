@@ -3247,7 +3247,7 @@
     },
     "20261217-0317-6e0965": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-17T03:19:17.979927+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261217-0317-6e0965/cover.jpg"
@@ -3283,7 +3283,9 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-24",
-      "scheduled": "2026-12-26T02:30:00+01:00"
+      "scheduled": "2026-12-26T02:30:00+01:00",
+      "media_id": "18153587956568313",
+      "published": "2026-12-26T02:30:54.740176+01:00"
     },
     "20261218-0052-a9de34": {
       "channel": "aktien_nachgerechnet",
@@ -3872,6 +3874,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-26T02:30:54+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: You promise for a stranger."
+    },
+    {
       "t": "2026-12-25T18:03:17+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Gutschein abgelaufen? Meist 3 Jahre gültig"
     },
@@ -4186,10 +4192,6 @@
     {
       "t": "2026-12-12T13:33:15+01:00",
       "msg": "Duell: Netflix vs. Walt Disney – 5 Jahre: freigegeben"
-    },
-    {
-      "t": "2026-12-12T13:33:15+01:00",
-      "msg": "Mythos: Januar-Barometer – S&P 500: freigegeben"
     }
   ],
   "last_autoplan": "2026-12-25",
