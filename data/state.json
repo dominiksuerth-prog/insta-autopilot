@@ -3960,10 +3960,39 @@
       ],
       "scheduled": "2026-12-28T02:30:00+01:00",
       "special_key": "walkalone2026"
+    },
+    "20261227-0036-519b95": {
+      "channel": "aktien_nachgerechnet",
+      "status": "draft",
+      "created": "2026-12-27T00:38:21.664879+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261227-0036-519b95/cover.jpg"
+      ],
+      "video": "aktien_nachgerechnet_20261227-0036-519b95.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/aktien_nachgerechnet_20261227-0036-519b95.mp4",
+      "caption": "Tipp vorher: Wer liegt nach 5 Jahren vorn? 🤔\n\nCostco vs. Walmart – 5 Jahre im direkten Vergleich ⚔️\n\nWalmart: +199,6% → aus 10.000 € wurden 29.956 €\nCostco: +114,8% → aus 10.000 € wurden 21.480 €\n\nZeitraum: 12/2021 bis 12/2026, Kursentwicklung ohne Dividenden, in Euro.\nVergangene Renditen sind keine Garantie für die Zukunft.\n\n💬 Welches Duell soll ich als Nächstes nachrechnen? Schreib es in die Kommentare – Wünsche kommen ins nächste Reel.\n📩 Schick das jemandem aus Team Costco.\n\nTransparenz: Ich kann in gezeigten Aktien investiert sein.\nKeine Anlageberatung.\n\n#aktien #börse #nachgerechnet",
+      "idea": {
+        "format": "duell",
+        "tickers": [
+          "COST",
+          "WMT"
+        ],
+        "period": "5",
+        "question": "ZWEI RIESEN. ZÄHL NACH."
+      },
+      "topic": "Duell: Costco vs. Walmart – 5 Jahre",
+      "check": [],
+      "format": "reel",
+      "series_date": "2027-01-02",
+      "scheduled": "2027-01-03T07:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-27T00:38:21+01:00",
+      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-26T11:09:27+01:00",
       "msg": "Sparplan: 100 €/Monat in Boeing seit 2017: freigegeben"
@@ -4279,13 +4308,9 @@
     {
       "t": "2026-12-13T12:47:04+01:00",
       "msg": "Neu gerendert: Reel: Again is not zero."
-    },
-    {
-      "t": "2026-12-13T12:45:33+01:00",
-      "msg": "Neu gerendert: Reel: Starting again costs pride."
     }
   ],
-  "last_autoplan": "2026-12-26",
+  "last_autoplan": "2026-12-27",
   "last_run": "2026-12-26T20:41:00+01:00",
   "competitors_last": {
     "onebetterthought": "2026-12-21",
