@@ -323,7 +323,9 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
 
     def own_video(spec):
         """'vid:<pfad>' – eigenes Handy-Video, schwarz-weiß, leicht verlangsamt, etwas dunkler (Text lesbar)."""
-        path = spec[4:]
+        path, *opt = spec[4:].split("|")             # Optionen: "|dim=0.55|blur=3" (stärker abdunkeln / weichzeichnen)
+        o = dict(x.split("=") for x in opt if "=" in x)
+        dim, blur = float(o.get("dim", 0.82)), float(o.get("blur", 0))
         if path not in vids:
             vids[path] = load_clip(path)
         fr = vids[path]
@@ -335,7 +337,11 @@ def render(lines, stills, out_path, clip_path=None, handle="@onebetterthought", 
             k = int(tt * 0.85 * 24)
             n = len(fr)
             k = k % (2 * n - 2) if n > 1 else 0          # Ping-Pong statt Sprung, falls das Video zu kurz ist
-            return fr[k if k < n else 2 * n - 2 - k].astype(np.float32) * 0.82 * band
+            img = fr[k if k < n else 2 * n - 2 - k]
+            if blur > 0:
+                import cv2
+                img = cv2.GaussianBlur(img, (0, 0), blur)
+            return img.astype(np.float32) * dim * band
         return f
 
     imgs = [genbg.make(*str(p)[4:].split(":")[:1], int(str(p).split(":")[2])) if str(p).startswith("gen:")
