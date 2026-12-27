@@ -3597,7 +3597,10 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-26",
-      "scheduled": "2026-12-27T07:30:00+01:00"
+      "scheduled": "2026-12-27T07:30:00+01:00",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "retry_after": "2026-12-27T07:45:43.865425+01:00"
     },
     "20261221-0303-4a1bf5": {
       "channel": "onebetterthought",
@@ -4007,6 +4010,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-27T07:30:43+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet – Duell: SAP vs. Microsoft – 5 Jahre: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
+    },
+    {
       "t": "2026-12-27T02:30:57+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: The first start was easy."
     },
@@ -4321,10 +4328,6 @@
     {
       "t": "2026-12-13T19:24:30+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: Deutsche Bank vs. Commerzbank – 5 Jahre"
-    },
-    {
-      "t": "2026-12-13T12:48:28+01:00",
-      "msg": "Neu gerendert: Reel: Their pace is not yours."
     }
   ],
   "last_autoplan": "2026-12-27",
