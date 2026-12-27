@@ -3327,7 +3327,7 @@
     },
     "20261218-0054-8ce679": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-18T00:56:04.657349+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261218-0054-8ce679/cover.jpg"
@@ -3363,7 +3363,9 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-25",
-      "scheduled": "2026-12-27T02:30:00+01:00"
+      "scheduled": "2026-12-27T02:30:00+01:00",
+      "media_id": "18193946341416067",
+      "published": "2026-12-27T02:30:57.390172+01:00"
     },
     "20261219-0232-e15845": {
       "channel": "aktien_nachgerechnet",
@@ -3990,6 +3992,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-27T02:30:57+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: The first start was easy."
+    },
+    {
       "t": "2026-12-27T00:38:21+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -4304,10 +4310,6 @@
     {
       "t": "2026-12-13T12:48:28+01:00",
       "msg": "Neu gerendert: Reel: Their pace is not yours."
-    },
-    {
-      "t": "2026-12-13T12:47:04+01:00",
-      "msg": "Neu gerendert: Reel: Again is not zero."
     }
   ],
   "last_autoplan": "2026-12-27",
