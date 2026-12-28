@@ -3946,7 +3946,7 @@
     },
     "20261226-2053-special": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-26T20:54:23.294662+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261226-2053-special/cover.jpg"
@@ -3979,7 +3979,9 @@
         "🎥 Eigenes Video: own_20261226_weg_dunkel.mp4|dim=1.0|blur=0"
       ],
       "scheduled": "2026-12-28T02:30:00+01:00",
-      "special_key": "walkalone2026"
+      "special_key": "walkalone2026",
+      "media_id": "18117864365179838",
+      "published": "2026-12-28T02:30:49.022218+01:00"
     },
     "20261227-0036-519b95": {
       "channel": "aktien_nachgerechnet",
@@ -4009,6 +4011,10 @@
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-28T02:30:49+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: One day they won't look back"
+    },
     {
       "t": "2026-12-27T11:05:49+01:00",
       "msg": "⏭ @aktien_nachgerechnet: Posting-Fenster verpasst – 8 geplante Posts um 1 Tag(e) verschoben. „Duell: SAP vs. Microsoft – 5 Jahre“ kommt jetzt am 28.12."
@@ -4324,10 +4330,6 @@
     {
       "t": "2026-12-14T09:17:12+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-13T19:24:31+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: A boundary is not cruelty."
     }
   ],
   "last_autoplan": "2026-12-27",
