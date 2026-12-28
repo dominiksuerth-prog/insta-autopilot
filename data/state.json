@@ -3711,7 +3711,8 @@
       ],
       "created": "2026-12-22T02:22:32.868157+01:00",
       "series_date": "2026-12-29",
-      "scheduled": "2026-12-29T18:00:00+01:00"
+      "scheduled": "2026-12-29T18:00:00+01:00",
+      "reminded": true
     },
     "20261223-0243-3f214d": {
       "channel": "aktien_nachgerechnet",
