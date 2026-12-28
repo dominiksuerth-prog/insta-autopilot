@@ -3576,7 +3576,7 @@
     },
     "20261221-0302-86ff15": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-21T03:03:15.949382+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261221-0302-86ff15/cover.jpg"
@@ -3599,8 +3599,9 @@
       "series_date": "2026-12-26",
       "scheduled": "2026-12-28T07:30:00+01:00",
       "attempts": 1,
-      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "retry_after": "2026-12-27T07:45:43.865425+01:00"
+      "retry_after": "2026-12-27T07:45:43.865425+01:00",
+      "media_id": "18155126863560962",
+      "published": "2026-12-28T07:30:41.360318+01:00"
     },
     "20261221-0303-4a1bf5": {
       "channel": "onebetterthought",
@@ -4063,6 +4064,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-28T07:30:41+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: SAP vs. Microsoft – 5 Jahre"
+    },
+    {
       "t": "2026-12-28T02:45:09+01:00",
       "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-28.md)"
     },
@@ -4377,10 +4382,6 @@
     {
       "t": "2026-12-15T06:39:18+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Januar-Barometer – S&P 500"
-    },
-    {
-      "t": "2026-12-14T09:23:09+01:00",
-      "msg": "@onebetterthought: Wettbewerbs-Analyse fertig (data/competitors/onebetterthought/2026-12-14.md)"
     }
   ],
   "last_autoplan": "2026-12-28",
