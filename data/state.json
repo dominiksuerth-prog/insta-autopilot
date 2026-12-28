@@ -4019,10 +4019,53 @@
       "format": "reel",
       "series_date": "2027-01-02",
       "scheduled": "2027-01-04T07:30:00+01:00"
+    },
+    "20261228-0239-237c2f": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-28T02:40:19.769704+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261228-0239-237c2f/cover.jpg"
+      ],
+      "video": "onebetterthought_20261228-0239-237c2f.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261228-0239-237c2f.mp4",
+      "caption": "Day 18/30 · one better thought a day.\n\nThe stretch that changes you is rarely a shared one.\n\n#walkingalone #discipline #quietmind",
+      "topic": "Reel: Some roads fit one.",
+      "script": [
+        "Some roads fit one.",
+        "No audience. No applause. No proof yet.",
+        "You'll feel the pull to turn back.",
+        "Not because it's wrong. Because it's quiet.",
+        "Crowded is comfortable. Some roads only fit one."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "walking alone for a while",
+        "mood": "alone",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "gen:rain:218317",
+        "gen:rain:218414",
+        "gen:rain:218511",
+        "gen:rain:218608",
+        "gen:rain:218705"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2027-01-01",
+      "scheduled": "2027-01-04T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-28T02:40:19+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-28T02:30:49+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: One day they won't look back"
@@ -4338,10 +4381,6 @@
     {
       "t": "2026-12-14T09:19:00+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-14T09:17:12+01:00",
-      "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-28",
