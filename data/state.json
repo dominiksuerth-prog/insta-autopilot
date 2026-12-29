@@ -3524,7 +3524,10 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-26",
-      "scheduled": "2026-12-29T02:30:00+01:00"
+      "scheduled": "2026-12-29T02:30:00+01:00",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "retry_after": "2026-12-29T02:45:39.487774+01:00"
     },
     "20261221-0259-ab6d13": {
       "channel": "aktien_nachgerechnet",
@@ -4075,6 +4078,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-29T02:30:39+01:00",
+      "msg": "⚠️ @onebetterthought – Reel: Silence is not calm.: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
+    },
+    {
       "t": "2026-12-28T07:30:41+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: SAP vs. Microsoft – 5 Jahre"
     },
@@ -4389,10 +4396,6 @@
     {
       "t": "2026-12-15T06:39:18+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Spectators don't know your route."
-    },
-    {
-      "t": "2026-12-15T06:39:18+01:00",
-      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: Januar-Barometer – S&P 500"
     }
   ],
   "last_autoplan": "2026-12-28",
