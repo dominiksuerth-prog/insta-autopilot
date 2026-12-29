@@ -3490,7 +3490,7 @@
     },
     "20261220-0232-9f4d73": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-20T02:33:42.394655+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261220-0232-9f4d73/cover.jpg"
@@ -3526,8 +3526,9 @@
       "series_date": "2026-12-26",
       "scheduled": "2026-12-29T02:30:00+01:00",
       "attempts": 1,
-      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "retry_after": "2026-12-29T02:45:39.487774+01:00"
+      "retry_after": "2026-12-29T02:45:39.487774+01:00",
+      "media_id": "18593466271074703",
+      "published": "2026-12-29T02:46:41.011040+01:00"
     },
     "20261221-0259-ab6d13": {
       "channel": "aktien_nachgerechnet",
@@ -4078,6 +4079,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-29T02:46:41+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Silence is not calm."
+    },
+    {
       "t": "2026-12-29T02:30:39+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Silence is not calm.: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
     },
@@ -4392,10 +4397,6 @@
     {
       "t": "2026-12-15T06:41:00+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-15T06:39:18+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Spectators don't know your route."
     }
   ],
   "last_autoplan": "2026-12-28",
