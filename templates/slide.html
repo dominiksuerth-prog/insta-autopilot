@@ -31,12 +31,33 @@ ul.items .num { font-family: var(--head), sans-serif; font-weight: 800; font-siz
 .btn { font-size: 36px; font-weight: 700; padding: 32px 40px; border-radius: 20px; background: var(--accent); color: var(--accent-fg); }
 .foot { display: flex; justify-content: space-between; font-size: 28px; color: var(--muted); }
 .foot b { color: var(--fg); }
+.scene { position: relative; padding: 0 !important; }
+.scene .img { position: absolute; inset: 0; background-size: cover; background-position: center top; }
+.scene .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 58%;
+  background: linear-gradient(to bottom, rgba(20,20,20,0) 0%, rgba(20,20,20,.78) 38%, rgba(20,20,20,.94) 100%); }
+.scene .txt { position: absolute; left: 80px; right: 80px; bottom: 72px; display: flex; flex-direction: column; gap: 28px; color: #fff; }
+.scene .txt h1 { font-size: 88px; color: #fff; text-transform: uppercase; letter-spacing: -1px; }
+.scene .txt h2 { font-size: 70px; color: #fff; }
+.scene .txt .sub { color: #e8e6df; font-size: 38px; }
+.scene .txt .foot { color: #bdbab0; }
+.scene .txt .foot b { color: #fff; }
+.scene .kicker { position: absolute; top: 72px; left: 80px; }
 {{ theme }}
 </style>
 </head>
 <body>
-<div class="slide{% if s.bg %} has-bg{% endif %}"{% if s.bg %} style="--bgimg:url('{{ s.bg }}')"{% endif %}>
-{% if s.type == 'cover' %}
+<div class="slide{% if s.bg %} has-bg{% endif %}{% if s.type in ('scene', 'scene_cover') %} scene{% endif %}"{% if s.bg %} style="--bgimg:url('{{ s.bg }}')"{% endif %}>
+{% if s.type in ('scene', 'scene_cover') %}
+  <div class="img" style="background-image:url('{{ s.img }}')"></div>
+  <div class="shade"></div>
+  {% if s.kicker %}<div class="kicker">{{ s.kicker }}</div>{% endif %}
+  <div class="txt">
+    {% if s.type == 'scene_cover' %}<h1>{{ s.title | hl }}</h1>{% else %}<h2>{{ s.title | hl }}</h2>{% endif %}
+    {% if s.body %}<p class="sub">{{ s.body }}</p>{% endif %}
+    <div class="foot"><b>{{ handle }}</b><span>{% if s.type == 'scene_cover' %}{{ t.swipe }}{% else %}{{ i }} / {{ n }}{% endif %}</span></div>
+  </div>
+
+{% elif s.type == 'cover' %}
   {% if s.kicker %}<div class="kicker">{{ s.kicker }}</div>{% endif %}
   <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:40px">
     <h1>{{ s.title | hl }}</h1>
