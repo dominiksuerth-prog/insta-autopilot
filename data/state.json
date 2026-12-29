@@ -4088,10 +4088,53 @@
       "check": [],
       "series_date": "2027-01-01",
       "scheduled": "2027-01-04T02:30:00+01:00"
+    },
+    "20261229-0437-d18e39": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-29T04:38:45.371152+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261229-0437-d18e39/cover.jpg"
+      ],
+      "video": "onebetterthought_20261229-0437-d18e39.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261229-0437-d18e39.mp4",
+      "caption": "Day 19/30 · one better thought a day.\n\nConfidence is just a record of the promises you kept.\nWhich small promise did you last let slide, and why?\n\n#selfdiscipline #mindset #quietstrength",
+      "topic": "Reel: Small promises are not small.",
+      "script": [
+        "Small promises are not small.",
+        "Nobody hears the ones you break.",
+        "You do. Every single time.",
+        "Soon, your own word sounds like noise.",
+        "Lose the small promises, and you lose your word."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "keeping promises to yourself",
+        "mood": "struggle",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "gen:rain:877044",
+        "gen:rain:877141",
+        "gen:rain:877238",
+        "gen:rain:877335",
+        "gen:rain:877432"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2027-01-02",
+      "scheduled": "2027-01-05T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-29T04:38:45+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-29T02:46:41+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Silence is not calm."
@@ -4407,10 +4450,6 @@
     {
       "t": "2026-12-16T02:35:02+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Online gekauft? Dein 14-Tage-Widerrufsrecht"
-    },
-    {
-      "t": "2026-12-15T06:41:00+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-29",
