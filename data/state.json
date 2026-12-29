@@ -3179,7 +3179,7 @@
     },
     "20261216-0235-19ae77": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-16T02:36:56.270097+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261216-0235-19ae77/cover.jpg"
@@ -3199,7 +3199,9 @@
       "topic": "Duell: Adidas vs. Nike – 5 Jahre",
       "check": [],
       "format": "reel",
-      "scheduled": "2026-12-29T07:30:00+01:00"
+      "scheduled": "2026-12-29T07:30:00+01:00",
+      "media_id": "18143245111778631",
+      "published": "2026-12-29T07:30:46.175416+01:00"
     },
     "20261216-0236-b4f41f": {
       "channel": "onebetterthought",
@@ -4151,6 +4153,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-29T07:30:46+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Duell: Adidas vs. Nike – 5 Jahre"
+    },
+    {
       "t": "2026-12-29T04:39:19+01:00",
       "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -4465,10 +4471,6 @@
     {
       "t": "2026-12-16T02:36:56+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-16T02:35:02+01:00",
-      "msg": "⚠️ @onebetterthought – Reel: Waking up is not rising.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     }
   ],
   "last_autoplan": "2026-12-29",
