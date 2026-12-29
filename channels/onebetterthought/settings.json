@@ -22,8 +22,8 @@
   "engage_daily": true,
   "engage_hour": 17,
   "engage_count": 5,
-  "series_start": "2026-12-15",
   "window_start": "01:00",
   "window_end": "04:30",
-  "backgrounds": "generated"
+  "backgrounds": "generated",
+  "series_ended": "2026-12-29 – „Day X/30“ auf Wunsch entfernt; bereits erstellte Reels behalten ihn"
 }
