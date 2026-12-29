@@ -1,0 +1,66 @@
+{
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "INKASSO-BRIEF",
+   "title": "Inkasso-Brief? Erst *atmen*, dann prüfen",
+   "subtitle": "Ruhig bleiben, Frist lesen, schriftlich reagieren. So gehst du vor."
+  },
+  {
+   "type": "point",
+   "label": "SCHRITT 1",
+   "contra": "„Ignorieren, dann geht es weg.“",
+   "title": "Nicht *ignorieren*",
+   "body": "Wer nichts tut, riskiert höhere Kosten und im schlimmsten Fall gerichtliche Schritte. Lies den Brief noch heute und markiere die Frist, die dort steht."
+  },
+  {
+   "type": "list",
+   "title": "Schritt 2: Ist der Absender *echt*?",
+   "items": [
+    "Firma und Anschrift selbst im Netz suchen",
+    "Keine Links oder Telefonnummern aus dem Brief nutzen",
+    "Nicht zahlen, bevor du alles geprüft hast",
+    "Unsicher? Verbraucherzentrale fragen"
+   ]
+  },
+  {
+   "type": "list",
+   "title": "Schritt 3: Stimmt die *Forderung*?",
+   "items": [
+    "Wer ist der Gläubiger, wofür soll gezahlt werden?",
+    "Kennst du Vertrag, Datum und Betrag?",
+    "Sind Inkassokosten nachvollziehbar aufgeschlüsselt?",
+    "Etwas unklar? Schriftlich eine Aufstellung verlangen"
+   ]
+  },
+  {
+   "type": "point",
+   "label": "SCHRITT 4",
+   "title": "Falsch? Schriftlich *widersprechen*",
+   "body": "Kurz und sachlich: Du bestreitest die Forderung und verlangst Nachweise. Nachweisbar verschicken, Kopie behalten. Und zwar vor Ablauf der Frist aus dem Brief."
+  },
+  {
+   "type": "point",
+   "label": "WICHTIG",
+   "contra": "„Ist doch nur ein Inkasso-Brief.“",
+   "title": "Gelber Umschlag? Das ist *Gericht*",
+   "body": "Ein Mahnbescheid kommt vom Gericht. Zustelldatum notieren, die Widerspruchsfrist auf dem Schreiben lesen und einhalten. Sonst kann ein Vollstreckungsbescheid folgen."
+  },
+  {
+   "type": "cta",
+   "title": "Brief liegt da? Heute *handeln*",
+   "body": "Frist markieren, Absender prüfen, schriftlich reagieren. Bei Unsicherheit helfen Verbraucherzentrale oder Schuldnerberatung. Speichern für den Ernstfall."
+  }
+ ],
+ "caption": "Inkasso-Brief im Briefkasten? Puls hoch, Brief ungeöffnet im Stapel. Genau das ist der Fehler.\n\nDie Kernaussage: Weder Panik noch Wegschauen. Lies den Brief direkt und markiere dir die Frist, die darin steht. Dann prüfst du, ob der Absender echt ist. Such die Firma selbst im Netz und nutze keine Links oder Nummern aus dem Brief. Danach checkst du die Forderung: Gläubiger, Vertrag, Betrag und Kosten. Stimmt etwas nicht, widersprichst du schriftlich und nachweisbar, bevor die Frist abläuft. Kopie behalten.\n\nBesonders wichtig: Kommt ein Schreiben im gelben Umschlag vom Gericht, ist das ein Mahnbescheid. Zustelldatum notieren und die Widerspruchsfrist auf dem Schreiben einhalten.\n\nDas ist eine allgemeine Orientierung, keine Rechtsberatung im Einzelfall. Bei Unsicherheit helfen die Verbraucherzentrale oder eine Schuldnerberatung.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.",
+ "hashtags": [
+  "#inkasso",
+  "#mahnbescheid",
+  "#verbraucherrechte",
+  "#verbraucherschutz",
+  "#stehtdirzu",
+  "#schulden",
+  "#geldtipps",
+  "#recht"
+ ]
+}

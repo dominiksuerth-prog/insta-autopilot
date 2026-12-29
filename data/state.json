@@ -1,7 +1,7 @@
 {
   "channels": {
     "stehtdirzu": {
-      "topic_index": 22
+      "topic_index": 23
     },
     "onebetterthought": {
       "topic_index": 21
@@ -4127,10 +4127,33 @@
       "check": [],
       "series_date": "2027-01-02",
       "scheduled": "2027-01-05T02:30:00+01:00"
+    },
+    "20261229-0438-a1d7b8": {
+      "channel": "stehtdirzu",
+      "topic": "Inkasso-Brief im Briefkasten: richtig reagieren",
+      "status": "draft",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261229-0438-a1d7b8/1.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261229-0438-a1d7b8/2.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261229-0438-a1d7b8/3.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261229-0438-a1d7b8/4.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261229-0438-a1d7b8/5.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261229-0438-a1d7b8/6.jpg",
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/stehtdirzu/20261229-0438-a1d7b8/7.jpg"
+      ],
+      "caption": "Inkasso-Brief im Briefkasten? Puls hoch, Brief ungeöffnet im Stapel. Genau das ist der Fehler.\n\nDie Kernaussage: Weder Panik noch Wegschauen. Lies den Brief direkt und markiere dir die Frist, die darin steht. Dann prüfst du, ob der Absender echt ist. Such die Firma selbst im Netz und nutze keine Links oder Nummern aus dem Brief. Danach checkst du die Forderung: Gläubiger, Vertrag, Betrag und Kosten. Stimmt etwas nicht, widersprichst du schriftlich und nachweisbar, bevor die Frist abläuft. Kopie behalten.\n\nBesonders wichtig: Kommt ein Schreiben im gelben Umschlag vom Gericht, ist das ein Mahnbescheid. Zustelldatum notieren und die Widerspruchsfrist auf dem Schreiben einhalten.\n\nDas ist eine allgemeine Orientierung, keine Rechtsberatung im Einzelfall. Bei Unsicherheit helfen die Verbraucherzentrale oder eine Schuldnerberatung.\n\nSpeichern, bevor du es brauchst – und teil es mit jemandem, der es wissen muss.\n\n#inkasso #mahnbescheid #verbraucherrechte #verbraucherschutz #stehtdirzu #schulden #geldtipps #recht",
+      "check": [],
+      "created": "2026-12-29T04:39:19.655395+01:00",
+      "series_date": "2027-01-05",
+      "scheduled": "2027-01-05T18:00:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-29T04:39:19+01:00",
+      "msg": "@stehtdir.zu: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-29T04:38:45+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -4446,10 +4469,6 @@
     {
       "t": "2026-12-16T02:35:02+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Waking up is not rising.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
-    },
-    {
-      "t": "2026-12-16T02:35:02+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Online gekauft? Dein 14-Tage-Widerrufsrecht"
     }
   ],
   "last_autoplan": "2026-12-29",
