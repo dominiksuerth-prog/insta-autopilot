@@ -3641,7 +3641,7 @@
     },
     "20261221-0303-4a1bf5": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-21T03:04:18.921543+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261221-0303-4a1bf5/cover.jpg"
@@ -3675,7 +3675,9 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-27",
-      "scheduled": "2026-12-30T02:30:00+01:00"
+      "scheduled": "2026-12-30T02:30:00+01:00",
+      "media_id": "18115595054252138",
+      "published": "2026-12-30T02:31:00.180427+01:00"
     },
     "20261222-0220-ac1d59": {
       "channel": "onebetterthought",
@@ -4223,6 +4225,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-30T02:31:00+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Silence is still an answer."
+    },
+    {
       "t": "2026-12-30T02:21:37+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     },
@@ -4537,10 +4543,6 @@
     {
       "t": "2026-12-16T18:31:00+01:00",
       "msg": "⚠️ @aktien_nachgerechnet – Duell: Netflix vs. Walt Disney – 5 Jahre: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
-    },
-    {
-      "t": "2026-12-16T02:39:34+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Waking up is not rising."
     }
   ],
   "last_autoplan": "2026-12-30",
