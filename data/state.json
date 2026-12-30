@@ -3471,7 +3471,10 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-23",
-      "scheduled": "2026-12-30T07:30:00+01:00"
+      "scheduled": "2026-12-30T07:30:00+01:00",
+      "attempts": 1,
+      "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "retry_after": "2026-12-30T07:45:38.780115+01:00"
     },
     "20261219-0238-d70025": {
       "channel": "aktien_nachgerechnet",
@@ -4225,6 +4228,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-30T07:30:38+01:00",
+      "msg": "⚠️ @aktien_nachgerechnet – Sparplan: 100 €/Monat in Volkswagen seit 2015: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
+    },
+    {
       "t": "2026-12-30T02:31:00+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Silence is still an answer."
     },
@@ -4539,10 +4546,6 @@
     {
       "t": "2026-12-16T18:32:00+01:00",
       "msg": "⛔ @aktien_nachgerechnet – Duell: Netflix vs. Walt Disney – 5 Jahre: nach 2 Versuchen angehalten: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-    },
-    {
-      "t": "2026-12-16T18:31:00+01:00",
-      "msg": "⚠️ @aktien_nachgerechnet – Duell: Netflix vs. Walt Disney – 5 Jahre: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     }
   ],
   "last_autoplan": "2026-12-30",
