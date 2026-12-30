@@ -4179,10 +4179,53 @@
       "format": "reel",
       "series_date": "2027-01-04",
       "scheduled": "2027-01-06T07:30:00+01:00"
+    },
+    "20261230-0220-fccd63": {
+      "channel": "onebetterthought",
+      "status": "draft",
+      "created": "2026-12-30T02:21:37.753766+01:00",
+      "urls": [
+        "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261230-0220-fccd63/cover.jpg"
+      ],
+      "video": "onebetterthought_20261230-0220-fccd63.mp4",
+      "video_url": "https://github.com/dominiksuerth-prog/insta-autopilot/releases/download/reels/onebetterthought_20261230-0220-fccd63.mp4",
+      "caption": "Closure is often just the courage to stop checking.\n\n#silence #selfrespect #moveon",
+      "topic": "Reel: No reply is a reply.",
+      "script": [
+        "No reply is a reply.",
+        "You keep rereading the old messages.",
+        "Hoping the quiet hides a different answer.",
+        "It doesn't. You understood on day one.",
+        "Stop waiting for words. The silence was the reply."
+      ],
+      "idea": {
+        "format": "sermon",
+        "theme": "silence as an answer",
+        "mood": "alone",
+        "no_clip": true
+      },
+      "format": "reel_obt",
+      "clip": null,
+      "stills": [
+        "gen:rain:428758",
+        "gen:rain:428855",
+        "gen:rain:428952",
+        "gen:rain:429049",
+        "gen:rain:429146"
+      ],
+      "recycled_from": null,
+      "ai_generated": true,
+      "check": [],
+      "series_date": "2027-01-03",
+      "scheduled": "2027-01-06T02:30:00+01:00"
     }
   },
   "tg_offset": 69273751,
   "log": [
+    {
+      "t": "2026-12-30T02:21:37+01:00",
+      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
+    },
     {
       "t": "2026-12-30T02:20:31+01:00",
       "msg": "@aktien_nachgerechnet: 1 neue Entwürfe für die nächsten 7 Tage"
@@ -4498,10 +4541,6 @@
     {
       "t": "2026-12-16T02:39:34+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Waking up is not rising."
-    },
-    {
-      "t": "2026-12-16T02:38:24+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2026-12-30",
