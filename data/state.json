@@ -3713,7 +3713,7 @@
     },
     "20261222-0220-ac1d59": {
       "channel": "onebetterthought",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-22T02:22:02.012154+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/onebetterthought/20261222-0220-ac1d59/cover.jpg"
@@ -3747,7 +3747,9 @@
       "ai_generated": true,
       "check": [],
       "series_date": "2026-12-28",
-      "scheduled": "2026-12-31T02:30:00+01:00"
+      "scheduled": "2026-12-31T02:30:00+01:00",
+      "media_id": "18271464919307813",
+      "published": "2026-12-31T02:30:49.031661+01:00"
     },
     "20261222-0222-254ad0": {
       "channel": "stehtdirzu",
@@ -4257,6 +4259,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2026-12-31T02:30:49+01:00",
+      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Being right is not peace."
+    },
+    {
       "t": "2026-12-30T09:33:41+01:00",
       "msg": "⏭ @aktien_nachgerechnet: Posting-Fenster verpasst – 7 geplante Posts um 1 Tag(e) verschoben. „Sparplan: 100 €/Monat in Volkswagen seit 2015“ kommt jetzt am 31.12."
     },
@@ -4571,10 +4577,6 @@
     {
       "t": "2026-12-17T03:19:17+01:00",
       "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
-    },
-    {
-      "t": "2026-12-16T19:01:09+01:00",
-      "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Intensity is not discipline."
     }
   ],
   "last_autoplan": "2026-12-30",
