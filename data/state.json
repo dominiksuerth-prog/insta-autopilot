@@ -4344,6 +4344,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2027-01-01T00:53:02+01:00",
+      "msg": "⚠️ @onebetterthought: Vorproduktion fehlgeschlagen – Themenliste für onebetterthought ist aufgebraucht – neue Themen in topics.txt ergänzen."
+    },
+    {
       "t": "2026-12-31T11:37:18+01:00",
       "msg": "⏭ @aktien_nachgerechnet: Posting-Fenster verpasst – 8 geplante Posts um 1 Tag(e) verschoben. „Sparplan: 100 €/Monat in Volkswagen seit 2015“ kommt jetzt am 01.01."
     },
@@ -4658,10 +4662,6 @@
     {
       "t": "2026-12-17T13:55:53+01:00",
       "msg": "Reel: Their finish line isn't yours.: freigegeben"
-    },
-    {
-      "t": "2026-12-17T13:55:53+01:00",
-      "msg": "Duell: Adidas vs. Nike – 5 Jahre: freigegeben"
     }
   ],
   "last_autoplan": "2027-01-01",
