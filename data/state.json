@@ -4344,6 +4344,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2027-01-01T00:53:04+01:00",
+      "msg": "⚠️ @stehtdir.zu: Vorproduktion fehlgeschlagen – 401 invalid x-api-key (request_id: req_011CiahmjApE1sGGWnAPXg1R, path: /v1/messages, type: authentication_error)"
+    },
+    {
       "t": "2027-01-01T00:53:02+01:00",
       "msg": "⚠️ @onebetterthought: Vorproduktion fehlgeschlagen – Themenliste für onebetterthought ist aufgebraucht – neue Themen in topics.txt ergänzen."
     },
@@ -4658,10 +4662,6 @@
     {
       "t": "2026-12-17T13:55:53+01:00",
       "msg": "Reel: You promise for a stranger.: freigegeben"
-    },
-    {
-      "t": "2026-12-17T13:55:53+01:00",
-      "msg": "Reel: Their finish line isn't yours.: freigegeben"
     }
   ],
   "last_autoplan": "2027-01-01",
