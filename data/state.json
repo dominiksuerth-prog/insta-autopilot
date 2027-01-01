@@ -3858,9 +3858,9 @@
       "check": [],
       "series_date": "2026-12-29",
       "scheduled": "2027-01-01T02:30:00+01:00",
-      "attempts": 1,
+      "attempts": 2,
       "error": "Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "retry_after": "2027-01-01T02:45:38.628094+01:00"
+      "retry_after": "2027-01-01T03:01:30.729123+01:00"
     },
     "20261224-0250-c9dc7f": {
       "channel": "onebetterthought",
@@ -4347,6 +4347,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2027-01-01T02:46:30+01:00",
+      "msg": "⚠️ @onebetterthought – Reel: Doubt is not wisdom.: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
+    },
+    {
       "t": "2027-01-01T02:30:38+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Doubt is not wisdom.: Instagram konnte das Video nicht verarbeiten – neuer Versuch in 15 Min."
     },
@@ -4661,10 +4665,6 @@
     {
       "t": "2026-12-17T19:00:38+01:00",
       "msg": "⚠️ @onebetterthought – Reel: Your race will be quiet.: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
-    },
-    {
-      "t": "2026-12-17T13:55:53+01:00",
-      "msg": "Abo-Fallen erkennen und wieder rauskommen: verworfen"
     }
   ],
   "last_autoplan": "2027-01-01",
