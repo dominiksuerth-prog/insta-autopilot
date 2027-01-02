@@ -4378,6 +4378,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2027-01-02T03:39:27+01:00",
+      "msg": "⚠️ @stehtdir.zu: Vorproduktion fehlgeschlagen – 401 invalid x-api-key (request_id: req_011CicpGaBbP96ztmaS8maeH, path: /v1/messages, type: authentication_error)"
+    },
+    {
       "t": "2027-01-02T03:39:25+01:00",
       "msg": "⚠️ @onebetterthought: Vorproduktion fehlgeschlagen – Themenliste für onebetterthought ist aufgebraucht – neue Themen in topics.txt ergänzen."
     },
@@ -4692,10 +4696,6 @@
     {
       "t": "2026-12-18T18:30:43+01:00",
       "msg": "⚠️ @aktien_nachgerechnet – Mythos: 10 Jahre halten – DAX: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
-    },
-    {
-      "t": "2026-12-18T18:01:12+01:00",
-      "msg": "✅ Veröffentlicht auf @stehtdir.zu: Gewährleistung vs. Garantie: der Unterschied, der Geld bringt"
     }
   ],
   "last_autoplan": "2027-01-02",
