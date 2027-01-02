@@ -4378,6 +4378,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2027-01-02T03:39:25+01:00",
+      "msg": "⚠️ @onebetterthought: Vorproduktion fehlgeschlagen – Themenliste für onebetterthought ist aufgebraucht – neue Themen in topics.txt ergänzen."
+    },
+    {
       "t": "2027-01-02T02:30:54+01:00",
       "msg": "✅ Veröffentlicht auf @onebetterthought: Reel: Alone is not lonely."
     },
@@ -4692,10 +4696,6 @@
     {
       "t": "2026-12-18T18:01:12+01:00",
       "msg": "✅ Veröffentlicht auf @stehtdir.zu: Gewährleistung vs. Garantie: der Unterschied, der Geld bringt"
-    },
-    {
-      "t": "2026-12-18T00:56:04+01:00",
-      "msg": "@onebetterthought: 1 neue Entwürfe für die nächsten 7 Tage"
     }
   ],
   "last_autoplan": "2027-01-02",
