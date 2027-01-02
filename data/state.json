@@ -3802,7 +3802,7 @@
     },
     "20261223-0243-3f214d": {
       "channel": "aktien_nachgerechnet",
-      "status": "approved",
+      "status": "published",
       "created": "2026-12-23T02:46:09.245043+01:00",
       "urls": [
         "https://raw.githubusercontent.com/dominiksuerth-prog/insta-autopilot/main/docs/insta/aktien_nachgerechnet/20261223-0243-3f214d/cover.jpg"
@@ -3823,7 +3823,9 @@
       "check": [],
       "format": "reel",
       "series_date": "2026-12-29",
-      "scheduled": "2027-01-02T07:30:00+01:00"
+      "scheduled": "2027-01-02T07:30:00+01:00",
+      "media_id": "18138798436704923",
+      "published": "2027-01-02T07:30:51.558016+01:00"
     },
     "20261223-0246-c8a517": {
       "channel": "onebetterthought",
@@ -4378,6 +4380,10 @@
   "tg_offset": 69273751,
   "log": [
     {
+      "t": "2027-01-02T07:30:51+01:00",
+      "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Sparplan: 100 €/Monat in Nvidia seit 2016"
+    },
+    {
       "t": "2027-01-02T03:39:27+01:00",
       "msg": "⚠️ @stehtdir.zu: Vorproduktion fehlgeschlagen – 401 invalid x-api-key (request_id: req_011CicpGaBbP96ztmaS8maeH, path: /v1/messages, type: authentication_error)"
     },
@@ -4692,10 +4698,6 @@
     {
       "t": "2026-12-18T18:31:46+01:00",
       "msg": "✅ Veröffentlicht auf @aktien_nachgerechnet: Mythos: 10 Jahre halten – DAX"
-    },
-    {
-      "t": "2026-12-18T18:30:43+01:00",
-      "msg": "⚠️ @aktien_nachgerechnet – Mythos: 10 Jahre halten – DAX: Video-Upload fehlgeschlagen 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}} (neuer Versuch beim nächsten Lauf)"
     }
   ],
   "last_autoplan": "2027-01-02",
